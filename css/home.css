@@ -155,3 +155,20 @@ html{scroll-padding-top:62px}.home{--room-h:max(234px,calc(100svh - 62px - var(-
 @media(min-aspect-ratio:4/5) and (min-height:561px) and (max-width:1200px){[dir=ltr] .mon{--mw:min(44vw,84svh);left:13vw}}
 /* the enclosure without the live hall, upright: all three steps are open, so the picture and the words follow one another instead of sharing one screen */
 @media(max-aspect-ratio:4/5){html:not(.live) .care{height:auto;min-height:0;padding:34vw 0 28px}html:not(.live) .care .frame{position:relative;top:0;left:50%;transform:translateX(-50%);width:min(94vw,60svh*var(--ar))}html:not(.live) .care .cap{position:relative;inset:auto;margin:22px var(--edge) 0}}
+
+/* ---- R3 ---- */
+/* larger words and a wider column for them; the words of the opening stay under the second case, never on it */
+@media(min-width:1001px) and (min-height:561px) and (min-aspect-ratio:4/5){
+.home{--capw:clamp(300px,26vw,680px);--gap:clamp(24px,3vw,80px)}
+.home .open .lead{font-size:clamp(1.1rem,1.2vw,1.6rem);line-height:1.6}.cap .line,.cap .meta,.cap .acts,.who{font-size:clamp(1rem,1.05vw,1.45rem)}
+}
+@media(min-width:1700px) and (min-height:800px){.home .stop:not(.tight) .cap h2{font-size:clamp(2.6rem,2.9vw,5rem)}.home .open .btn,.home .open .tlink{font-size:clamp(1rem,1vw,1.3rem)}}
+/* very wide screens get the pictures, not the moving hall (pages/home.mjs): the wall round a picture dissolves into the dark, no cut edge is left standing */
+@media(min-width:2200px) and (min-height:650px){
+html:not(.live) .home{--edge:clamp(72px,4vw,150px)}
+html:not(.live) .open h1{font-size:clamp(5rem,9.6svh,7.4rem)}html:not(.live)[dir=ltr] .open h1{font-size:clamp(3.4rem,6.4svh,5.4rem)}
+html:not(.live) .hello img{-webkit-mask:linear-gradient(to right,#0000,#000 16%,#000 90%,#0000);mask:linear-gradient(to right,#0000,#000 16%,#000 90%,#0000)}
+html:not(.live) .stop:not(.open){background:radial-gradient(ellipse 60% 70% at 50% 55%,#15282d,var(--night))}
+html:not(.live) .care .still{-webkit-mask:linear-gradient(#0000 4%,#000 34%);mask:linear-gradient(#0000 4%,#000 34%)}
+html:not(.live) #s2 .still{-webkit-mask:linear-gradient(to right,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 9%,#000 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(to right,#0000,#000 9%,#000 91%,#0000) intersect,linear-gradient(#0000,#000 9%,#000 91%,#0000)}
+}

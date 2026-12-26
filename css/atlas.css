@@ -52,3 +52,15 @@ html:not(.js) .count,html:not(.js) .now{display:none}
 @media(max-height:500px){.atlas .top{position:absolute;inset-inline-end:auto;width:33%;padding-inline-end:0;gap:8px}.js .atlas .room,.js .room{display:grid;grid-template-columns:33% minmax(0,1fr);grid-template-rows:auto auto}.intro{grid-column:1;display:block;padding:92px 0 20px var(--edge);padding-inline:var(--edge) 14px;position:sticky;top:0;align-self:start}.intro h1{font-size:2rem}.intro p{font-size:1rem;line-height:1.55;margin-top:4px}.js .field{grid-column:2;min-width:0;padding-top:14px}
 .dock{grid-column:1/-1;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) 48px;gap:0 20px;min-height:52px;height:52px;padding-block:0}.kinds{grid-row:auto;grid-column:auto;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.now{display:block}.now b{font-size:1.3rem;white-space:nowrap;display:block;margin-block:-4px}.now :is(span,small){display:none}
 .js .dock:has(input:not(:placeholder-shown)){grid-template-columns:minmax(0,.7fr) minmax(0,1fr) 27%}.js .dock:has(input:focus){grid-template-columns:0 minmax(0,1fr) 40%}.js .dock:has(input:focus) .now{visibility:hidden}.few .finds{padding-top:0}}
+
+
+@media(min-width:1001px) and (min-height:561px){
+.atlas .room{display:flex;flex-direction:column}
+.atlas .intro{order:0;padding-top:110px;padding-bottom:20px}
+.atlas .dock{order:1;position:sticky;top:88px;bottom:auto;min-height:80px;border-block:1px solid #273b40}
+.atlas .field{order:2}
+.atlas .dock .kinds a,.atlas .seek input{font-size:clamp(1rem,1.0vw,1.3rem)}
+.atlas .intro p{font-size:clamp(1rem,1.05vw,1.25rem)}
+}
+.js .wall .shade{opacity:.72}
+

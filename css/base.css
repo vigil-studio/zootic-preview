@@ -31,3 +31,8 @@ h1,h2,h3,.disp{font-family:Ruqaa,serif;font-weight:400;text-wrap:balance}h1{font
 @media(prefers-reduced-motion:no-preference){::view-transition{background:var(--night)}::view-transition-old(root),::view-transition-new(root){animation-duration:.36s;animation-timing-function:ease-out}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .nophoto{display:grid;place-items:center;min-height:9rem;padding:1rem;text-align:center;color:var(--mist);font-size:1rem}
+
+
+/* R3 — wide displays use readable navigation instead of stretching a small header. */
+@media(min-width:2000px){.top .wide,.top .lang,.top .go{font-size:1.15rem}.top .wide{gap:clamp(30px,1.8vw,52px)}.top{padding-block:24px}.brand b{font-size:2rem}.brand i{width:54px;height:54px;background-size:75px}}
+

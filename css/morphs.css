@@ -101,3 +101,13 @@ img[data-w]{mask-image:linear-gradient(90deg,transparent,#000 2.2%,#000 97.8%,tr
 .frog .cap{min-height:0}.nm{min-height:44px}.nm b{font-size:1.2rem;line-height:1.4}.frog .caps.caps{padding-top:clamp(0px,(100svh - 362px)*.3,14px)}.pane{--S:min(52cqw,62cqh);--floor:82cqh}.two .pane{--S:min(29cqw,58cqh)}
 .frog.pair .caps{gap:0 14px;padding-top:8px}.frog.pair .cap .nm>span{display:none}.frog.pair .cap .nm b{font-size:1rem;line-height:1.35}.frog.pair .cap small{line-height:1.3;text-align:start;white-space:normal;order:2;flex:1 0 100%;margin-top:-8px}.frog.pair .cap p{justify-content:flex-start}.frog.pair .cap{padding-top:0}.frog.pair .do.do.do{padding-bottom:10px}
 .corn{margin-top:56px}.corn .caps.caps{grid-template-columns:1fr;padding-top:10px;gap:4px 0}.corn .cap{flex-wrap:nowrap;align-items:center;min-height:48px;padding-top:0;gap:0 16px}.corn .cap+.cap{border-top-color:transparent}.corn .cap.on{border-top-color:var(--lamp)}.corn .cap p{flex:none;min-height:44px}.corn .cap small{display:none}.pick{flex:1 1 auto;min-height:44px}.pick .disp{font-size:1.15rem;line-height:1.15}.chg span{display:none}}
+
+
+@media(min-width:1800px) and (min-height:650px){.morphs .say p,.morphs button,.morphs .tlink{font-size:clamp(1rem,1.0vw,1.4rem)}}
+
+@media(min-width:1300px) and (min-height:650px){
+ .frog .say{display:flex;grid-column:1;grid-row:1/4;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding-block:60px;min-width:0}
+ .frog .say h1{padding:0;line-height:1.2}
+ .frog .say p{align-self:auto;margin:0}
+ .frog .say .do{align-self:auto;padding:6px 0 0;margin:0}
+}

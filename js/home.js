@@ -15,7 +15,10 @@ function show(i){idx=i;H.classList.toggle('moved',i>0);stops.forEach((s,j)=>s.cl
  tools.hidden=!hall||i===N-1;hint.hidden=true;lampLabel();wait()}
 const lampLabel=()=>{const on=!off.has(idx);bLamp.setAttribute('aria-pressed',on);bLamp.setAttribute('aria-label',on?T('أطفئ المصباح','Turn the lamp off'):T('أشعل المصباح','Turn the lamp on'));put(bLamp,on?T('أطفئ المصباح','Lamp off'):T('أشعل المصباح','Lamp on'))};
 // a case whose picture is still on its way shows the stop's own still, never an empty window and never another animal
-const wait=()=>H.classList.toggle('wait',!!hall&&!hall.has(idx));
+const wait=()=>{const w=!hall||!hall.has(idx);H.classList.toggle('wait',!!hall&&w);if(w&&idx)for(const k of[idx,idx+1])fetchStill(stops[k])};
+// the stills are lazy: each one is asked for before the visitor can reach it, never all of them at once
+const fetchStill=s=>{const i=s&&$('.still',s);if(i)i.loading='eager'};
+const near=()=>{if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){fetchStill(x.target);io.unobserve(x.target)}}),{rootMargin:'160% 0px'});stops.forEach(s=>io.observe(s))};if(!live())near();
 function setCare(n){if(n===careN)return;careN=n;careLi.forEach((l,k)=>{l.classList.toggle('on',k+1===n);l.classList.toggle('was',k+1<n);$('button',l).setAttribute('aria-expanded',k+1===n)});hall?.care(n)}
 let jumped=0,pos=0,size='';
 // the header needs ground of its own as soon as words move beneath it; the thumb bar opens when the walk is over
@@ -39,7 +42,7 @@ const enter=()=>{size=innerWidth+'x'+step();H.classList.add('walking');show(0);o
  careLi.forEach((l,k)=>$('button',l).onclick=()=>{if(!live())return;const a=(N-1)*step(),r=walk.offsetHeight-view.offsetHeight-a;scrollTo({top:walk.offsetTop+a+r*[.12,.46,.8][k],behavior:'smooth'})})};
 
 /* ---- back to pictures: the same markup, laid out as a sequence, at the same place ---- */
-function plain(why){if(!live())return;const i=idx,y=scrollY>4&&scrollY<walk.offsetTop+walk.offsetHeight;hall?.destroy();hall=null;H.classList.remove('live','walking','hall','moved','wait','lean');H.dataset.plain=why;
+function plain(why){if(!live())return;const i=idx,y=scrollY>4&&scrollY<walk.offsetTop+walk.offsetHeight;hall?.destroy();hall=null;H.classList.remove('live','walking','hall','moved','wait','lean');H.dataset.plain=why;stops.forEach(s=>s.classList.remove('tight','slim'));view.classList.remove('go');near();
  tools.hidden=prev.hidden=next.hidden=hint.hidden=true;links.forEach((a,k)=>a.href='#'+(k<8?'s'+k:'care'));if(y)scrollTo({top:stops[i].getBoundingClientRect().top+scrollY,behavior:'instant'});past()}
 
 async function start(){
@@ -48,7 +51,7 @@ async function start(){
  let hallMod;try{hallMod=await import('./hall.js')}catch{return plain('module')}
  if(!live())return;const phone=matchMedia('(max-aspect-ratio:4/5),(max-height:560px)').matches,box=()=>{const o=gl.getBoundingClientRect();return frames.map(f=>{const r=f.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height}})};
  try{hall=hallMod.createHall(gl,{dir:ar?1:-1,phone,frames:box,force:new URLSearchParams(location.search).has('soft'),onFail:plain,onPic:wait,solo:()=>flat.matches,onLean:v=>{H.classList.toggle('lean',v);bLean.setAttribute('aria-pressed',v);const t=v?T('ابتعد','Step back'):T('اقترب','Closer');bLean.setAttribute('aria-label',t);put(bLean,t)}})}catch(e){console.warn('hall',e);return plain('gl')}
- fit();onScroll();hall.start();hall.care(careN);await hall.ready;if(!hall)return;H.classList.add('hall');window.__hall=hall;show(idx);
+ fit();onScroll();hall.start();hall.care(careN);await hall.ready;if(!hall)return;H.classList.add('hall');hall.resize();fit();window.__hall=hall;show(idx);
  const light=(x,y)=>{const r=gl.getBoundingClientRect();hall?.light((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2)},free=e=>!e.target.closest?.('a,button,input,.rail,.top,.thumb,dialog');
  view.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&free(e))light(e.clientX,e.clientY)},{passive:true});
  // on a phone the light stands above the thumb and keeps following it while the page moves
