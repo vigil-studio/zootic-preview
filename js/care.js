@@ -24,3 +24,5 @@ if(B){const ar=d.documentElement.lang==='ar',T=(a,e)=>ar?a:e,$=s=>B.querySelecto
 
 // a thing on the shelf and its name in the list answer to each other
 for(const s of d.querySelectorAll('.room .set')){const f=(e,on)=>{const a=e.target.closest?.('[data-i]');if(a)s.querySelectorAll(`[data-i="${a.dataset.i}"]`).forEach(x=>x.classList.toggle('hot',on))};s.addEventListener('pointerover',e=>f(e,true));s.addEventListener('pointerout',e=>f(e,false))}
+// Prepare the independent video photographs before their section enters the viewport.
+{const section=document.querySelector('.r4-watch');if(section&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){section.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');io.disconnect()}},{rootMargin:'1200px 0px'});io.observe(section)}}
