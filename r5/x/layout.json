@@ -1,0 +1,3798 @@
+{
+ "units": "m",
+ "rooms": [
+  {
+   "id": "forest",
+   "ar": "الغابة",
+   "en": "Forest",
+   "z": [
+    3,
+    -17
+   ],
+   "hw": 3.6,
+   "h": 4.1
+  },
+  {
+   "id": "water",
+   "ar": "الماء",
+   "en": "Water",
+   "z": [
+    -17,
+    -33
+   ],
+   "hw": 4.1,
+   "h": 4.4
+  },
+  {
+   "id": "desert",
+   "ar": "الصحراء",
+   "en": "Desert",
+   "z": [
+    -33,
+    -53
+   ],
+   "hw": 4.4,
+   "h": 4.2
+  },
+  {
+   "id": "serpents",
+   "ar": "الثعابين",
+   "en": "Serpents",
+   "z": [
+    -53,
+    -78
+   ],
+   "hw": 5.0,
+   "h": 4.6
+  },
+  {
+   "id": "mammals",
+   "ar": "الثدييات",
+   "en": "Mammals",
+   "z": [
+    -78,
+    -96
+   ],
+   "hw": 4.6,
+   "h": 5.0
+  }
+ ],
+ "modules": [
+  {
+   "sec": "forest",
+   "kind": "bay",
+   "pos": [
+    -3.105,
+    0,
+    -1.6
+   ],
+   "yaw": 38,
+   "size": [
+    1.35,
+    0.62,
+    0.7
+   ],
+   "tank": "370599683"
+  },
+  {
+   "sec": "forest",
+   "kind": "bay",
+   "pos": [
+    3.088,
+    0,
+    -3.6
+   ],
+   "yaw": -38,
+   "size": [
+    1.75,
+    0.6,
+    0.75
+   ],
+   "tank": "1251616639"
+  },
+  {
+   "sec": "forest",
+   "kind": "rack",
+   "pos": [
+    -2.98,
+    0,
+    -5.2
+   ],
+   "yaw": 42,
+   "size": [
+    1.5,
+    2.0,
+    0.46
+   ],
+   "mat": "oak",
+   "shelves": [
+    0.62,
+    1.38
+   ]
+  },
+  {
+   "sec": "forest",
+   "kind": "bay",
+   "pos": [
+    3.0,
+    0,
+    -7.4
+   ],
+   "yaw": -38,
+   "size": [
+    2.3,
+    0.42,
+    1.0
+   ],
+   "tank": "1678419711"
+  },
+  {
+   "sec": "forest",
+   "kind": "bay",
+   "pos": [
+    -3.123,
+    0,
+    -8.9
+   ],
+   "yaw": 38,
+   "size": [
+    1.15,
+    0.55,
+    0.65
+   ],
+   "tank": "2064413355"
+  },
+  {
+   "sec": "forest",
+   "kind": "rack",
+   "pos": [
+    2.98,
+    0,
+    -11.0
+   ],
+   "yaw": -42,
+   "size": [
+    1.5,
+    2.24,
+    0.46
+   ],
+   "mat": "steel",
+   "shelves": [
+    0.7,
+    1.62
+   ]
+  },
+  {
+   "sec": "forest",
+   "kind": "plinth",
+   "pos": [
+    -0.9,
+    0,
+    -12.2
+   ],
+   "yaw": 14,
+   "size": [
+    0.5,
+    1.02,
+    0.4
+   ],
+   "mat": "oak"
+  },
+  {
+   "sec": "forest",
+   "kind": "bay",
+   "pos": [
+    -3.018,
+    0,
+    -13.0
+   ],
+   "yaw": 38,
+   "size": [
+    2.1,
+    0.4,
+    0.95
+   ],
+   "tank": "9620672"
+  },
+  {
+   "sec": "forest",
+   "kind": "bay",
+   "pos": [
+    3.035,
+    0,
+    -14.9
+   ],
+   "yaw": -38,
+   "size": [
+    2.0,
+    0.5,
+    0.9
+   ],
+   "tank": "448281680"
+  },
+  {
+   "sec": "water",
+   "kind": "bay",
+   "pos": [
+    -3.43,
+    0,
+    -19.6
+   ],
+   "yaw": 38,
+   "size": [
+    3.0,
+    0.3,
+    1.2
+   ],
+   "tank": "346663755"
+  },
+  {
+   "sec": "water",
+   "kind": "plinth",
+   "pos": [
+    1.15,
+    0,
+    -20.6
+   ],
+   "yaw": -22,
+   "size": [
+    1.11,
+    0.9,
+    0.48
+   ],
+   "mat": "concrete"
+  },
+  {
+   "sec": "water",
+   "kind": "rack",
+   "pos": [
+    3.48,
+    0,
+    -22.9
+   ],
+   "yaw": -42,
+   "size": [
+    1.35,
+    2.48,
+    0.46
+   ],
+   "mat": "oak",
+   "shelves": [
+    0.6,
+    1.24,
+    1.86
+   ]
+  },
+  {
+   "sec": "water",
+   "kind": "bay",
+   "pos": [
+    -3.517,
+    0,
+    -24.4
+   ],
+   "yaw": 38,
+   "size": [
+    2.2,
+    0.45,
+    0.95
+   ],
+   "tank": "639118027"
+  },
+  {
+   "sec": "water",
+   "kind": "rack",
+   "pos": [
+    -3.48,
+    0,
+    -27.2
+   ],
+   "yaw": 42,
+   "size": [
+    1.35,
+    2.08,
+    0.46
+   ],
+   "mat": "steel",
+   "shelves": [
+    0.78,
+    1.46
+   ]
+  },
+  {
+   "sec": "water",
+   "kind": "plinth",
+   "pos": [
+    0.7,
+    0,
+    -28.0
+   ],
+   "yaw": -10,
+   "size": [
+    0.46,
+    1.05,
+    0.4
+   ],
+   "mat": "oak"
+  },
+  {
+   "sec": "water",
+   "kind": "bay",
+   "pos": [
+    3.465,
+    0,
+    -29.6
+   ],
+   "yaw": -38,
+   "size": [
+    2.6,
+    0.4,
+    1.1
+   ],
+   "tank": "784899097"
+  },
+  {
+   "sec": "desert",
+   "kind": "bay",
+   "pos": [
+    3.765,
+    0,
+    -35.2
+   ],
+   "yaw": -38,
+   "size": [
+    2.2,
+    0.42,
+    1.1
+   ],
+   "tank": "29277590"
+  },
+  {
+   "sec": "desert",
+   "kind": "bay",
+   "pos": [
+    -3.8,
+    0,
+    -36.3
+   ],
+   "yaw": 38,
+   "size": [
+    2.3,
+    0.45,
+    1.0
+   ],
+   "tank": "454173866"
+  },
+  {
+   "sec": "desert",
+   "kind": "rack",
+   "pos": [
+    3.78,
+    0,
+    -38.8
+   ],
+   "yaw": -42,
+   "size": [
+    1.5,
+    1.98,
+    0.46
+   ],
+   "mat": "oak",
+   "shelves": [
+    0.66,
+    1.36
+   ]
+  },
+  {
+   "sec": "desert",
+   "kind": "table",
+   "pos": [
+    -0.5,
+    0,
+    -39.6
+   ],
+   "yaw": 12,
+   "size": [
+    1.18,
+    0.86,
+    0.62
+   ],
+   "mat": "concrete",
+   "tilt": 0
+  },
+  {
+   "sec": "desert",
+   "kind": "bay",
+   "pos": [
+    -3.853,
+    0,
+    -41.4
+   ],
+   "yaw": 38,
+   "size": [
+    1.5,
+    0.5,
+    0.85
+   ],
+   "tank": "1107282079"
+  },
+  {
+   "sec": "desert",
+   "kind": "bay",
+   "pos": [
+    3.695,
+    0,
+    -42.8
+   ],
+   "yaw": -38,
+   "size": [
+    2.7,
+    0.3,
+    1.3
+   ],
+   "tank": "1299053743"
+  },
+  {
+   "sec": "desert",
+   "kind": "rack",
+   "pos": [
+    -3.78,
+    0,
+    -44.4
+   ],
+   "yaw": 42,
+   "size": [
+    1.6,
+    1.94,
+    0.46
+   ],
+   "mat": "steel",
+   "shelves": [
+    0.62,
+    1.32
+   ]
+  },
+  {
+   "sec": "desert",
+   "kind": "table",
+   "pos": [
+    0.6,
+    0,
+    -45.9
+   ],
+   "yaw": -16,
+   "size": [
+    1.18,
+    0.84,
+    0.66
+   ],
+   "mat": "oak",
+   "tilt": 0
+  },
+  {
+   "sec": "desert",
+   "kind": "bay",
+   "pos": [
+    3.87,
+    0,
+    -47.6
+   ],
+   "yaw": -38,
+   "size": [
+    1.45,
+    0.52,
+    0.8
+   ],
+   "tank": "2016890876"
+  },
+  {
+   "sec": "desert",
+   "kind": "bay",
+   "pos": [
+    -3.905,
+    0,
+    -48.3
+   ],
+   "yaw": 38,
+   "size": [
+    1.3,
+    0.6,
+    0.7
+   ],
+   "tank": "1886999237"
+  },
+  {
+   "sec": "desert",
+   "kind": "rack",
+   "pos": [
+    3.78,
+    0,
+    -50.4
+   ],
+   "yaw": -42,
+   "size": [
+    1.5,
+    2.04,
+    0.46
+   ],
+   "mat": "oak",
+   "shelves": [
+    0.66,
+    1.42
+   ]
+  },
+  {
+   "sec": "desert",
+   "kind": "rack",
+   "pos": [
+    -3.78,
+    0,
+    -50.8
+   ],
+   "yaw": 42,
+   "size": [
+    1.3,
+    1.42,
+    0.46
+   ],
+   "mat": "oak",
+   "shelves": [
+    0.8
+   ]
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    -0.9,
+    0,
+    -55.6
+   ],
+   "yaw": 10,
+   "size": [
+    1.21,
+    0.8,
+    0.96
+   ],
+   "mat": "concrete",
+   "tilt": 0
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    3.5,
+    0,
+    -56.6
+   ],
+   "yaw": -52,
+   "size": [
+    1.84,
+    0.86,
+    0.94
+   ],
+   "mat": "oak",
+   "tilt": 24
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    -3.6,
+    0,
+    -57.8
+   ],
+   "yaw": 50,
+   "size": [
+    1.68,
+    0.86,
+    1.08
+   ],
+   "mat": "oak",
+   "tilt": 24
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    1.0,
+    0,
+    -59.2
+   ],
+   "yaw": -14,
+   "size": [
+    2.85,
+    0.74,
+    0.96
+   ],
+   "mat": "oak",
+   "tilt": 0
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    -3.5,
+    0,
+    -61.2
+   ],
+   "yaw": 46,
+   "size": [
+    1.84,
+    0.92,
+    0.94
+   ],
+   "mat": "steel",
+   "tilt": 26
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    3.6,
+    0,
+    -61.4
+   ],
+   "yaw": -48,
+   "size": [
+    1.99,
+    0.86,
+    1.08
+   ],
+   "mat": "steel",
+   "tilt": 24
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    -0.8,
+    0,
+    -63.0
+   ],
+   "yaw": 18,
+   "size": [
+    2.66,
+    0.82,
+    0.94
+   ],
+   "mat": "concrete",
+   "tilt": 0
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    3.6,
+    0,
+    -65.6
+   ],
+   "yaw": -46,
+   "size": [
+    1.84,
+    0.9,
+    0.94
+   ],
+   "mat": "oak",
+   "tilt": 26
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    -3.6,
+    0,
+    -65.4
+   ],
+   "yaw": 48,
+   "size": [
+    2.03,
+    0.84,
+    0.96
+   ],
+   "mat": "oak",
+   "tilt": 22
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    0.9,
+    0,
+    -67.2
+   ],
+   "yaw": -10,
+   "size": [
+    2.15,
+    0.7,
+    0.96
+   ],
+   "mat": "oak",
+   "tilt": 0
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    -3.6,
+    0,
+    -69.2
+   ],
+   "yaw": 46,
+   "size": [
+    1.8,
+    0.9,
+    1.08
+   ],
+   "mat": "steel",
+   "tilt": 26
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    3.6,
+    0,
+    -69.8
+   ],
+   "yaw": -50,
+   "size": [
+    1.84,
+    0.84,
+    0.94
+   ],
+   "mat": "concrete",
+   "tilt": 24
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    -0.7,
+    0,
+    -71.0
+   ],
+   "yaw": 12,
+   "size": [
+    2.03,
+    0.84,
+    0.96
+   ],
+   "mat": "steel",
+   "tilt": 0
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    3.5,
+    0,
+    -73.8
+   ],
+   "yaw": -46,
+   "size": [
+    1.84,
+    0.88,
+    0.94
+   ],
+   "mat": "oak",
+   "tilt": 24
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    -3.5,
+    0,
+    -73.2
+   ],
+   "yaw": 46,
+   "size": [
+    2.03,
+    0.86,
+    0.96
+   ],
+   "mat": "oak",
+   "tilt": 24
+  },
+  {
+   "sec": "serpents",
+   "kind": "table",
+   "pos": [
+    0.7,
+    0,
+    -74.8
+   ],
+   "yaw": -12,
+   "size": [
+    2.78,
+    0.76,
+    0.94
+   ],
+   "mat": "concrete",
+   "tilt": 0
+  },
+  {
+   "sec": "mammals",
+   "kind": "bay",
+   "pos": [
+    -3.86,
+    0,
+    -80.8
+   ],
+   "yaw": 38,
+   "size": [
+    2.8,
+    0.25,
+    1.4
+   ],
+   "tank": "1096568963"
+  },
+  {
+   "sec": "mammals",
+   "kind": "bay",
+   "pos": [
+    3.965,
+    0,
+    -81.6
+   ],
+   "yaw": -38,
+   "size": [
+    2.1,
+    0.4,
+    1.1
+   ],
+   "tank": "187664415"
+  },
+  {
+   "sec": "mammals",
+   "kind": "plinth",
+   "pos": [
+    -0.6,
+    0,
+    -84.0
+   ],
+   "yaw": 12,
+   "size": [
+    0.6799999999999999,
+    0.92,
+    0.52
+   ],
+   "mat": "oak"
+  },
+  {
+   "sec": "mammals",
+   "kind": "bay",
+   "pos": [
+    4.0,
+    0,
+    -85.4
+   ],
+   "yaw": -38,
+   "size": [
+    1.9,
+    0.45,
+    1.0
+   ],
+   "tank": "1105435145"
+  },
+  {
+   "sec": "mammals",
+   "kind": "bay",
+   "pos": [
+    -4.018,
+    0,
+    -85.6
+   ],
+   "yaw": 38,
+   "size": [
+    1.7,
+    0.5,
+    0.95
+   ],
+   "tank": "318734807"
+  },
+  {
+   "sec": "mammals",
+   "kind": "rack",
+   "pos": [
+    3.98,
+    0,
+    -88.6
+   ],
+   "yaw": -42,
+   "size": [
+    1.5,
+    2.06,
+    0.46
+   ],
+   "mat": "oak",
+   "shelves": [
+    0.7,
+    1.44
+   ]
+  },
+  {
+   "sec": "mammals",
+   "kind": "bay",
+   "pos": [
+    -4.018,
+    0,
+    -89.2
+   ],
+   "yaw": 38,
+   "size": [
+    1.9,
+    0.5,
+    0.95
+   ],
+   "tank": "1865231826"
+  },
+  {
+   "sec": "mammals",
+   "kind": "plinth",
+   "pos": [
+    0.4,
+    0,
+    -90.4
+   ],
+   "yaw": -10,
+   "size": [
+    0.52,
+    1.0,
+    0.46
+   ],
+   "mat": "concrete"
+  },
+  {
+   "sec": "mammals",
+   "kind": "bay",
+   "pos": [
+    -4.07,
+    0,
+    -92.6
+   ],
+   "yaw": 38,
+   "size": [
+    1.4,
+    0.55,
+    0.8
+   ],
+   "tank": "1041792652"
+  },
+  {
+   "sec": "mammals",
+   "kind": "rack",
+   "pos": [
+    3.98,
+    0,
+    -92.2
+   ],
+   "yaw": -42,
+   "size": [
+    1.35,
+    1.4,
+    0.46
+   ],
+   "mat": "steel",
+   "shelves": [
+    0.78
+   ]
+  }
+ ],
+ "tanks": [
+  {
+   "id": "370599683",
+   "sec": "forest",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.35,
+    1.15,
+    0.7
+   ],
+   "pos": [
+    -3.105,
+    0.62,
+    -1.6
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "forest",
+   "white": false,
+   "animal": 0.4,
+   "C": [
+    0,
+    0.644,
+    2.375
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1251616639",
+   "sec": "forest",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.75,
+    1.25,
+    0.75
+   ],
+   "pos": [
+    3.088,
+    0.6,
+    -3.6
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "rainforest",
+   "white": false,
+   "animal": 0.55,
+   "C": [
+    0,
+    0.7,
+    2.576
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1245692906",
+   "sec": "forest",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.52,
+    0.62,
+    0.42
+   ],
+   "pos": [
+    -3.248,
+    0.62,
+    -4.945
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "bark",
+   "white": false,
+   "animal": 0.2,
+   "C": [
+    0,
+    0.347,
+    1.302
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1375858551",
+   "sec": "forest",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "pos": [
+    -2.736,
+    0.62,
+    -5.407
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "bark",
+   "white": false,
+   "animal": 0.2,
+   "C": [
+    0,
+    0.28,
+    1.09
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1418608167",
+   "sec": "forest",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.44,
+    0.6,
+    0.4
+   ],
+   "pos": [
+    -3.271,
+    1.38,
+    -4.911
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "bark",
+   "white": false,
+   "animal": 0.2,
+   "C": [
+    0,
+    0.336,
+    1.257
+   ],
+   "fov": 38
+  },
+  {
+   "id": "168180205",
+   "sec": "forest",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.7,
+    0.46,
+    0.42
+   ],
+   "pos": [
+    -2.765,
+    1.38,
+    -5.38
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "bark",
+   "white": false,
+   "animal": 0.2,
+   "C": [
+    0,
+    0.258,
+    1.02
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1678419711",
+   "sec": "forest",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.3,
+    1.7,
+    1.0
+   ],
+   "pos": [
+    3.0,
+    0.42,
+    -7.4
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "forest",
+   "white": false,
+   "animal": 0.95,
+   "C": [
+    0,
+    0.952,
+    3.493
+   ],
+   "fov": 38
+  },
+  {
+   "id": "2064413355",
+   "sec": "forest",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.15,
+    1.45,
+    0.65
+   ],
+   "pos": [
+    -3.123,
+    0.55,
+    -8.9
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "rainforest",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    0.812,
+    2.878
+   ],
+   "fov": 38
+  },
+  {
+   "id": "962774074",
+   "sec": "forest",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.8,
+    0.72,
+    0.44
+   ],
+   "pos": [
+    2.779,
+    0.7,
+    -11.181
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "rock",
+   "white": false,
+   "animal": 0.3,
+   "C": [
+    0,
+    0.403,
+    1.488
+   ],
+   "fov": 38
+  },
+  {
+   "id": "143580972",
+   "sec": "forest",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.46,
+    0.72,
+    0.42
+   ],
+   "pos": [
+    3.3,
+    0.7,
+    -10.698
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "bamboo",
+   "white": false,
+   "animal": 0.22,
+   "C": [
+    0,
+    0.403,
+    1.478
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1987912619",
+   "sec": "forest",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.6,
+    0.48,
+    0.42
+   ],
+   "pos": [
+    2.973,
+    1.62,
+    -10.993
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "bark",
+   "white": false,
+   "animal": 0.2,
+   "C": [
+    0,
+    0.269,
+    1.055
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1200340688",
+   "sec": "forest",
+   "mod": "plinth",
+   "flat": false,
+   "box": [
+    0.44,
+    0.4,
+    0.34
+   ],
+   "pos": [
+    -0.9,
+    1.02,
+    -12.2
+   ],
+   "yaw": 14,
+   "tilt": 0,
+   "frame": "frameless",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.13,
+   "C": [
+    0,
+    0.224,
+    0.874
+   ],
+   "fov": 38
+  },
+  {
+   "id": "9620672",
+   "sec": "forest",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.1,
+    1.75,
+    0.95
+   ],
+   "pos": [
+    -3.018,
+    0.4,
+    -13.0
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "forest",
+   "white": false,
+   "animal": 0.95,
+   "C": [
+    0,
+    0.98,
+    3.557
+   ],
+   "fov": 38
+  },
+  {
+   "id": "448281680",
+   "sec": "forest",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.0,
+    1.4,
+    0.9
+   ],
+   "pos": [
+    3.035,
+    0.5,
+    -14.9
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "rock",
+   "white": false,
+   "animal": 0.9,
+   "C": [
+    0,
+    0.784,
+    2.915
+   ],
+   "fov": 38
+  },
+  {
+   "id": "346663755",
+   "sec": "water",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    3.0,
+    1.8,
+    1.2
+   ],
+   "pos": [
+    -3.43,
+    0.3,
+    -19.6
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "river",
+   "white": false,
+   "animal": 1.25,
+   "C": [
+    0,
+    1.008,
+    3.84
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1878027484",
+   "sec": "water",
+   "mod": "plinth",
+   "flat": false,
+   "box": [
+    1.05,
+    0.56,
+    0.42
+   ],
+   "pos": [
+    1.15,
+    0.9,
+    -20.6
+   ],
+   "yaw": -22,
+   "tilt": 0,
+   "frame": "frameless",
+   "habitat": "water",
+   "white": true,
+   "animal": 0.24,
+   "C": [
+    0,
+    0.314,
+    1.344
+   ],
+   "fov": 38
+  },
+  {
+   "id": "656155187",
+   "sec": "water",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.56,
+    0.4,
+    0.42
+   ],
+   "pos": [
+    3.266,
+    0.6,
+    -23.079
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "moss",
+   "white": false,
+   "animal": 0.14,
+   "C": [
+    0,
+    0.224,
+    0.914
+   ],
+   "fov": 38
+  },
+  {
+   "id": "534265916",
+   "sec": "water",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.44,
+    0.46,
+    0.42
+   ],
+   "pos": [
+    3.725,
+    0.6,
+    -22.666
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "moss",
+   "white": false,
+   "animal": 0.14,
+   "C": [
+    0,
+    0.258,
+    1.02
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1937823924",
+   "sec": "water",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.72,
+    0.44,
+    0.42
+   ],
+   "pos": [
+    3.473,
+    1.24,
+    -22.893
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "moss",
+   "white": false,
+   "animal": 0.14,
+   "C": [
+    0,
+    0.246,
+    0.988
+   ],
+   "fov": 38
+  },
+  {
+   "id": "2021686988",
+   "sec": "water",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.42,
+    0.38,
+    0.4
+   ],
+   "pos": [
+    3.213,
+    1.86,
+    -23.114
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "moss",
+   "white": false,
+   "animal": 0.14,
+   "C": [
+    0,
+    0.213,
+    0.869
+   ],
+   "fov": 38
+  },
+  {
+   "id": "95849980",
+   "sec": "water",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.56,
+    0.38,
+    0.4
+   ],
+   "pos": [
+    3.669,
+    1.86,
+    -22.703
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "moss",
+   "white": false,
+   "animal": 0.14,
+   "C": [
+    0,
+    0.213,
+    0.869
+   ],
+   "fov": 38
+  },
+  {
+   "id": "639118027",
+   "sec": "water",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.2,
+    1.5,
+    0.95
+   ],
+   "pos": [
+    -3.517,
+    0.45,
+    -24.4
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "river",
+   "white": false,
+   "animal": 0.9,
+   "C": [
+    0,
+    0.84,
+    3.116
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1228508893",
+   "sec": "water",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.62,
+    0.46,
+    0.44
+   ],
+   "pos": [
+    -3.694,
+    0.78,
+    -27.007
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "moss",
+   "white": false,
+   "animal": 0.14,
+   "C": [
+    0,
+    0.258,
+    1.03
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1723443833",
+   "sec": "water",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.5,
+    0.46,
+    0.44
+   ],
+   "pos": [
+    -3.221,
+    0.78,
+    -27.433
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "moss",
+   "white": false,
+   "animal": 0.14,
+   "C": [
+    0,
+    0.258,
+    1.03
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1130485769",
+   "sec": "water",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.5,
+    0.42,
+    0.42
+   ],
+   "pos": [
+    -3.473,
+    1.46,
+    -27.193
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "moss",
+   "white": false,
+   "animal": 0.14,
+   "C": [
+    0,
+    0.235,
+    0.95
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1254189558",
+   "sec": "water",
+   "mod": "plinth",
+   "flat": false,
+   "box": [
+    0.4,
+    0.4,
+    0.34
+   ],
+   "pos": [
+    0.7,
+    1.05,
+    -28.0
+   ],
+   "yaw": -10,
+   "tilt": 0,
+   "frame": "frameless",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.12,
+   "C": [
+    0,
+    0.224,
+    0.874
+   ],
+   "fov": 38
+  },
+  {
+   "id": "784899097",
+   "sec": "water",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.6,
+    1.35,
+    1.1
+   ],
+   "pos": [
+    3.465,
+    0.4,
+    -29.6
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "river",
+   "white": false,
+   "animal": 1.1,
+   "C": [
+    0,
+    0.756,
+    3.358
+   ],
+   "fov": 38
+  },
+  {
+   "id": "29277590",
+   "sec": "desert",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.2,
+    1.0,
+    1.1
+   ],
+   "pos": [
+    3.765,
+    0.42,
+    -35.2
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    0.56,
+    2.926
+   ],
+   "fov": 38
+  },
+  {
+   "id": "454173866",
+   "sec": "desert",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.3,
+    1.1,
+    1.0
+   ],
+   "pos": [
+    -3.8,
+    0.45,
+    -36.3
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.9,
+   "C": [
+    0,
+    0.616,
+    2.984
+   ],
+   "fov": 38
+  },
+  {
+   "id": "230936530",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.95,
+    0.5,
+    0.48
+   ],
+   "pos": [
+    3.793,
+    0.66,
+    -38.815
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.36,
+   "C": [
+    0,
+    0.28,
+    1.266
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1964839942",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.6,
+    0.44,
+    0.46
+   ],
+   "pos": [
+    3.517,
+    1.36,
+    -39.051
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.2,
+   "C": [
+    0,
+    0.246,
+    1.005
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1093988231",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.64,
+    0.4,
+    0.46
+   ],
+   "pos": [
+    4.042,
+    1.36,
+    -38.578
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.21,
+   "C": [
+    0,
+    0.224,
+    0.934
+   ],
+   "fov": 38
+  },
+  {
+   "id": "505595908",
+   "sec": "desert",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.52,
+    0.24,
+    0.46
+   ],
+   "pos": [
+    -0.745,
+    0.86,
+    -39.548
+   ],
+   "yaw": 12,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "lava",
+   "white": false,
+   "animal": 0.17,
+   "C": [
+    0,
+    0.91,
+    0.437
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1304459504",
+   "sec": "desert",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.42,
+    0.24,
+    0.42
+   ],
+   "pos": [
+    -0.207,
+    0.86,
+    -39.662
+   ],
+   "yaw": 12,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "soil",
+   "white": false,
+   "animal": 0.15,
+   "C": [
+    0,
+    0.735,
+    0.399
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1107282079",
+   "sec": "desert",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.5,
+    1.25,
+    0.85
+   ],
+   "pos": [
+    -3.853,
+    0.5,
+    -41.4
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.3,
+   "C": [
+    0,
+    0.7,
+    2.626
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1299053743",
+   "sec": "desert",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.7,
+    1.9,
+    1.3
+   ],
+   "pos": [
+    3.695,
+    0.3,
+    -42.8
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "savanna",
+   "white": false,
+   "animal": 0.75,
+   "C": [
+    0,
+    1.064,
+    3.996
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1972423882",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.62,
+    0.4,
+    0.46
+   ],
+   "pos": [
+    -4.106,
+    0.62,
+    -44.12
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.21,
+   "C": [
+    0,
+    0.224,
+    0.934
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1041210095",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.8,
+    0.52,
+    0.46
+   ],
+   "pos": [
+    -3.534,
+    0.62,
+    -44.635
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.36,
+   "C": [
+    0,
+    0.291,
+    1.146
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1461688518",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    1.1,
+    0.44,
+    0.46
+   ],
+   "pos": [
+    -3.787,
+    1.32,
+    -44.407
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.45,
+   "C": [
+    0,
+    0.246,
+    1.418
+   ],
+   "fov": 38
+  },
+  {
+   "id": "514912642",
+   "sec": "desert",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.44,
+    0.22,
+    0.42
+   ],
+   "pos": [
+    0.321,
+    0.84,
+    -45.98
+   ],
+   "yaw": -16,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "soil",
+   "white": false,
+   "animal": 0.15,
+   "C": [
+    0,
+    0.77,
+    0.399
+   ],
+   "fov": 38
+  },
+  {
+   "id": "988122460",
+   "sec": "desert",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.5,
+    0.26,
+    0.5
+   ],
+   "pos": [
+    0.85,
+    0.84,
+    -45.828
+   ],
+   "yaw": -16,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "soil",
+   "white": false,
+   "animal": 0.15,
+   "C": [
+    0,
+    0.875,
+    0.475
+   ],
+   "fov": 38
+  },
+  {
+   "id": "2016890876",
+   "sec": "desert",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.45,
+    1.15,
+    0.8
+   ],
+   "pos": [
+    3.87,
+    0.52,
+    -47.6
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "desert",
+   "white": false,
+   "animal": 0.3,
+   "C": [
+    0,
+    0.644,
+    2.425
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1886999237",
+   "sec": "desert",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.3,
+    1.0,
+    0.7
+   ],
+   "pos": [
+    -3.905,
+    0.6,
+    -48.3
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.4,
+   "C": [
+    0,
+    0.56,
+    2.111
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1156327256",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    1.05,
+    0.56,
+    0.48
+   ],
+   "pos": [
+    3.793,
+    0.66,
+    -50.415
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.5,
+   "C": [
+    0,
+    0.314,
+    1.374
+   ],
+   "fov": 38
+  },
+  {
+   "id": "2033407792",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.86,
+    0.46,
+    0.46
+   ],
+   "pos": [
+    3.608,
+    1.42,
+    -50.568
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.38,
+   "C": [
+    0,
+    0.258,
+    1.159
+   ],
+   "fov": 38
+  },
+  {
+   "id": "19977830",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.4,
+    0.34,
+    0.4
+   ],
+   "pos": [
+    4.116,
+    1.42,
+    -50.071
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.16,
+   "C": [
+    0,
+    0.19,
+    0.799
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1159457023",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.66,
+    0.44,
+    0.44
+   ],
+   "pos": [
+    -3.958,
+    0.8,
+    -50.639
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.24,
+   "C": [
+    0,
+    0.246,
+    0.995
+   ],
+   "fov": 38
+  },
+  {
+   "id": "998611913",
+   "sec": "desert",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.4,
+    0.36,
+    0.4
+   ],
+   "pos": [
+    -3.492,
+    0.8,
+    -51.033
+   ],
+   "yaw": 42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.12,
+   "C": [
+    0,
+    0.202,
+    0.834
+   ],
+   "fov": 38
+  },
+  {
+   "id": "359532672",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    1.05,
+    0.24,
+    0.8
+   ],
+   "pos": [
+    -0.9,
+    0.8,
+    -55.6
+   ],
+   "yaw": 10,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.838,
+    0.76
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1626626416",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    3.248,
+    0.86,
+    -56.923
+   ],
+   "yaw": -52,
+   "tilt": 24,
+   "frame": "oak",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1779520690",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    3.789,
+    0.86,
+    -56.23
+   ],
+   "yaw": -52,
+   "tilt": 24,
+   "frame": "brass",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "499140580",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    -3.851,
+    0.86,
+    -57.501
+   ],
+   "yaw": 50,
+   "tilt": 24,
+   "frame": "steel",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "2102867332",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.7,
+    0.24,
+    0.92
+   ],
+   "pos": [
+    -3.336,
+    0.86,
+    -58.114
+   ],
+   "yaw": 50,
+   "tilt": 24,
+   "frame": "frameless",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.61,
+    0.874
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1262426778",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    0.054,
+    0.74,
+    -59.436
+   ],
+   "yaw": -14,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1877312288",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    1.05,
+    0.24,
+    0.8
+   ],
+   "pos": [
+    1.0,
+    0.74,
+    -59.2
+   ],
+   "yaw": -14,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.838,
+    0.76
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1750177867",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    1.946,
+    0.74,
+    -58.964
+   ],
+   "yaw": -14,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "chips",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "458570921",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    -3.785,
+    0.92,
+    -60.905
+   ],
+   "yaw": 46,
+   "tilt": 26,
+   "frame": "steel",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "410032374",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    -3.174,
+    0.92,
+    -61.538
+   ],
+   "yaw": 46,
+   "tilt": 26,
+   "frame": "frameless",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1090946080",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.7,
+    0.24,
+    0.92
+   ],
+   "pos": [
+    3.222,
+    0.86,
+    -61.82
+   ],
+   "yaw": -48,
+   "tilt": 24,
+   "frame": "steel",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.61,
+    0.874
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1965949038",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    1.05,
+    0.24,
+    0.8
+   ],
+   "pos": [
+    3.861,
+    0.86,
+    -61.11
+   ],
+   "yaw": -48,
+   "tilt": 24,
+   "frame": "oak",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.838,
+    0.76
+   ],
+   "fov": 38
+  },
+  {
+   "id": "654334215",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    -1.637,
+    0.82,
+    -62.728
+   ],
+   "yaw": 18,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1283516230",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    -0.8,
+    0.82,
+    -63.0
+   ],
+   "yaw": 18,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "chips",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "429573957",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    0.037,
+    0.82,
+    -63.272
+   ],
+   "yaw": 18,
+   "tilt": 0,
+   "frame": "frameless",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1099244223",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    3.315,
+    0.9,
+    -65.895
+   ],
+   "yaw": -46,
+   "tilt": 26,
+   "frame": "steel",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1428278757",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    3.926,
+    0.9,
+    -65.262
+   ],
+   "yaw": -46,
+   "tilt": 26,
+   "frame": "oak",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1618376",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    1.05,
+    0.24,
+    0.8
+   ],
+   "pos": [
+    -3.874,
+    0.84,
+    -65.095
+   ],
+   "yaw": 48,
+   "tilt": 22,
+   "frame": "brass",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.838,
+    0.76
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1748027431",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    -3.222,
+    0.84,
+    -65.82
+   ],
+   "yaw": 48,
+   "tilt": 22,
+   "frame": "steel",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1950373059",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    0.344,
+    0.7,
+    -67.298
+   ],
+   "yaw": -10,
+   "tilt": 0,
+   "frame": "frameless",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "201521889",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    1.05,
+    0.24,
+    0.8
+   ],
+   "pos": [
+    1.363,
+    0.7,
+    -67.118
+   ],
+   "yaw": -10,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.838,
+    0.76
+   ],
+   "fov": 38
+  },
+  {
+   "id": "2046062755",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.7,
+    0.24,
+    0.92
+   ],
+   "pos": [
+    -3.926,
+    0.9,
+    -68.862
+   ],
+   "yaw": 46,
+   "tilt": 26,
+   "frame": "oak",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.61,
+    0.874
+   ],
+   "fov": 38
+  },
+  {
+   "id": "216072863",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    -3.329,
+    0.9,
+    -69.481
+   ],
+   "yaw": 46,
+   "tilt": 26,
+   "frame": "brass",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "53398113",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    3.298,
+    0.84,
+    -70.16
+   ],
+   "yaw": -50,
+   "tilt": 24,
+   "frame": "steel",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "634604055",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    3.864,
+    0.84,
+    -69.486
+   ],
+   "yaw": -50,
+   "tilt": 24,
+   "frame": "frameless",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "658835745",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    1.05,
+    0.24,
+    0.8
+   ],
+   "pos": [
+    -1.101,
+    0.84,
+    -70.915
+   ],
+   "yaw": 12,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "chips",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.838,
+    0.76
+   ],
+   "fov": 38
+  },
+  {
+   "id": "939684463",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    -0.147,
+    0.84,
+    -71.117
+   ],
+   "yaw": 12,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "940075680",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    3.215,
+    0.88,
+    -74.095
+   ],
+   "yaw": -46,
+   "tilt": 24,
+   "frame": "brass",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "951225113",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    3.826,
+    0.88,
+    -73.462
+   ],
+   "yaw": -46,
+   "tilt": 24,
+   "frame": "steel",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "95232152",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    -3.892,
+    0.86,
+    -72.794
+   ],
+   "yaw": 46,
+   "tilt": 24,
+   "frame": "frameless",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "997859802",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    1.05,
+    0.24,
+    0.8
+   ],
+   "pos": [
+    -3.215,
+    0.86,
+    -73.495
+   ],
+   "yaw": 46,
+   "tilt": 24,
+   "frame": "steel",
+   "habitat": "chips",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    1.838,
+    0.76
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1826771899",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    -0.161,
+    0.76,
+    -74.983
+   ],
+   "yaw": -12,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "chips",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "637318177",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.74,
+    0.24,
+    0.74
+   ],
+   "pos": [
+    0.7,
+    0.76,
+    -74.8
+   ],
+   "yaw": -12,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "sand",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.295,
+    0.703
+   ],
+   "fov": 38
+  },
+  {
+   "id": "647207499",
+   "sec": "serpents",
+   "mod": "table",
+   "flat": true,
+   "box": [
+    0.86,
+    0.24,
+    0.78
+   ],
+   "pos": [
+    1.561,
+    0.76,
+    -74.617
+   ],
+   "yaw": -12,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "gravel",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    1.505,
+    0.741
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1096568963",
+   "sec": "mammals",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.8,
+    2.3,
+    1.4
+   ],
+   "pos": [
+    -3.86,
+    0.25,
+    -80.8
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "limestone",
+   "white": false,
+   "animal": 0.75,
+   "C": [
+    0,
+    1.288,
+    4.75
+   ],
+   "fov": 38
+  },
+  {
+   "id": "187664415",
+   "sec": "mammals",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    2.1,
+    2.0,
+    1.1
+   ],
+   "pos": [
+    3.965,
+    0.4,
+    -81.6
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "canopy",
+   "white": false,
+   "animal": 0.4,
+   "C": [
+    0,
+    1.12,
+    4.072
+   ],
+   "fov": 38
+  },
+  {
+   "id": "828576773",
+   "sec": "mammals",
+   "mod": "plinth",
+   "flat": false,
+   "box": [
+    0.62,
+    0.6,
+    0.46
+   ],
+   "pos": [
+    -0.6,
+    0.92,
+    -84.0
+   ],
+   "yaw": 12,
+   "tilt": 0,
+   "frame": "frameless",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.24,
+   "C": [
+    0,
+    0.336,
+    1.287
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1105435145",
+   "sec": "mammals",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.9,
+    1.9,
+    1.0
+   ],
+   "pos": [
+    4.0,
+    0.45,
+    -85.4
+   ],
+   "yaw": -38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "canopy",
+   "white": false,
+   "animal": 0.4,
+   "C": [
+    0,
+    1.064,
+    3.846
+   ],
+   "fov": 38
+  },
+  {
+   "id": "318734807",
+   "sec": "mammals",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.7,
+    1.6,
+    0.95
+   ],
+   "pos": [
+    -4.018,
+    0.5,
+    -85.6
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "canopy",
+   "white": false,
+   "animal": 0.42,
+   "C": [
+    0,
+    0.896,
+    3.292
+   ],
+   "fov": 38
+  },
+  {
+   "id": "419920877",
+   "sec": "mammals",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.6,
+    0.52,
+    0.46
+   ],
+   "pos": [
+    3.717,
+    0.7,
+    -88.851
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.24,
+   "C": [
+    0,
+    0.291,
+    1.146
+   ],
+   "fov": 38
+  },
+  {
+   "id": "481866374",
+   "sec": "mammals",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.64,
+    0.52,
+    0.46
+   ],
+   "pos": [
+    4.242,
+    0.7,
+    -88.378
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.24,
+   "C": [
+    0,
+    0.291,
+    1.146
+   ],
+   "fov": 38
+  },
+  {
+   "id": "86464872",
+   "sec": "mammals",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.72,
+    0.54,
+    0.46
+   ],
+   "pos": [
+    3.987,
+    1.44,
+    -88.607
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.24,
+   "C": [
+    0,
+    0.302,
+    1.181
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1865231826",
+   "sec": "mammals",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.9,
+    1.2,
+    0.95
+   ],
+   "pos": [
+    -4.018,
+    0.5,
+    -89.2
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "steel",
+   "habitat": "limestone",
+   "white": false,
+   "animal": 0.5,
+   "C": [
+    0,
+    0.672,
+    2.588
+   ],
+   "fov": 38
+  },
+  {
+   "id": "585432099",
+   "sec": "mammals",
+   "mod": "plinth",
+   "flat": false,
+   "box": [
+    0.46,
+    0.56,
+    0.4
+   ],
+   "pos": [
+    0.4,
+    1.0,
+    -90.4
+   ],
+   "yaw": -10,
+   "tilt": 0,
+   "frame": "frameless",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.24,
+   "C": [
+    0,
+    0.314,
+    1.186
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1041792652",
+   "sec": "mammals",
+   "mod": "bay",
+   "flat": false,
+   "box": [
+    1.4,
+    1.05,
+    0.8
+   ],
+   "pos": [
+    -4.07,
+    0.55,
+    -92.6
+   ],
+   "yaw": 38,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "limestone",
+   "white": false,
+   "animal": 0.32,
+   "C": [
+    0,
+    0.588,
+    2.249
+   ],
+   "fov": 38
+  },
+  {
+   "id": "731856867",
+   "sec": "mammals",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.62,
+    0.54,
+    0.46
+   ],
+   "pos": [
+    3.772,
+    0.78,
+    -92.4
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "brass",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.26,
+   "C": [
+    0,
+    0.302,
+    1.181
+   ],
+   "fov": 38
+  },
+  {
+   "id": "1944791423",
+   "sec": "mammals",
+   "mod": "rack",
+   "flat": false,
+   "box": [
+    0.5,
+    0.62,
+    0.46
+   ],
+   "pos": [
+    4.246,
+    0.78,
+    -91.974
+   ],
+   "yaw": -42,
+   "tilt": 0,
+   "frame": "oak",
+   "habitat": "white",
+   "white": true,
+   "animal": 0.24,
+   "C": [
+    0,
+    0.347,
+    1.322
+   ],
+   "fov": 38
+  }
+ ],
+ "path": [
+  [
+   0,
+   1.6,
+   5.2
+  ],
+  [
+   0,
+   1.6,
+   1
+  ],
+  [
+   0,
+   1.6,
+   -0.33
+  ],
+  [
+   0,
+   1.6,
+   -3.67
+  ],
+  [
+   0,
+   1.6,
+   -7.0
+  ],
+  [
+   1.55,
+   1.6,
+   -10.33
+  ],
+  [
+   1.55,
+   1.6,
+   -13.67
+  ],
+  [
+   0,
+   1.6,
+   -17.0
+  ],
+  [
+   -1.55,
+   1.6,
+   -20.2
+  ],
+  [
+   0,
+   1.6,
+   -23.4
+  ],
+  [
+   -1.55,
+   1.6,
+   -26.6
+  ],
+  [
+   -1.55,
+   1.6,
+   -29.8
+  ],
+  [
+   0,
+   1.6,
+   -33.0
+  ],
+  [
+   0,
+   1.6,
+   -36.33
+  ],
+  [
+   1.55,
+   1.6,
+   -39.67
+  ],
+  [
+   0,
+   1.6,
+   -43.0
+  ],
+  [
+   -1.55,
+   1.6,
+   -46.33
+  ],
+  [
+   0,
+   1.6,
+   -49.67
+  ],
+  [
+   0,
+   1.6,
+   -53.0
+  ],
+  [
+   1.75,
+   1.6,
+   -56.57
+  ],
+  [
+   -1.75,
+   1.6,
+   -60.14
+  ],
+  [
+   1.75,
+   1.6,
+   -63.71
+  ],
+  [
+   -1.75,
+   1.6,
+   -67.29
+  ],
+  [
+   1.75,
+   1.6,
+   -70.86
+  ],
+  [
+   -1.75,
+   1.6,
+   -74.43
+  ],
+  [
+   0,
+   1.6,
+   -78.0
+  ],
+  [
+   0,
+   1.6,
+   -81.6
+  ],
+  [
+   1.55,
+   1.6,
+   -85.2
+  ],
+  [
+   -1.55,
+   1.6,
+   -88.8
+  ],
+  [
+   0,
+   1.6,
+   -92.4
+  ]
+ ],
+ "count": 95
+}

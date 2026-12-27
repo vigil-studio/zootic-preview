@@ -1,0 +1,39 @@
+// The exhibition: starts the walk when the machine can carry it, steps down when it cannot, and leaves the plain page alone when it should.
+import * as T from './three.js';import {plan,walk,order,clamp,mix,sm,V} from './plan.js';import {pictures} from './pictures.js';import {tanks} from './tanks.js';import {hall} from './hall.js';import {rig} from './rig.js';import {desk} from './desk.js';
+const d=document,H=d.documentElement,$=s=>d.querySelector(s),D=JSON.parse($('#expo-data').textContent),ROOT=new URL(d.body.dataset.root,location.href).href;
+const stage=$('.expo-stage'),cv=$('#expo-gl'),phone=()=>innerWidth/innerHeight<.8,Q=new URLSearchParams(location.search);
+const light=why=>{H.classList.remove('expo-live','expo-wait');H.classList.add('expo-light');H.dataset.expo=why;
+ // somebody was already on the way: go on in the same room
+ const x=window.__expo;if(x&&x.R.s>1){const r=x.P.rooms.findIndex(r=>x.R.eye.z>r.z[1]);d.querySelectorAll('.lt-room')[Math.max(0,r)]?.scrollIntoView({behavior:'instant'})}window.dispatchEvent(new Event('expo-light'))};
+async function start(){
+ const small=phone()||matchMedia('(pointer:coarse)').matches;let gl;
+ try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false})}catch{return light('no-webgl')}
+ gl.outputColorSpace=T.LinearSRGBColorSpace;gl.toneMapping=T.NoToneMapping;gl.setClearColor(0xd9d6cc);gl.autoClear=true;
+ const P=plan(await fetch(ROOT+'x/layout.json').then(r=>r.json())),list=order(P),pics=pictures(gl,ROOT,(small?220:620)*2**20),time={value:0},cau={value:null},opt={root:ROOT,phone:small,mirror:!small,time,caustic:cau,see:small?26:40};
+ {const x=new T.DataTexture(new Uint8Array([115,115,115,255]),1,1);x.needsUpdate=true;cau.value=x}
+ const scene=new T.Scene,world=new T.Group,cam=new T.PerspectiveCamera(50,1,.05,120),ta=tanks(P,pics,D,opt),ha=hall(P,pics,D,opt);world.add(ha.group,ta.group);scene.add(world);
+ // the floor is polished: the building is drawn once more, upside down and small, and the floor mirrors that picture
+ let mir=null;const reflect=()=>{if(!opt.mirror)return;const w=Math.max(2,W*PR/2|0),h=Math.max(2,Hh*PR/2|0);if(!mir){mir=new T.WebGLRenderTarget(w,h,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});ha.mirror.value=mir.texture}if(mir.width!==w||mir.height!==h)mir.setSize(w,h);const f=[];ha.group.traverse(o=>{if(o.userData.floor&&o.visible){o.visible=false;f.push(o)}});if(!f.length)return;world.scale.y=-1;gl.setRenderTarget(mir);gl.render(scene,cam);gl.setRenderTarget(null);world.scale.y=1;f.forEach(o=>o.visible=true)};
+ let W=0,Hh=0,tall=null,way,PR=Math.min(devicePixelRatio||1,small?2:1.75),px={big:small?2.1:3.4,top:small?1100:1800},reach=small?7.5:10.5,step=0;
+ const R=rig({P,list,cam,stage,phone,way:()=>way,tall:()=>tall}),U=desk({P,list,D,R,ta,cam,cv,light,phone});
+ U.way=()=>way;const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||w===W&&h===Hh)return;W=w;Hh=h;const t=phone();if(t!==tall){tall=t;way=walk(P,t);R.fresh(t)}gl.setPixelRatio(PR);gl.setSize(w,h,false);cam.aspect=w/h;R.size(w,h);dirty=9};
+ let count=0,dirty=9,last=0,first=0,slow=[],shown=false;new ResizeObserver(size).observe(stage);size();
+ R.start(Q.get('a'));U.start(Q.get('a'));
+ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;const box=stage.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight||d.hidden)return;
+  const go=R.frame(dt,now);if(pics.tick())dirty=2;const s=R.s,z=R.eye.z,room=Math.max(0,P.rooms.findIndex(r=>z-1.2>r.z[1]));
+  if(!cau.on){const x=pics.get('set/caustic.webp',{rank:30,repeat:true,keep:true});if(x){cau.value=x;cau.on=1}}
+  if(ha.frame(R.eye,room,R.goal,dt))dirty=9;const mv=ta.frame(R.eye,s,R.goal,R.near,dt,U.hover,px,reach);U.frame(dt,room);
+  if(go||mv)dirty=2;time.value=now/1000%4000;
+  // a still picture is not drawn again and again: only the light in the water keeps moving, slowly
+  if(dirty<=0&&(now-first)<45)return;first=now;dirty--;
+  reflect();ha.res.set(cv.width,cv.height);gl.render(scene,cam);
+  if(!shown&&(ta.anyFar()||!D.far)){shown=true;H.classList.add('expo-on');H.classList.remove('expo-wait');window.dispatchEvent(new Event('expo-on'))}
+  // the first second decides, and later any long bad stretch: fewer pixels, then a shorter view, then the light version
+  if(shown&&go){slow.push(dt);if(slow.length>=50){const m=slow.slice().sort((a,b)=>a-b)[25];slow=[];if(m>.026&&!Q.has('keep')){step++;if(step<=2){PR=step===1?Math.min(PR,1.25):1;gl.setPixelRatio(PR);gl.setSize(W,Hh,false)}else if(step===3){opt.mirror=false;opt.see=16;reach=5.5;px.top=1100}else if(m>.045){light('slow');cv.remove();return}}}}
+  if(++count%60===0)pics.trim()}
+ requestAnimationFrame(t=>{last=t;frame(t)});
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();light('lost')});
+ window.__expo={P,R,W:()=>way,pics,ta,gl,list,cam,step:()=>step,PR:()=>PR,scene}}
+if(H.classList.contains('expo-live'))start().catch(e=>{console.error(e);light('error')});
+// the choice between the walk and the light version is the visitor's, and is remembered
+d.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;try{localStorage.setItem('zootic-view',v)}catch{}const u=new URL(location.href);u.searchParams.delete('view');u.searchParams.delete('a');u.hash='';if(v==='walk'){u.searchParams.set('view','walk')}scrollTo({top:0,behavior:'instant'});location.replace(u.href)}));

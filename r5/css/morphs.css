@@ -1,0 +1,113 @@
+/* One lit case in a dark hall. The lamp and the case never move; the occupant does.
+   Everything in the case is path traced for this room (work/blender/morphs.py and its neighbours): public/room/morphs-*. */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.morphs main{padding-top:88px}
+.inst{display:grid;grid-template-columns:minmax(300px,29fr) 71fr;grid-template-rows:auto 1fr auto auto;column-gap:clamp(28px,3.6vw,64px);padding-inline-start:var(--edge);height:calc(100svh - 88px);min-height:660px;max-height:1100px;--strip:clamp(84px,13svh,128px)}
+/* the title hangs level with the lamp, the words and controls stand level with the ground */
+.frog .say{display:contents}.frog h1{grid-row:1;padding-top:clamp(20px,5svh,56px)}.frog .say p{grid-row:2;align-self:end}.frog .do{grid-row:3;align-self:center;padding-block:20px}
+.say p{color:var(--mist);max-width:30em;text-wrap:pretty}
+.case{position:relative;min-height:0;grid-column:2;grid-row:1/3}
+.in{position:absolute;inset:0;overflow:hidden;container-type:size;isolation:isolate;background:#241c12}
+/* the case is the hall's own: black steel round it, running out of the picture on one side; the plate is let down behind the lower bar */
+.frog .case{border:clamp(12px,1.2vw,20px) solid #05090b;border-inline-end:0;outline:1px solid #1d2a2e}.frog .in::before{content:"";position:absolute;inset:0 0 -12%;background:url(../room/morphs-frog.webp) 50% 100%/cover}
+.pane{position:absolute;inset:0;overflow:hidden}
+.fig{position:absolute;width:var(--W);height:calc(var(--W)*var(--ar));transform-origin:0 0}
+.fig img{position:relative;width:100%;height:100%;max-width:none;user-select:none;-webkit-user-drag:none}
+.fig i{position:absolute;background:0 0/100% 100% no-repeat;pointer-events:none}.fig .gr.s{display:none}.fig :is(.gr,.fg){left:calc(var(--gx)*100%);width:calc(var(--gw)*100%);top:calc(var(--gy)*100%);height:calc(var(--gh)*100%)}
+/* a frog stands with its belly line on the ground line of the plate */
+.pane{--S:min(48cqw,56cqh);--x:50cqw;--floor:80cqh}
+.fig{--W:calc(var(--S)/var(--m));left:calc(var(--x) - var(--W)/2);top:calc(var(--floor) - var(--W)*var(--ar)*var(--b))}
+/* the palest snake keeps the store's own white ground: its photograph lies in the middle of a sheet of paper, and only the empty margin melts into the sheet */
+.paper{left:-13%;width:126%;aspect-ratio:1500/857;top:50%;translate:0 -50%;background-image:url(../room/morphs-paper.webp)!important}
+img[data-w]{mask-image:linear-gradient(90deg,transparent,#000 2.2%,#000 97.8%,transparent),linear-gradient(transparent,#000 4.2%,#000 95.8%,transparent);mask-composite:intersect}
+.two .pane{--S:min(30cqw,52cqh)}
+[dir=ltr] .two .pa,[dir=rtl] .two .pb{--x:25cqw;clip-path:inset(0 calc(100% - var(--e,50%)) 0 0)}[dir=ltr] .two .pb,[dir=rtl] .two .pa{--x:75cqw;clip-path:inset(0 0 0 var(--e,50%))}
+/* snakes lie on a tray seen from above: fitted whole, centred */
+.corn .pane{--bw:42cqw;--bh:84cqh;--y:50cqh}.corn .fig{--W:min(var(--bw),var(--bh)/var(--ar));top:calc(var(--y) - var(--W)*var(--ar)/2)}.corn .fig:has(.paper){--W:min(var(--bw)*.86,var(--bh)*.86/var(--ar))}
+/* close, two skins: each fills its own half, never enlarged past what the photograph holds */
+.near.two .fig{--W:min(50cqw/var(--nw),1800px);left:calc(var(--x) - var(--W)*var(--nx));top:calc(var(--y,50cqh) - var(--W)*var(--ar)*var(--ny))}.corn .near.two .fig{--W:min(50cqw/var(--nw),2500px)}
+/* close, one frog: a portrait, head and flank, with its outline against the bark */
+.near:not(.two) .fig{--W:min(118cqw,176cqh);left:calc(50cqw - var(--W)*.6);top:calc(94cqh - var(--W)*var(--ar)*var(--b))}.frog .in.near::before{background-size:190%;background-position:56% 92%}
+/* glass seen on its edge */
+.edge{position:absolute;z-index:3;top:0;bottom:0;left:var(--e,50%);width:10px;margin-left:-5px;background:#a9c7ba;border-inline:2px solid #e9f3ec;box-shadow:6px 0 14px rgba(20,26,22,.35)}
+.near .edge{cursor:ew-resize;touch-action:pan-y}.near .edge::before{content:"";position:absolute;inset:0 -22px}.near .edge::after{content:"";position:absolute;left:-9px;right:-9px;bottom:14%;height:64px;background:#e9f3ec;box-shadow:0 2px 8px rgba(20,26,22,.4);background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));background-size:2px 24px;background-position:7px 50%,15px 50%;background-repeat:no-repeat}
+.edge:not([tabindex]){pointer-events:none}
+.near{touch-action:pan-y}.near.two{cursor:ew-resize}
+.dip{position:absolute;inset:0;z-index:2;background:#0a1210;opacity:0;pointer-events:none}
+.caps{grid-column:2;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:16px var(--edge) 40px 0}[dir=rtl] .caps{padding:16px 0 40px var(--edge)}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:4px 24px;min-width:0;min-height:64px}.cap p{display:flex;gap:0 22px;align-items:center;white-space:nowrap}.cap small:empty{display:none}[dir=ltr] .frog h1{font-size:clamp(2.2rem,3.6vw,4.2rem)}.cap small{font-size:.9375rem;color:var(--mist)}
+.frog .ca:has(+[hidden]){grid-column:1/-1}
+.nm{display:flex;flex-direction:column;text-align:start;align-items:flex-start;min-height:48px;justify-content:center;min-width:0}.nm b{font:400 clamp(1.6rem,2vw,2rem)/1.6 Ruqaa,serif}[dir=ltr] .nm b{line-height:1.3}.nm>span{color:var(--mist);font-size:.9375rem;line-height:1.5}
+/* store names in capitals are shown as titles; the text itself stays the store's */
+.tc{text-transform:lowercase}.w{display:inline-block}.w::first-letter{text-transform:uppercase}
+.pair .nm b{font:500 1.0625rem/1.6 Plex,"Noto Sans Arabic",Tahoma,sans-serif}.pair .cap p{flex-wrap:wrap;justify-content:flex-end}.pair .cap small:not(:empty){order:2;flex:1 0 100%;text-align:end}.pair .nm{flex:0 0 auto}.pair .cap p{flex:0 1 auto;min-width:0}.pair .cap{border-top:3px solid transparent;padding-top:8px}.pair .cap.on,.corn .cap.on{border-color:var(--lamp)}
+/* a snake's name is the control: the list lies invisibly over it */
+.corn .cap{align-items:flex-start;border-top:3px solid transparent;padding-top:6px;gap:0 24px}.corn .cap p{min-height:56px}
+.pick{position:relative;flex:1;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:flex-start;gap:20px}.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}.pick option{background:var(--petrol);color:var(--bone)}.pick:focus-within{outline:3px solid var(--lamp);outline-offset:3px}
+.pick .disp{font-size:clamp(1.4rem,1.75vw,1.8rem);line-height:1.25;min-width:0}[dir=rtl] .pick .disp{text-align:right}.chg{display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--mist)}.pick:has(select:disabled) .chg{visibility:hidden}
+/* orange means switched on, nothing else */
+.do .btn{background:var(--bone);color:var(--ink)}.do .btn[aria-pressed=true]{background:var(--lamp)}.do .tlink{background:none;color:var(--bone)}.do .tlink[aria-pressed=true]{color:var(--lamp)}
+@media(hover:hover){.do .btn:hover{background:#fff}.do .tlink:hover{color:var(--bone)}.do .tlink[aria-pressed=true]:hover{color:var(--lamp)}.do .btn[aria-pressed=true]:hover{background:#f5c583}.do .tlink:hover{text-decoration-thickness:3px}.pick:hover .chg{color:var(--bone)}}
+.strip{grid-column:1/-1;grid-row:4;display:flex;height:var(--strip);margin-inline-start:calc(var(--edge)*-1);position:relative;z-index:2}
+.strip li{flex:1;min-width:0;position:relative}.strip a{position:absolute;inset:0;overflow:hidden;container-type:size;background:#3b2c1c;transition:top .32s var(--ease)}
+.strip a:focus-visible{top:-10px;z-index:3;outline-offset:-5px;outline-color:var(--bone)}@media(hover:hover){.strip a:hover{top:-10px}}.strip a[aria-pressed=true]{top:-26px;z-index:2}
+.strip img{position:absolute;max-width:none;height:auto;--W:calc(max(50cqw,50cqh)*1.12/var(--r));width:var(--W);left:calc(50cqw - var(--W)*var(--cx));top:calc(50cqh - var(--W)*var(--ar)*var(--cy))}
+.corn .strip a{background:#b0926d url(../room/morphs-traym.webp) 50% 38%/420px}.corn .strip img{--W:calc(max(24cqw,24cqh)/var(--r));mask:none}.corn .strip a[data-id="53398113"]{background:#fff}
+.corn{height:auto;max-height:none;min-height:0;margin-top:clamp(90px,12vw,170px);grid-template-columns:1fr;grid-template-rows:none;padding:0;--strip:clamp(84px,12vh,120px)}.corn .say{padding:0 var(--edge) 34px;display:grid;grid-template-columns:auto minmax(0,34em) auto;gap:8px clamp(32px,6vw,110px);align-items:end;justify-content:start}.corn .say .do{margin:0}
+.js .corn:not(.lit) :is(.in,.strip a){background-image:none!important}.corn .in.near{background-size:230%}
+.corn>:is(.case,.caps){grid-column:1;grid-row:auto}.corn .strip{grid-row:auto;margin:0}.corn .case{aspect-ratio:2.65;max-height:78svh}.corn .caps,[dir=rtl] .corn .caps{padding:14px var(--edge) 38px}.corn .in{background:#8d755a url(../room/morphs-tray.webp) 50%/cover}
+.out{padding:72px var(--edge) 88px;display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end}.out p:first-child{max-width:44em;color:var(--mist);text-wrap:pretty}
+/* the ground waits for its frog: never a shadow without the animal */
+.fig.wait i{visibility:hidden}
+@media(min-width:1001px){.frog.pair .nm{flex:0 1 auto}.frog.pair .nm *{text-wrap:balance}.frog.pair .cap p{flex:none}.frog.pair .cap p:has(small:not(:empty)){max-width:16.5rem}}
+@media(max-width:1340px){.pair .cap .ask,.corn .cap .ask{display:none}}
+@media(min-width:1001px) and (max-width:1340px){.frog.pair .cap{gap:4px 14px}.frog.pair .cap p:has(small:not(:empty)){max-width:7.5rem}}
+[dir=ltr] .frog.pair .nm *{text-align:left}[dir=rtl] .frog.pair .nm *{text-align:right}
+@media(max-width:1000px){
+.morphs main{padding-top:74px}
+.inst{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0;padding:0}
+.frog{min-height:calc(100svh - 74px - var(--bar))}.frog h1,[dir=ltr] .frog h1{order:0;font-size:clamp(2rem,8.6vw,3rem);padding:0 var(--edge) 12px}.frog h1 br{display:none}.frog .say p{order:6;align-self:auto;margin:22px var(--edge) 0;max-width:none}.frog .case{order:1;flex:1 1 auto;min-height:clamp(230px,38svh,480px)}.frog .caps{order:2}.frog .do{order:3;align-self:auto;padding:0 var(--edge) 34px}.frog .strip{order:4}
+.caps,[dir=rtl] .caps{padding:10px var(--edge) 6px;gap:0 18px}.cap{min-height:56px}.frog .cap{flex-wrap:wrap;gap:0 24px}.frog .cap .nm{flex:1 0 100%}.frog .strip{display:grid;grid-template-columns:repeat(4,1fr);height:clamp(112px,17svh,150px);grid-auto-rows:1fr;margin:0}
+.nm b{font-size:1.55rem;line-height:1.5}.frog.pair .cap{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:0}.frog.pair .cap .nm{flex:0 0 auto}.pair .nm b{font-size:1rem}
+.strip a[aria-pressed=true]{top:-14px;box-shadow:0 0 0 3px var(--night)}
+.corn{margin-top:96px}.corn .say{display:contents}.corn h2{padding:0 var(--edge)}.corn h2 br{display:none}.corn .say p{order:6;margin:26px var(--edge) 0;max-width:none}.corn .say h2{margin-bottom:14px}.corn .case{order:1;aspect-ratio:2.1;max-height:none}.corn .caps{order:2}.corn .say .do{order:3;padding:0 var(--edge) 8px}.corn .strip{order:4}
+.corn .caps,[dir=rtl] .corn .caps{padding:12px var(--edge) 4px}.corn .cap{flex-wrap:wrap}.corn .cap p{min-height:44px}.pick{flex:1 0 100%;justify-content:space-between;gap:12px}
+.corn .strip{overflow-x:auto;overflow-y:hidden;height:104px;padding-top:14px;scrollbar-width:none;scroll-snap-type:x proximity}.corn .strip li{flex:0 0 78px;scroll-snap-align:start}
+.out{padding:56px var(--edge)}
+}
+@media(prefers-reduced-motion:reduce){.strip a{transition:none}}
+@media(min-width:641px) and (max-width:1000px),(min-width:1001px) and (min-aspect-ratio:17/10){.frog .in::before{background-image:url(../room/morphs-frogw.webp)}}
+@media(max-width:640px){.frog .in::before{background-image:url(../room/morphs-frogm.webp)}.frog .case{margin-inline-start:var(--edge)}.fig .gr.l{display:none}.fig .gr.s{display:block}.corn .in{background-image:url(../room/morphs-traym.webp)}
+.frog.pair .cap .nm>span{display:none}.frog.pair .caps{column-gap:10px}.frog.pair .cap .nm b{font-size:.9375rem}.pick .disp{min-width:0}.frog.pair .case{min-height:37svh}.frog.pair .in:not(.near)::before{background-position:50% 85%}.frog.pair .do{padding-bottom:20px}.frog.pair .nm{min-height:44px}.frog.pair .cap small{line-height:1.3}.frog.pair .cap p{flex-wrap:wrap}.frog.pair .cap small{order:2;flex:1 0 100%}
+/* tray, both names, the control and the skins in one hold of the phone */
+.corn .case{aspect-ratio:1/.95}.corn .caps{grid-template-columns:1fr}.corn .cap{flex-wrap:nowrap;align-items:center;padding-top:0;gap:0 18px}.corn .cap+.cap{border-top-color:transparent}.corn .cap.on{border-top-color:var(--lamp)}.pick{flex:1 1 auto}.pick .disp{font-size:1.25rem;line-height:1.15;flex:1}.frog.pair .cap small{text-align:start;white-space:normal}.corn .cap p{flex:none}.frog.pair .cap p{justify-content:flex-start}.corn .cap small{display:none}.chg span{display:none}.chg svg{width:18px;height:12px}
+/* one above the other, near and far; the glass lies flat between them */
+[dir] .corn .in .pane{--x:50cqw;--bw:86cqw;--bh:41cqh}[dir] .corn .in .pa{--y:25cqh;clip-path:inset(0 0 calc(100% - var(--e,50%)) 0)}[dir] .corn .in .pb{--y:75cqh;clip-path:inset(var(--e,50%) 0 0 0)}
+.corn .near.two .fig{--W:min(100cqw/var(--pw),1300px);left:calc(50cqw - var(--W)*var(--px));top:calc(var(--y) - var(--W)*var(--ar)*var(--py))}
+.frog .near.two .fig{--W:min(50cqw/var(--pw),1100px);left:calc(var(--x) - var(--W)*var(--px));top:calc(50cqh - var(--W)*var(--ar)*var(--py))}
+.corn .edge{left:0;right:0;width:auto;margin:-5px 0 0;top:var(--e,50%);bottom:auto;height:10px;border:0;border-block:2px solid #e9f3ec;box-shadow:0 6px 14px rgba(20,26,22,.35)}
+.corn .near.two{cursor:auto}.corn .near .edge{cursor:ns-resize;touch-action:none}.corn .near .edge::before{inset:-20px 0}.corn .near .edge::after{left:auto;right:12%;top:-9px;bottom:-9px;width:64px;height:auto;background-size:24px 2px;background-position:50% 7px,50% 15px}
+}
+@media(max-width:360px){.pick .disp{font-size:1.1rem}.corn .cap{gap:0 12px}.corn .cap p{flex:none}}
+/* a phone on its side: the case at full height on one side; title, names, controls and skins on the other, so every choice is seen as it is made. The header leaves with the page */
+@media(max-width:1000px) and (max-height:600px) and (min-aspect-ratio:13/10){.morphs .top{position:absolute;inset-inline-end:auto;width:49vw;padding-inline-end:16px}.morphs .top.solid{background:none}.morphs main{padding-top:0}
+.inst,.frog{display:grid;grid-template-columns:49vw 1fr;grid-template-rows:auto auto 1fr auto auto;column-gap:0;min-height:0}
+.inst>.case.case{grid-column:2;grid-row:1/6;height:calc(100svh - var(--bar));min-height:290px;max-height:none;aspect-ratio:auto;margin:0;position:sticky;top:0;align-self:start}
+.inst :is(h1,h2).disp,.frog h1,[dir=ltr] .frog h1,.corn .say h2{grid-column:1;grid-row:1;font-size:clamp(1.25rem,3.1vw,1.75rem);line-height:1.35;margin:0;padding:clamp(62px,18svh,72px) 14px 0 0;padding-inline:var(--edge) 14px}.corn .say h2{padding-top:14px}
+.inst .caps.caps{grid-column:1;grid-row:2;padding:2px 0;padding-inline:var(--edge) 16px}.inst .do.do.do{grid-column:1;grid-row:3;align-self:start;padding:0 0 14px;padding-inline:var(--edge) 16px;gap:0 22px}.do .btn{min-height:46px;padding:6px 16px}
+.inst .strip.strip{grid-column:1;grid-row:4;margin:0}.frog .strip{display:flex;height:54px}.strip a[aria-pressed=true]{top:-8px;box-shadow:0 0 0 2px var(--night)}.corn .strip{height:clamp(70px,25svh,96px);padding-top:10px}.corn .strip li{flex:0 0 60px}
+.inst .say p{grid-column:1;grid-row:5;margin:0;padding:22px 16px 0;padding-inline:var(--edge) 20px;max-width:none;font-size:1rem;line-height:1.65}
+.frog .cap{min-height:0}.nm{min-height:44px}.nm b{font-size:1.2rem;line-height:1.4}.frog .caps.caps{padding-top:clamp(0px,(100svh - 362px)*.3,14px)}.pane{--S:min(52cqw,62cqh);--floor:82cqh}.two .pane{--S:min(29cqw,58cqh)}
+.frog.pair .caps{gap:0 14px;padding-top:8px}.frog.pair .cap .nm>span{display:none}.frog.pair .cap .nm b{font-size:1rem;line-height:1.35}.frog.pair .cap small{line-height:1.3;text-align:start;white-space:normal;order:2;flex:1 0 100%;margin-top:-8px}.frog.pair .cap p{justify-content:flex-start}.frog.pair .cap{padding-top:0}.frog.pair .do.do.do{padding-bottom:10px}
+.corn{margin-top:56px}.corn .caps.caps{grid-template-columns:1fr;padding-top:10px;gap:4px 0}.corn .cap{flex-wrap:nowrap;align-items:center;min-height:48px;padding-top:0;gap:0 16px}.corn .cap+.cap{border-top-color:transparent}.corn .cap.on{border-top-color:var(--lamp)}.corn .cap p{flex:none;min-height:44px}.corn .cap small{display:none}.pick{flex:1 1 auto;min-height:44px}.pick .disp{font-size:1.15rem;line-height:1.15}.chg span{display:none}}
+
+
+@media(min-width:1800px) and (min-height:650px){.morphs .say p,.morphs button,.morphs .tlink{font-size:clamp(1rem,1.0vw,1.4rem)}}
+
+@media(min-width:1300px) and (min-height:650px){
+ .frog .say{display:flex;grid-column:1;grid-row:1/4;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding-block:60px;min-width:0}
+ .frog .say h1{padding:0;line-height:1.2}
+ .frog .say p{align-self:auto;margin:0}
+ .frog .say .do{align-self:auto;padding:6px 0 0;margin:0}
+}

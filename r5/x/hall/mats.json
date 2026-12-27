@@ -1,0 +1,182 @@
+{
+ "conc": {
+  "map": "t-conc.webp",
+  "rough": 0.78
+ },
+ "cast": {
+  "map": "t-cast.webp",
+  "rough": 0.7
+ },
+ "floor": {
+  "map": "t-floor.webp",
+  "roughMap": "t-floor-r.webp",
+  "rough": 1.0
+ },
+ "sand": {
+  "map": "t-floor.webp",
+  "roughMap": "t-floor-r.webp",
+  "rough": 1.0,
+  "color": [
+   1.5,
+   1.36,
+   1.14
+  ]
+ },
+ "terrazzo": {
+  "map": "t-terrazzo.webp",
+  "roughMap": "t-terrazzo-r.webp",
+  "rough": 1.0,
+  "color": [
+   1.17,
+   1.14,
+   1.08
+  ]
+ },
+ "terra2": {
+  "map": "t-terrazzo.webp",
+  "roughMap": "t-terrazzo-r.webp",
+  "rough": 1.0,
+  "color": [
+   1.08,
+   0.98,
+   0.84
+  ]
+ },
+ "oak": {
+  "map": "t-oak.webp",
+  "rough": 0.5
+ },
+ "oakv": {
+  "map": "t-oak.webp",
+  "rough": 0.55
+ },
+ "plaster": {
+  "map": "t-plaster.webp",
+  "rough": 0.9
+ },
+ "tile": {
+  "map": "t-tile.webp",
+  "rough": 0.16
+ },
+ "earth": {
+  "map": "t-earth.webp",
+  "rough": 0.95
+ },
+ "lime": {
+  "map": "t-lime.webp",
+  "rough": 0.8
+ },
+ "soil": {
+  "map": "t-soil.webp",
+  "rough": 0.95
+ },
+ "dune": {
+  "color": [
+   0.6,
+   0.49,
+   0.35
+  ],
+  "rough": 0.95
+ },
+ "pool": {
+  "color": [
+   0.045,
+   0.085,
+   0.075
+  ],
+  "rough": 0.04
+ },
+ "leaf": {
+  "map": "t-leaf.webp",
+  "color": [
+   1.02,
+   0.76,
+   1.0
+  ],
+  "rough": 0.45,
+  "alpha": 0.5,
+  "double": true
+ },
+ "steel": {
+  "color": [
+   0.022,
+   0.024,
+   0.024
+  ],
+  "rough": 0.38,
+  "metal": 0.0
+ },
+ "frame2": {
+  "color": [
+   0.3,
+   0.31,
+   0.3
+  ],
+  "rough": 0.5
+ },
+ "brass": {
+  "color": [
+   0.44,
+   0.32,
+   0.17
+  ],
+  "rough": 0.3,
+  "metal": 1.0
+ },
+ "white": {
+  "color": [
+   0.74,
+   0.74,
+   0.71
+  ],
+  "rough": 0.6
+ },
+ "terra": {
+  "color": [
+   0.5,
+   0.255,
+   0.145
+  ],
+  "rough": 0.85
+ },
+ "plate": {
+  "color": [
+   0.8,
+   0.77,
+   0.68
+  ],
+  "rough": 0.45
+ },
+ "edge": {
+  "color": [
+   0.46,
+   0.62,
+   0.56
+  ],
+  "rough": 0.1
+ },
+ "sky": {
+  "color": [
+   1.25,
+   1.32,
+   1.36
+  ],
+  "unlit": true
+ },
+ "line": {
+  "color": [
+   1.65,
+   1.02,
+   0.46
+  ],
+  "unlit": true
+ },
+ "opal": {
+  "color": [
+   0.8,
+   0.82,
+   0.77
+  ],
+  "unlit": true
+ }
+}
