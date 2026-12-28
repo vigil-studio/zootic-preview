@@ -12,7 +12,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  let shut=0; // the height of the short sheet. When it is pulled up the case slides up with it, so that the words never lie on the animal
  R.view=()=>{const h=stage.clientHeight,top=$('.top')?.offsetHeight||66,low=(phone()?108:58)+bar()+(phone()&&!H.classList.contains('expo-light')?head.offsetHeight*clamp(1-(R.s-.4)/1.6):0);return (top+(h-low))/2/h};
  const bar=()=>$('.thumb')?.offsetHeight||0; // the site's own row at the foot of small screens
- const fill=t=>{const x=info(t),i=list.indexOf(t),name=$('.expo-name',panel);name.innerHTML=x.h;$('.expo-kind',panel).textContent=x.g;$('.expo-stock',panel).textContent=x.o?T('نفد وقت المراجعة','Sold out when reviewed'):T('يُؤكد بالتواصل','Confirm with ZOOTIC');$('.expo-flag',panel).hidden=!x.f;
+ const fill=t=>{const x=info(t),i=list.indexOf(t),name=$('.expo-name',panel);name.innerHTML=x.h;$('.expo-kind',panel).textContent=x.g;
   $('[data-ask]',panel).href=x.w;$('[data-page]',panel).href=x.p;$('[data-store]',panel).href=x.u;for(const b of $$('[data-to]',panel)){const n=list[i+ +b.dataset.to];b.hidden=!n;if(n){b.href='?a='+n.id;$('b',b).textContent=info(n).n}}};
  const langs=()=>$$('a[hreflang]').forEach(a=>{const u=new URL(a.href);R.goal?u.searchParams.set('a',R.goal.id):u.searchParams.delete('a');a.href=u.href});
  const url=t=>{const u=new URL(location.href);t?u.searchParams.set('a',t.id):u.searchParams.delete('a');u.hash='';return u.href};
@@ -21,7 +21,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  function show(t,how){const was=R.goal;if(t===was)return;fill(t);H.classList.add('expo-near');panel.inert=false;
   // the address first, so that the browser remembers the place in the walk and not the one in front of the case
   if(how==='push'){history.scrollRestoration='manual';history.pushState({a:t.id},'',url(t));history.scrollRestoration='manual';pushed=true}else if(how==='replace')history.replaceState({a:t.id},'',url(t));
-  pull(false);lift=shut=phone()?panel.offsetHeight:0;R.approach(t);closer(false);R.rest=phone()?.6:0;panel.classList.remove('in');void panel.offsetWidth;panel.classList.add('in');hide();
+  pull(false);lift=shut=phone()?panel.offsetHeight:0;R.approach(t);closer(false);R.rest=0;panel.classList.remove('in');void panel.offsetWidth;panel.classList.add('in');hide();
   langs();if(how)setTimeout(()=>$('.expo-name',panel).focus({preventScroll:true}),60)}
  function leave(how){if(!R.goal)return;if(how&&pushed){pushed=false;history.back();return}H.classList.remove('expo-near');panel.inert=true;panel.classList.remove('in');R.leave();inside=false;hide();if(listY!=null){const y=listY;listY=null;scrollTo({top:y,behavior:'instant'})}if(how)history.replaceState(null,'',url(null));langs();setTimeout(()=>{history.scrollRestoration='auto'},500);cv.focus({preventScroll:true})}
  const closer=(v=!R.close)=>{R.close=v;more.textContent=v?T('شاهد الحوض كاملاً','See the whole tank'):T('انظر عن قرب','Look closer')},more=$('[data-more]',panel);more.addEventListener('click',()=>{const v=!R.close;closer(v);if(!v)R.rest=0;if(phone())pull(false)});
@@ -33,21 +33,12 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  cv.addEventListener('pointerdown',e=>{if(e.button)return;down={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:e.timeStamp,k:e.pointerType,s:R.to};moved=0;R.hold(true);if(e.pointerType==='mouse')cv.setPointerCapture(e.pointerId)});
  cv.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;inside=true;if(e.pointerType==='mouse')R.point(mx/innerWidth*2-1,my/innerHeight*2-1);if(!down)return;const dx=e.clientX-down.lx,dy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;moved=Math.max(moved,Math.hypot(e.clientX-down.x,e.clientY-down.y));
   if(R.goal)return;if(down.k==='mouse'){if(moved>6)R.look(dx*.0026,dy*.0016);return}
-  // a thumb: up and down walks, as far as it goes; sideways looks round. The first centimetre decides which
-  if(!down.axis){if(moved<9)return;down.axis=Math.abs(e.clientY-down.y)>Math.abs(e.clientX-down.x)*.9?'y':'x'}
-  if(down.axis==='x')return R.look(dx*.0042,0);(down.v??=[]).push([e.timeStamp,e.clientY]);if(!pinned())return;const W=A.way(),px=(sec.offsetHeight-stage.clientHeight)/W.S;
-  if(R.to>=W.S-.02&&dy<0||R.to<=.02&&dy>0&&scrollY>0&&sec.getBoundingClientRect().top<0)scrollBy({top:-dy,behavior:'instant'});else{
-   // a quick flick only starts the way; the rest is one long glide to the next case. A slow thumb moves the visitor as far as it goes
-   const v=Math.abs(dy)/Math.max(6,e.timeStamp-(down.pt??e.timeStamp-16));down.pt=e.timeStamp;R.drag(-dy/px*clamp(1.2-v*.5,.35,1))}});
- // on a phone the walk belongs to the thumb while the window on it fills the screen; the rest of the page scrolls as pages do
- const pinned=()=>phone()&&sec.getBoundingClientRect().bottom>=stage.clientHeight-2;
- const flick=q=>{const v=q.v;if(!v||v.length<2)return;const b=v.at(-1),a=v.find(p=>b[0]-p[0]<110)||v[0],sp=(b[1]-a[1])/Math.max(b[0]-a[0],8),far=b[1]-q.y;if(Math.abs(sp)<.32||Math.abs(far)<22)return;
-  const k=far<0?1:-1,base=clamp(A.way().stops.findLast(s=>s.s<=q.s+.3)?.s??0,0,1e9),n=A.way().next(k>0?Math.max(q.s,base):q.s,k);const w=A.way(),v0=Math.abs(sp)*1000/((sec.offsetHeight-stage.clientHeight)/w.S);if(n)to(n,v0);else if(k>0){if(q.s<A.way().S-.4)R.go(A.way().S);else $('#animals').scrollIntoView({behavior:'smooth'})}else R.go(0)};
+  // a thumb: up and down is the page's own scroll, with the phone's own momentum, and the walk follows it; only sideways is taken here, to look round
+  if(moved>=9)R.look(dx*.0042,0)});
  const up=e=>{if(!down)return;const q=down;down=null;R.hold(false);if(e.type==='pointercancel')return;const dx=e.clientX-q.x,dy=e.clientY-q.y;
   if(moved<=8){let t=at(e.clientX,e.clientY);
    // a tap meant for the case in front must not open one far down the hall
    if(t&&!R.goal&&q.k!=='mouse'&&cam.position.distanceTo(t.G)>6.5)t=null;if(R.goal){if(panel.classList.contains('open'))pull(false);else if(t&&t!==R.goal&&!R.close)show(t,'replace');else if(t){const v=!R.close;closer(v);if(!v)R.rest=0}else if(!t&&q.k==='mouse')leave(1)}else if(t)show(t,'push')}
-  else if(!R.goal&&q.axis==='y')flick(q);
   else if(R.goal&&q.k!=='mouse'&&Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.3)page((dx<0?1:-1)*(ar?-1:1))};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{inside=false;hide();R.point(0,0)});
  // walking on is also a way to leave an animal: a clear pull of the wheel or of the thumb
@@ -68,7 +59,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  if(fine){ring=d.createElement('i');ring.className='expo-lens';d.body.append(ring);d.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const on=e.target===cv;ring.classList.toggle('on',on);if(!on)hide();if(!ring._x){cx=e.clientX;cy=e.clientY;ring._x=1}mx=e.clientX;my=e.clientY},{passive:true});d.addEventListener('pointerleave',()=>ring.classList.remove('on'))}
  let fh=null,tick=0;
  return Object.assign(A,{
-  start(id){const t=P.byId[id];if(t){fill(t);H.classList.add('expo-near');panel.inert=false;panel.classList.add('in');lift=shut=phone()?panel.offsetHeight:0;R.goal=null;R.start(id);R.rest=phone()?.6:0}else panel.inert=true;langs()},
+  start(id){const t=P.byId[id];if(t){fill(t);H.classList.add('expo-near');panel.inert=false;panel.classList.add('in');lift=shut=phone()?panel.offsetHeight:0;R.goal=null;R.start(id);R.rest=0}else panel.inert=true;langs()},
   frame(dt,r){let mv=false;
    {const a=phone()&&R.goal?panel.classList.contains('open')?panel.offsetHeight:shut:0;if(a!==lift){lift=!a||!lift?a:Math.abs(a-lift)<.6?a:lift+(a-lift)*(1-Math.exp(-dt*9));mv=!!R.goal}}
    if(r!==room){room=r;rooms.forEach((b,i)=>i===r?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
@@ -78,7 +69,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
    A.hover=fh;cv.style.cursor=fine?'none':'';
    if(ring){const k=1-Math.exp(-dt*24);cx+=(mx-cx)*k;cy+=(my-cy)*k;rs+=((down?.8:fh?1.75:1)-rs)*(1-Math.exp(-dt*12));ring.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${rs})`;const left=cx>innerWidth-280;tag.style.transform=`translate3d(${cx+(left?-30:30)}px,${cy}px,0) translate(${left?'-100%':'0'},-50%)`}
    // the case in front of the visitor, for the thumb row and the Enter key
-   if(++tick%8===0&&!R.goal)do{{const v=phone()?(R.goal||!pinned()?'pan-y':'none'):'';if(cv.dataset.ta!==v){cv.dataset.ta=v;cv.style.touchAction=v}}if(A.pin&&performance.now()<A.pinT&&R.flying!==1){name(A.pin.t[0],A.pin);break}A.pin=null;const h=A.way().here(R.s,.45);if(h){name(h.t[0],h);break}cam.getWorldDirection(dir);let b=null,m=.0;for(const t of P.tanks){o.copy(t.G).sub(cam.position);const l=o.length();if(l>8||!t.o.visible)continue;const c=o.dot(dir)/l,q=phone()?.9:.78,v=(c-q)/(1-q)*Math.sqrt(t.w*(t.flat?t.d:t.h))/(l+.6)*Math.max(.15,-o.dot(t.N)/l)*(t===cur?1.12:1);if(v>m){m=v;b=t}}if(b)name(b)}while(0);
+   if(++tick%8===0&&!R.goal)do{{const v=phone()?'pan-y':'';if(cv.dataset.ta!==v){cv.dataset.ta=v;cv.style.touchAction=v}}if(A.pin&&performance.now()<A.pinT&&R.flying!==1){name(A.pin.t[0],A.pin);break}A.pin=null;const h=A.way().here(R.s,.45);if(h){name(h.t[0],h);break}cam.getWorldDirection(dir);let b=null,m=.0;for(const t of P.tanks){o.copy(t.G).sub(cam.position);const l=o.length();if(l>8||!t.o.visible)continue;const c=o.dot(dir)/l,q=phone()?.9:.78,v=(c-q)/(1-q)*Math.sqrt(t.w*(t.flat?t.d:t.h))/(l+.6)*Math.max(.15,-o.dot(t.N)/l)*(t===cur?1.12:1);if(v>m){m=v;b=t}}if(b)name(b)}while(0);
    return mv},
   // from the list below the walk an animal opens in its tank; Back returns to the same line of the list
   fromList(id){const t=P.byId[id];if(!t)return false;const y=scrollY;show(t,'push');listY=y;return true}})}
