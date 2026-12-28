@@ -1,0 +1,24 @@
+/* The hall by day (tools/visit-pics.mjs) is the page: words stand where the paper runs into the picture, facts on a strip of paper below. */
+.come{position:relative;overflow:clip;background:var(--deep);min-height:max(100svh,620px);display:flex;flex-direction:column}
+.door{position:absolute;inset:0}@media(min-aspect-ratio:11/10){.door::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 calc(100% - 210px),#f1eee5e8 calc(100% - 128px)),linear-gradient(to left,#f1eee5f5 26%,#f1eee5d9 36%,#f1eee500 54%)}[dir=ltr] .door::after{background:linear-gradient(#0000 calc(100% - 210px),#f1eee5e8 calc(100% - 128px)),linear-gradient(to right,#f1eee5f5 26%,#f1eee5d9 36%,#f1eee500 54%)}}.door img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.ask{position:relative;z-index:1;margin-inline-start:var(--edge);width:min(27rem,31vw);padding-top:clamp(112px,17svh,190px)}.ask h1{font-size:clamp(2.5rem,4.2vw,4.6rem);white-space:nowrap}.ask>p{margin:14px 0 20px;text-wrap:pretty}[dir=ltr] .ask>p{margin-top:20px}
+.day{border:0;margin:0 0 20px;padding:0}.day legend{padding:0;color:var(--mist)}.day label{display:inline-flex;position:relative;margin-inline-end:24px;cursor:pointer}.day input{position:absolute;opacity:0;width:44px;height:44px}.day span{min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}.day :checked+span{color:var(--lamp);border-color:var(--lamp)}.day :focus-visible+span{outline:3px solid var(--lamp);outline-offset:4px}
+.low{position:relative;z-index:1;margin-top:auto;padding:0 var(--edge) 22px;display:flex;align-items:flex-end;gap:0 clamp(28px,4vw,72px);justify-content:space-between}.low dl{display:flex;gap:clamp(24px,3vw,52px);flex:none}.low dt{color:var(--mist);line-height:1.3;font-size:1rem}
+.who{max-width:27rem;font-size:1rem;line-height:1.6;color:var(--mist);padding-bottom:8px;text-wrap:pretty}.who a{color:var(--bone);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;padding-block:10px}
+.day label:active span,.who a:active{color:var(--lamp)}
+@media(hover:hover){.day label:hover span,.who a:hover{color:var(--lamp)}}
+/* upright: the picture was framed again for it. The words begin where its light has run out */
+@media(max-aspect-ratio:11/10){
+.come{min-height:0}.door{position:relative;inset:auto;display:block;aspect-ratio:3/4}
+.ask{width:auto;margin:0;padding:0 var(--edge);margin-top:max(-17vw,-110px)}[dir=ltr] .ask>p{margin-top:12px}.ask h1{font-size:clamp(2.1rem,10.6vw,3.4rem)}[dir=ltr] .ask h1{font-size:clamp(1.85rem,9.4vw,3.4rem)}.ask>p{margin:6px 0 12px;max-width:34rem}.day{margin-bottom:14px}.ask .btn{min-width:min(100%,20rem)}
+.low{display:block;padding:34px var(--edge) 44px}.low dl{display:grid;gap:12px}.who{padding:20px 0 0;max-width:34rem}.who span{display:block}}
+/* a phone of ordinary width but less height: the picture gives way, so that the one button stands clear of the bar on arrival. The floor fades here, because the fade in the picture is cut */
+@media(max-width:620px) and (max-aspect-ratio:11/10){.come{--h:min(133.34vw,100svh - var(--bar) - 220px)}[dir=ltr] .come{--h:min(133.34vw,100svh - var(--bar) - 242px)}.door{aspect-ratio:auto;height:var(--h)}
+/* the first 56px are taken from the floor in front, the rest from the wall above */
+.door img{object-position:50% min(0px,var(--h) - 133.34vw + 56px);-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}}
+/* a tablet held upright: the wide picture, cut to the door and the animal */
+@media(min-width:621px) and (max-aspect-ratio:11/10){.door{aspect-ratio:5/4}[dir=rtl] .door img{object-position:12% 100%}[dir=ltr] .door img{object-position:88% 100%}.ask{margin-top:-30px}}
+/* a phone held sideways: the whole animal stands above the bar */
+@media(max-height:500px) and (min-aspect-ratio:11/10){.come{min-height:0}.door{inset:auto 0;top:calc(100svh - var(--bar) - 51vw);height:59.4vw}.ask{padding-top:83px;min-height:calc(100svh - var(--bar) + 60px);width:min(23rem,44vw)}.ask h1,[dir=ltr] .ask h1{font-size:min(1.9rem,4.7vw)}.ask>p,[dir=ltr] .ask>p{margin:7px 0 3px;line-height:1.4;font-size:1rem}.day{margin-bottom:5px}.day legend{line-height:1.25}.ask .btn{min-height:44px;padding-block:7px}.low{display:block;padding-top:64px;padding-bottom:36px}.low dl{flex-wrap:wrap}.day:not([hidden]){display:flex;flex-wrap:wrap;gap:0 20px}.day legend{float:left;width:100%}.day label{margin:0}}
+@media(max-height:385px) and (min-aspect-ratio:11/10){.ask{padding-top:77px}.ask h1,[dir=ltr] .ask h1{font-size:1.7rem;line-height:1.05}[dir=rtl] .ask h1{line-height:1.2}.ask>p,[dir=ltr] .ask>p{margin:2px 0 1px;line-height:1.33}}
+@media(max-width:340px) and (max-aspect-ratio:11/10){[dir=ltr] .ask>p{font-size:1rem;line-height:1.5}.day label{margin-inline-end:14px}}
