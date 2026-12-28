@@ -6,13 +6,13 @@ if(B){const ar=d.documentElement.lang==='ar',T=(a,e)=>ar?a:e,$=s=>B.querySelecto
  const has=(k,i)=>!!li[k].querySelector(`[data-op="${i}"]`);
  const q=(new URLSearchParams(location.search).get('set')||'').split(',').filter(Boolean);for(const i of q)for(const k of K)if(has(k,i))S[k]=i;
  const name=k=>li[k].querySelector(`[data-op="${S[k]}"] .go`).textContent;
+ let visualToken=0;
+ const visual=()=>{const id=++visualToken,snap={...S};const images=K.flatMap(k=>[...it[k].querySelectorAll('img')].filter(i=>i.dataset.i===(snap[k]||first[k])&&snap[k]));stage.setAttribute('aria-busy','true');const ready=images.map(i=>{i.loading='eager';return i.decode()});let timer;Promise.race([Promise.all(ready),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('image timeout')),4000)})]).then(()=>{if(id!==visualToken)return;for(const k of K){it[k].querySelectorAll('img').forEach(i=>i.hidden=i.dataset.i!==(snap[k]||first[k]));it[k].classList.toggle('in',!!snap[k])}stage.dataset.tank=snap.tank;stage.classList.toggle('lit',!!snap.lamp);B.querySelectorAll('[data-with]').forEach(w=>{const k=w.dataset.with;w.classList.toggle('in',!!snap[k]);w.querySelectorAll('[data-i]').forEach(i=>i.hidden=i.dataset.i!==(snap[k]||first[k]))});}).catch(()=>{if(id===visualToken)say.textContent=T('تعذر تحديث صورة المعرض، تم الاحتفاظ بالمشهد السابق.','Preview could not update. The previous scene is retained.')}).finally(()=>{clearTimeout(timer);if(id===visualToken)stage.setAttribute('aria-busy','false')})};
  function draw(put){for(const k of K){const on=!!S[k],o=open===k;li[k].classList.toggle('open',o&&on);const b=li[k].querySelector('.st');b.setAttribute('aria-expanded',o&&on);
    li[k].querySelectorAll('.op').forEach(p=>{const y=p.dataset.op===(S[k]||first[k]);p.classList.toggle('on',y);p.querySelector('.sw').setAttribute('aria-pressed',y)});
-   it[k].querySelectorAll('img').forEach(i=>i.hidden=i.dataset.i!==(S[k]||first[k]));it[k].classList.toggle('in',on);
-   if(put===k){it[k].classList.remove('put');void it[k].offsetWidth;it[k].classList.add('put')}}
-  stage.dataset.tank=S.tank;stage.classList.toggle('lit',!!S.lamp);
+   }
+  visual();
   for(const k of K){li[k].classList.toggle('has',!!S[k]);li[k].querySelector('.ch').textContent=S[k]?li[k].querySelector(`[data-op="${S[k]}"]`).dataset.short:''}
-  B.querySelectorAll('[data-with]').forEach(w=>{const k=w.dataset.with;w.classList.toggle('in',!!S[k]);w.querySelectorAll('[data-i]').forEach(i=>i.hidden=i.dataset.i!==(S[k]||first[k]))});
   const n=K.find(k=>!S[k]);next.hidden=!n;send.hidden=!!n;reset.hidden=!K.slice(1).some(k=>S[k]);if(n){next.textContent=ADD[n];next.dataset.k=n}
   else send.href=`${WA}?text=${encodeURIComponent(T('السلام عليكم، أستفسر عن تجهيز حوض بهذه المنتجات:','Hello, I am asking about setting up an enclosure with these products:')+'\n'+K.map(k=>'- '+name(k)).join('\n'))}`}
  const url=()=>{const u=new URL(location),v=K.map(k=>S[k]).filter(Boolean);v.length>1||v[0]!==first.tank?u.searchParams.set('set',v.join(',')):u.searchParams.delete('set');history.replaceState(null,'',decodeURIComponent(u.search)||location.pathname)};

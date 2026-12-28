@@ -11,7 +11,8 @@ if(dir){const cells=[...dir.querySelectorAll('[data-specimen]')],kinds=[...dir.q
  if(P.get('g')!=null){const v=P.get('g')==='all'?'':P.get('g');if(SHOP.test(v)||kinds.some(k=>k.dataset.filter===v))g=v}if(P.get('q'))input.value=P.get('q');
  // supplies and canvases are found too; their list is asked for only when somebody searches
  const shop=()=>all??=fetch(R+'data/atlas.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>j.filter(x=>!x.n).map(x=>({...x,k:N(x.a+' '+x.e)}))).then(j=>(loaded=true,j));
- async function filter(){const my=++turn,w=N(input.value).split(' ').filter(Boolean),only=SHOP.test(g);let n=0,sup=[],err=false;
+ dir.querySelectorAll('.lt-more').forEach(b=>b.onclick=()=>{const r=b.closest('.lt-room'),n=[...r.querySelectorAll('li')].find(l=>!l.offsetParent);r.classList.add('all');n?.querySelector('a').focus({preventScroll:true})});
+ async function filter(){const my=++turn,w=N(input.value).split(' ').filter(Boolean),only=SHOP.test(g);dir.classList.toggle('found',!!(w.length||g));let n=0,sup=[],err=false;
   for(const c of cells){const on=!only&&(!g||c.dataset.group.split(' ').includes(g))&&w.every(k=>c._k.includes(k));c.hidden=!on;if(on)n++}
   kinds.forEach(k=>k.dataset.filter===g?k.setAttribute('aria-current','true'):k.removeAttribute('aria-current'));
   if((w.length||only)&&!loaded){count.textContent=T('جارٍ البحث…','Searching…');finds.hidden=true}

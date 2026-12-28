@@ -1,5 +1,9 @@
 (()=>{'use strict';const d=document,$=s=>d.querySelector(s),m=$('#menu'),top=$('.top'),home=d.body.classList.contains('home');
-d.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>m.showModal());m.querySelector('[data-close]').onclick=()=>m.close();
+// the phone's Back closes the menu first and stays on the page
+let held=false,gone1=false;d.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>{m.showModal();if(!held){held=true;history.pushState({...history.state,menu:1},'')}});m.querySelector('[data-close]').onclick=()=>m.close();
+m.addEventListener('close',()=>{if(held){held=false;gone1=true;history.back()}});
+addEventListener('popstate',e=>{if(gone1){gone1=false;e.stopImmediatePropagation()}else if(m.open){held=false;m.close();e.stopImmediatePropagation()}},true);
+m.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!held||a.target||e.ctrlKey||e.metaKey||e.shiftKey||a.origin!==location.origin||a.pathname===location.pathname)return;e.preventDefault();held=false;location.replace(a.href)});
 // the bar turns solid only on pages where text scrolls beneath it
 if(!home){const f=()=>top.classList.toggle('solid',scrollY>24);addEventListener('scroll',f,{passive:true});f()}
 // a missing picture says so instead of leaving a broken icon
