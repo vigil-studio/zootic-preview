@@ -1,6 +1,6 @@
 // The rooms. Each comes from Blender as plain numbers (x/hall/<room>.json and .bin) with one baked light picture. Until a room's files are there, a plain
 // model of the same room built from the plan stands in its place, so that the walk never ends in nothing.
-import * as T from './three.js';import {V,clamp} from './plan.js';import {ENV} from './glsl.js';
+import * as T from './three.js?v=6ecd1f48';import {V,clamp} from './plan.js?v=f0f6d3b4';import {ENV} from './glsl.js?v=f0f6d3b4';
 const R=Math.PI/180;
 /* ---- the plain model ---- */
 const C={wall:[.62,.60,.55],floor:[.42,.41,.38],ceil:[.66,.65,.61],oak:[.50,.31,.16],steel:[.035,.037,.038],brass:[.52,.36,.13],concrete:[.56,.55,.51],white:[.8,.8,.78],sky:[9,9,9],line:[9,5,2]};
@@ -83,7 +83,7 @@ export const TONES={forest:[.965,1.03,.95],water:[.90,1.0,1.10],desert:[1.07,1.0
 export function hall(P,pics,data,opt){const group=new T.Group,have=new Set(data.have||[]),H='x/hall/',white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true;let mats=null,who=null;const res=new T.Vector2(1,1),clear={uTo:{value:new T.Matrix4},uPane:{value:new T.Vector4(1,1,1,0)},uFrom:{value:V()},uClear:{value:0}},mirror={value:white};
  const rooms=P.rooms.map(r=>{const m=model(P,r);m.frustumCulled=false;group.add(m);return{r,plain:m,real:null,state:''}});
  const whole=q=>have.has(H+q.r.id+'.json')&&have.has(H+q.r.id+'.bin')&&have.has(H+'mats.json')&&(have.has(`${H}${q.r.id}-light.webp`)||have.has(`${H}${q.r.id}-light-m.webp`));
- async function bring(q){q.state='load';try{const u=f=>fetch(opt.root+H+f).then(r=>r.ok?r:Promise.reject(Error(r.status+' '+f)));mats??=await u('mats.json').then(r=>r.json());const[j,b]=await Promise.all([u(q.r.id+'.json').then(r=>r.json()),'DecompressionStream'in window?u(q.r.id+'.bin.gz').then(r=>r.headers.get('content-encoding')==='gzip'?r:new Response(r.body.pipeThrough(new DecompressionStream('gzip')))).then(r=>r.arrayBuffer()):u(q.r.id+'.bin').then(r=>r.arrayBuffer())]);
+ async function bring(q){q.state='load';try{const u=f=>fetch(opt.root+H+f+'?v=e4cd00e8',{signal:AbortSignal.timeout?.(90000)}).then(r=>r.ok?r:Promise.reject(Error(r.status+' '+f)));mats??=await u('mats.json').then(r=>r.json());const[j,b]=await Promise.all([u(q.r.id+'.json').then(r=>r.json()),'DecompressionStream'in window?u(q.r.id+'.bin.gz').then(r=>r.headers.get('content-encoding')==='gzip'?r:new Response(r.body.pipeThrough(new DecompressionStream('gzip')))).then(r=>r.arrayBuffer()):u(q.r.id+'.bin').then(r=>r.arrayBuffer())]);
    const g=new T.Group,rm=new T.Vector4(q.r.hw,q.r.h,q.r.z[0],q.r.z[1]);q.maps=[];
    for(const m of j.meshes){const geo=new T.BufferGeometry,M=mats[m.mat]||{};read(geo,m,b);const lit=!M.unlit,mirrorOn=opt.mirror&&/^(floor|sand|terrazzo|terra2)$/.test(m.mat),def={};if(M.map)def.MAP='';if(M.alpha)def.CUT='';if(!lit)def.UNLIT='';if(M.roughMap)def.ROUGH='';if(mirrorOn)def.FLOOR='';if(MISTY[q.r.id])def.MIST='';
     const U={...clear,tMap:{value:white},tRough:{value:white},tLight:{value:white},tMirror:mirror,uRes:{value:res},uCol:{value:V(...(M.color||[1,1,1]))},uRough:{value:M.rough??.8},uMetal:{value:M.metal||0},uS:{value:j.light.S},uGain:opt.breath,uAir:opt.air,uMist:{value:MISTY[q.r.id]||0},uTone:{value:V(...TONES[q.r.id])},uCut:{value:+M.alpha||.5},uTime:opt.time,uRoom:{value:rm}};
@@ -93,14 +93,19 @@ export function hall(P,pics,data,opt){const group=new T.Group,have=new Set(data.
    q.tiny=`${H}${q.r.id}-light-t.webp`;
    for(const x of j.signs||[])sign(g,x,P.rooms);
    {const m=j.meshes.find(m=>m.mat==='plate');if(m)plates(g,new Float32Array(b,m.pos[0],m.pos[1]),P.tanks.filter(t=>t.room===P.rooms.indexOf(q.r)),data.a,opt.phone)}
-   q.next=g;q.state='maps'}catch(e){console.warn('expo hall:',e.message);q.state='gone'}}
- return{group,rooms,mirror,res,whole,ready:i=>!!rooms[i].real||!whole(rooms[i]),seen:i=>!!(rooms[i].real||rooms[i].draft)||!whole(rooms[i]),frame(eye,room,goal,dt){let changed=false;if(goal&&goal!==who&&clear.uClear.value<.02||goal&&!who){who=goal;clear.uTo.value.copy(goal.Mi);clear.uPane.value.set(goal.w,goal.h,goal.d,+goal.flat);clear.uFrom.value.copy(goal.Cl)}const cl=goal&&goal===who?1:0,c0=clear.uClear.value;if(c0!==cl){clear.uClear.value=cl>c0?Math.min(1,c0+dt*1.6):Math.max(0,c0-dt*3);changed=true}
+   q.next=g;q.state='maps'}catch(e){console.warn('expo hall:',e.message);q.state='gone';q.tries=(q.tries||0)+1;q.again=performance.now()+[3,10,30,60][Math.min(3,q.tries-1)]*1e3}}
+ addEventListener('online',()=>{for(const q of rooms)if(q.state==='gone')q.again=0});
+ // one picture of a room put in its place, if it is here
+ const put=(q,m,i,room)=>{const[u,f,rep]=m,t=pics.get(f,{rank:Math.abs(i-room)*3+(m[4]?-.5:0),repeat:rep,keep:true,mips:rep||true});if(!t)return 0;if(u.value===t)return 1;u.value=t;if(m[3])m[3].value=m[5];if(m[4])m[4].visible=true;return 2};
+ return{group,rooms,mirror,res,whole,ready:i=>!!rooms[i].real||rooms[i].state==='gone'||!whole(rooms[i]),seen:i=>!!(rooms[i].real||rooms[i].draft)||rooms[i].state==='gone'||!whole(rooms[i]),frame(eye,room,goal,dt){let changed=false;if(goal&&goal!==who&&clear.uClear.value<.02||goal&&!who){who=goal;clear.uTo.value.copy(goal.Mi);clear.uPane.value.set(goal.w,goal.h,goal.d,+goal.flat);clear.uFrom.value.copy(goal.Cl)}const cl=goal&&goal===who?1:0,c0=clear.uClear.value;if(c0!==cl){clear.uClear.value=cl>c0?Math.min(1,c0+dt*1.6):Math.max(0,c0-dt*3);changed=true}
   rooms.forEach((q,i)=>{const near=i>=room-1&&i<=room+(opt.phone?1:2);
-   if(!q.state&&near&&whole(q)&&rooms.every(x=>x.state!=='load')&&(i===room||rooms[room].draft||rooms[room].real||!whole(rooms[room])))bring(q);
+   if((!q.state||q.state==='gone'&&performance.now()>q.again)&&near&&whole(q)&&(i===room?rooms.filter(x=>x.state==='load').length<2:rooms.every(x=>x.state!=='load'))&&(i===room||rooms[room].draft||rooms[room].real||!whole(rooms[room])))bring(q);
    if(q.state==='maps'){let all=true;const tiny=pics.get(q.tiny,{rank:Math.abs(i-room)*3-1,keep:true,mips:false});
     // the room stands in its own colours and light from the first moment; the fine pictures follow one by one
     if(tiny&&!q.draft){q.draft=1;for(const m of q.maps)if(/-light/.test(m[1])&&m[0].value===white)m[0].value=tiny;if(q.next.parent!==group)group.add(q.next);q.next.visible=true;changed=true}
-    for(const m of q.maps){const[u,f,rep]=m;const t=pics.get(f,{rank:Math.abs(i-room)*3+(m[4]?-.5:0),repeat:rep,keep:true,mips:rep||true});if(t){if(u.value!==t){u.value=t;changed=true;if(m[3])m[3].value=m[5];if(m[4])m[4].visible=true}}else if(!pics.failed(f))all=false}if(all){q.real=q.next;if(q.real.parent!==group)group.add(q.real);q.state='on';changed=true}}
+    q.lack=[];for(const m of q.maps){const v=put(q,m,i,room);if(v>1)changed=true;if(!v){q.lack.push(m);if(!pics.failed(m[1]))all=false}}if(all){q.real=q.next;if(q.real.parent!==group)group.add(q.real);q.state='on';changed=true}}
+   // a picture that failed is still awaited after the room is open
+   else if(q.state==='on'&&q.lack.length&&near)q.lack=q.lack.filter(m=>{const v=put(q,m,i,room);if(v)changed=true;return !v});
    // a room far behind or far ahead gives its light picture back; its walls stay in memory and are lit again before it is seen
    if(q.state==='on'&&(i<room-1||i>room+2)&&!(goal&&i===goal.room)){const f=q.maps.at(-1)&&q.maps.find(m=>/-light/.test(m[1]))?.[1];if(f){for(const m of q.maps)if(m[1]===f)m[0].value=white;q.draft=0;pics.drop(f);q.next=q.real;q.real=null;q.next.visible=false;q.state='rest'}}
    if(q.state==='rest'&&near)q.state='maps';

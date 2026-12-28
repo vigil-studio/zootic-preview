@@ -1,11 +1,11 @@
 // Everything the visitor touches: pointer, thumb and keys, the name beside the pointer, the rooms, the words that arrive with an animal, and the address.
-import {V,clamp} from './plan.js';import {swipe} from './swipe.js';
+import {V,clamp} from './plan.js?v=f0f6d3b4';import {swipe} from './swipe.js?v=f0f6d3b4';
 const d=document,H=d.documentElement,ar=H.lang==='ar',T=(a,e)=>ar?a:e,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)];
 export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  const stage=$('.expo-stage'),sec=$('.expo'),tag=$('.expo-tag'),panel=$('.expo-panel'),rooms=$$('.expo-rooms button'),mark=$('.expo-rooms i'),now=$('.expo-now'),head=$('.expo-head'),steps=$$('[data-step]'),topbar=$('.expo-top'),whereR=$('[data-room]',topbar),whereC=$('[data-case]',topbar),auto=$('[data-auto]'),again=$('[data-again]'),fine=matchMedia('(pointer:fine)').matches;
- const o=V(),dir=V(),A={hover:null};let lift=0,listY=null;let mx=-1,my=-1,inside=false,down=null,cur=null,room=-1,pushed=false,moved=0,wheel=0,wt=0,cx=0,cy=0,ring=null,rs=1;
+ const o=V(),dir=V(),A={hover:null};let lift=0,listY=null,listA=null;let mx=-1,my=-1,inside=false,down=null,cur=null,room=-1,pushed=false,moved=0,wheel=0,wt=0,cx=0,cy=0,ring=null,rs=1;
  const at=(x,y)=>{const b=cv.getBoundingClientRect();dir.set((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2,.5).unproject(cam);o.copy(cam.position);return ta.hit(o,dir.sub(o).normalize())};
- const info=t=>D.a[t.id];
+ const info=t=>D.a[t.id],off=()=>H.classList.contains('expo-light'); // the light version has taken over: nothing here answers any more
  // the free part of the screen while an animal is shown: beside the words on a wide screen, above them on a phone
  R.free=()=>{const w=stage.clientWidth,h=stage.clientHeight,top=$('.top')?.offsetHeight||72;if(phone()){const a=lift||shut||panel.offsetHeight||190,H2=Math.min(h,innerHeight),y=top+strip()+8;return{x:8,y,w:w-16,h:Math.max(130,H2-y-a-bar()-12)}}
   const a=panel.offsetWidth||380,m=clamp(w*.035,24,90);return{x:ar?m:a+m,y:top+m*.55,w:w-a-2*m,h:h-bar()-top-m*1.1}};
@@ -19,15 +19,15 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  const url=t=>{const u=new URL(location.href);t?u.searchParams.set('a',t.id):u.searchParams.delete('a');u.hash='';return u.href};
  const pull=v=>{panel.classList.toggle('open',v);open.setAttribute('aria-expanded',v);open.textContent=v?T('أقل','Less'):T('المزيد','More')},open=$('[data-open]',panel);open.addEventListener('click',()=>pull(!panel.classList.contains('open')));
  {let y=null;panel.addEventListener('touchstart',e=>{y=e.touches[0].clientY},{passive:true});panel.addEventListener('touchend',e=>{const v=e.changedTouches[0].clientY-y;if(phone()&&Math.abs(v)>28&&(v<0||panel.scrollTop<2))pull(v<0)},{passive:true})}
- function show(t,how){const was=R.goal;if(t===was)return;fill(t);H.classList.add('expo-near');panel.inert=false;
+ function show(t,how){const was=R.goal;if(t===was||off())return;fill(t);H.classList.add('expo-near');panel.inert=false;
   // the address first, so that the browser remembers the place in the walk and not the one in front of the case
   if(how==='push'){history.scrollRestoration='manual';history.pushState({a:t.id},'',url(t));history.scrollRestoration='manual';pushed=true}else if(how==='replace')history.replaceState({a:t.id},'',url(t));
   pull(false);lift=shut=phone()?panel.offsetHeight:0;R.approach(t);closer(false);R.rest=0;panel.classList.remove('in');void panel.offsetWidth;panel.classList.add('in');hide();
   langs();if(how)setTimeout(()=>$('.expo-name',panel).focus({preventScroll:true}),60)}
- function leave(how){if(!R.goal)return;if(how&&pushed){pushed=false;history.back();return}H.classList.remove('expo-near');panel.inert=true;panel.classList.remove('in');R.leave();inside=false;hide();if(listY!=null){const y=listY;listY=null;sw.release(y);scrollTo({top:y,behavior:'instant'})}if(how)history.replaceState(null,'',url(null));langs();setTimeout(()=>{history.scrollRestoration='auto'},500);cv.focus({preventScroll:true})}
+ function leave(how){if(!R.goal)return;if(how&&pushed){pushed=false;history.back();return}H.classList.remove('expo-near');panel.inert=true;panel.classList.remove('in');R.leave();inside=false;hide();if(listY!=null){const y=listY;listY=null;sw.release(y);scrollTo({top:y,behavior:'instant'})}if(how)history.replaceState(null,'',url(null));langs();setTimeout(()=>{history.scrollRestoration='auto'},500);(listA||cv).focus({preventScroll:true});listA=null}
  const closer=(v=!R.close)=>{R.close=v;more.textContent=v?T('شاهد الحوض كاملاً','See the whole tank'):T('انظر عن قرب','Look closer')},more=$('[data-more]',panel);more.addEventListener('click',()=>{const v=!R.close;closer(v);if(!v)R.rest=0;if(phone())pull(false)});
  const page=k=>{const t=list[list.indexOf(R.goal)+k];if(t)show(t,'replace')};
- addEventListener('popstate',()=>{const t=P.byId[new URLSearchParams(location.search).get('a')];pushed=false;if(t)show(t);else leave()});
+ addEventListener('popstate',()=>{if(off())return;const t=P.byId[new URLSearchParams(location.search).get('a')];pushed=false;if(t)show(t);else leave()});
  const hide=()=>{tag.classList.remove('on')};
  // where one stands: the room of five, the case of ninety-five
  let w1='',w2='';const where=t=>{const r=T(`القاعة ${(t&&R.goal?t.room:Math.max(0,room))+1} من ${P.rooms.length}`,`Room ${(t&&R.goal?t.room:Math.max(0,room))+1} of ${P.rooms.length}`),c=t?T(`الحوض ${info(t).i} من ${list.length}`,`Tank ${info(t).i} of ${list.length}`):'';if(r!==w1)whereR.textContent=w1=r;if(c!==w2)whereC.textContent=w2=c};
@@ -54,7 +54,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
   else if(R.goal&&q.k!=='mouse'&&Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.3)page((dx<0?1:-1)*(ar?-1:1))};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{inside=false;hide();R.point(0,0)});
  // walking on is also a way to leave an animal: a clear pull of the wheel or of the thumb
- addEventListener('wheel',e=>{if(!R.goal||e.ctrlKey||e.target.closest('.expo-panel')&&panel.scrollHeight>panel.clientHeight+2)return;e.preventDefault();if(e.timeStamp-wt>260)wheel=0;wt=e.timeStamp;wheel+=e.deltaY;if(Math.abs(wheel)>30&&!R.flying){wheel=0;leave(1)}},{passive:false});
+ addEventListener('wheel',e=>{if(!R.goal||off()||e.ctrlKey||e.target.closest('.expo-panel')&&panel.scrollHeight>panel.clientHeight+2)return;e.preventDefault();if(e.timeStamp-wt>260)wheel=0;wt=e.timeStamp;wheel+=e.deltaY;if(Math.abs(wheel)>30&&!R.flying){wheel=0;leave(1)}},{passive:false});
  const sw=swipe({sec,panel,R,live,leave:()=>{down=null;leave(1)}});R.busy=()=>sw.busy;
  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!live()||e.target.closest('input,textarea,dialog,select')||d.querySelector('dialog[open]'))return;const k=e.key,side=k==='ArrowRight'?1:k==='ArrowLeft'?-1:0;
   if(R.goal){if(k==='Escape'){e.preventDefault();R.close?closer(false):leave(1)}else if(side){e.preventDefault();page(ar?-side:side)}else if(/^(Arrow(Up|Down)|Page(Up|Down)|Home|End)$/.test(k)||k===' '&&!e.target.closest('a,button')){e.preventDefault();leave(1)}return}
@@ -91,5 +91,5 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
    if(++tick%8===0&&!R.goal)do{{const v=phone()?'pan-y':'';if(cv.dataset.ta!==v){cv.dataset.ta=v;cv.style.touchAction=v}}if(A.pin&&performance.now()<A.pinT&&R.flying!==1){name(A.pin.t[0],A.pin);break}A.pin=null;const h=A.way().here(R.s,.45);if(h){name(h.t[0],h);break}cam.getWorldDirection(dir);let b=null,m=.0;for(const t of P.tanks){o.copy(t.G).sub(cam.position);const l=o.length();if(l>8||!t.o.visible)continue;const c=o.dot(dir)/l,q=phone()?.9:.78,v=(c-q)/(1-q)*Math.sqrt(t.w*(t.flat?t.d:t.h))/(l+.6)*Math.max(.15,-o.dot(t.N)/l)*(t===cur?1.12:1);if(v>m){m=v;b=t}}if(b)name(b)}while(0);
    return mv},
   // from the list below the walk an animal opens in its tank; Back returns to the same line of the list
-  fromList(id){const t=P.byId[id];if(!t)return false;const y=scrollY;show(t,'push');listY=y;return true}})}
+  fromList(id){const t=P.byId[id];if(!t)return false;const y=scrollY,a=d.querySelector(`.lt a[href*="atlas/${id}/"]`);show(t,'push');listY=y;listA=a;return true}})}
 

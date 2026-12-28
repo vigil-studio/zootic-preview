@@ -1,5 +1,5 @@
 // The plan of the exhibition, read from x/layout.json: where each tank stands, where its picture was taken from, and the line the visitor walks.
-import * as T from './three.js';
+import * as T from './three.js?v=6ecd1f48';
 export const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const R=Math.PI/180;
 
@@ -8,7 +8,7 @@ export function plan(L){
   return{...t,w,h,d,M,Mi:M.clone().invert(),Cl:C,Gl:G,C:C.clone().applyMatrix4(M),G:G.clone().applyMatrix4(M),N:(t.flat?V(0,1,0):V(0,0,1)).transformDirection(M),
    // e: from the eye point to the glass; dep: how deep the case is behind the glass
    e:t.flat?C.y-h:C.z-d/2,dep:t.flat?h:d,room:rooms.findIndex(r=>r.id===t.sec)}});
- return{rooms,modules:L.modules,tanks,byId:Object.fromEntries(tanks.map(t=>[t.id,t]))}}
+ return{rooms,modules:L.modules,tanks,byId:Object.assign(Object.create(null),Object.fromEntries(tanks.map(t=>[t.id,t])))}}
 
 /* The walk, worked out beforehand by tools/stations.mjs from the plan and the rooms themselves: one smooth line, and on it the stops, each the place from which
    a tank, a rack or a table is seen whole. Every point holds place, height of the eye, turn, tilt and lens. s runs along it and counts steps and turns alike. */

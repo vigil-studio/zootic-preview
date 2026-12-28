@@ -1,5 +1,5 @@
 // The exhibition: starts the walk when the machine can carry it, steps down when it cannot, and leaves the plain page alone when it should.
-import * as T from './three.js';import {plan,walk,order,clamp,mix,sm,V} from './plan.js';import {pictures} from './pictures.js';import {tanks} from './tanks.js';import {hall} from './hall.js';import {rig} from './rig.js';import {desk} from './desk.js';
+import * as T from './three.js?v=6ecd1f48';import {plan,walk,order,clamp,mix,sm,V} from './plan.js?v=f0f6d3b4';import {pictures} from './pictures.js?v=f0f6d3b4';import {tanks} from './tanks.js?v=f0f6d3b4';import {hall} from './hall.js?v=f0f6d3b4';import {rig} from './rig.js?v=f0f6d3b4';import {desk} from './desk.js?v=f0f6d3b4';
 const d=document,H=d.documentElement,$=s=>d.querySelector(s),D=JSON.parse($('#expo-data').textContent),ROOT=new URL(d.body.dataset.root,location.href).href;
 const stage=$('.expo-stage'),cv=$('#expo-gl'),phone=()=>innerWidth/innerHeight<.8,Q=new URLSearchParams(location.search);
 const light=why=>{H.classList.remove('expo-live','expo-wait');H.classList.add('expo-light');H.dataset.expo=why;
@@ -10,7 +10,7 @@ async function start(){
  const small=phone()||matchMedia('(pointer:coarse)').matches;let gl;
  try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false})}catch{return light('no-webgl')}
  gl.outputColorSpace=T.LinearSRGBColorSpace;gl.toneMapping=T.NoToneMapping;gl.setClearColor(0xd9d6cc);gl.autoClear=true;
- const get=f=>fetch(ROOT+'x/'+f,{signal:AbortSignal.timeout(20000)}).then(r=>r.ok?r.json():Promise.reject(Error(f))),[lay,...J]=await Promise.all([get('layout.json'),get('walk-d.json'),get('walk-m.json')]),P=plan(lay),list=order(P,J[0]),pics=pictures(gl,ROOT,(small?130:260)*2**20),time={value:0},cau={value:null},breath={value:1},air={value:0},cores=navigator.hardwareConcurrency||4,strong=!matchMedia('(prefers-reduced-motion:reduce)').matches&&(small?cores>=6&&(navigator.deviceMemory??4)>=4:cores>=4),opt={breath,air,root:ROOT,phone:small,mirror:!small,time,caustic:cau,see:small?26:40};
+ const get=f=>fetch(ROOT+'x/'+f+'?v=e4cd00e8',{signal:AbortSignal.timeout?.(20000)}).then(r=>r.ok?r.json():Promise.reject(Error(f))),[lay,...J]=await Promise.all([get('layout.json'),get('walk-d.json'),get('walk-m.json')]),P=plan(lay),list=order(P,J[0]),pics=pictures(gl,ROOT,(small?130:260)*2**20),time={value:0},cau={value:null},breath={value:1},air={value:0},cores=navigator.hardwareConcurrency||4,strong=!matchMedia('(prefers-reduced-motion:reduce)').matches&&(small?cores>=6&&(navigator.deviceMemory??4)>=4:cores>=4),opt={breath,air,root:ROOT,phone:small,mirror:!small,time,caustic:cau,see:small?26:40};
  if(!active){gl.dispose();return;}
  {const x=new T.DataTexture(new Uint8Array([115,115,115,255]),1,1);x.needsUpdate=true;cau.value=x}
  const scene=new T.Scene,world=new T.Group,cam=new T.PerspectiveCamera(50,1,.05,120),ta=tanks(P,pics,D,opt),ha=hall(P,pics,D,opt);world.add(ha.group,ta.group);scene.add(world);
@@ -18,8 +18,8 @@ async function start(){
  let mir=null;const reflect=()=>{if(!opt.mirror)return;const w=Math.max(2,W*PR/2|0),h=Math.max(2,Hh*PR/2|0);if(!mir){mir=new T.WebGLRenderTarget(w,h,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});ha.mirror.value=mir.texture}if(mir.width!==w||mir.height!==h)mir.setSize(w,h);const f=[];ha.group.traverse(o=>{if(o.userData.floor&&o.visible){o.visible=false;f.push(o)}});if(!f.length)return;world.scale.y=-1;gl.setRenderTarget(mir);gl.render(scene,cam);gl.setRenderTarget(null);world.scale.y=1;f.forEach(o=>o.visible=true)};
  let W=0,Hh=0,tall=null,way,PR=Math.min(devicePixelRatio||1,small?2:1.75),px={top:small?1100:1800,res:1},reach=small?5:9.5,step=0;
  const R=rig({P,list,cam,stage,phone,way:()=>way,tall:()=>tall}),U=desk({P,list,D,R,ta,cam,cv,light,phone});
- U.way=()=>way;const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||w===W&&h===Hh)return;W=w;Hh=h;const t=phone();if(t!==tall){tall=t;way=walk(P,J[+t]);H.classList.toggle('expo-hand',t);R.fresh(t)}gl.setPixelRatio(PR);gl.setSize(w,h,false);cam.aspect=w/h;px.h=h*PR;R.size(w,h);dirty=9};
- let count=0,dirty=9,last=0,first=0,seen=performance.now(),slow=[],shown=false,t00=0,s00=0;const ro=new ResizeObserver(size);ro.observe(stage);size();let raf=0;const cleanup=()=>{active=false;cancelAnimationFrame(raf);ro.disconnect();pics.dispose?.();mir?.dispose();const disposed=new Set;scene.traverse(o=>{for(const x of [o.geometry,...(Array.isArray(o.material)?o.material:[o.material])])if(x&&!disposed.has(x)){disposed.add(x);x.dispose?.()}});cau.value?.dispose();gl.dispose();};window.addEventListener('expo-light',cleanup,{once:true});
+ U.way=()=>way;const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||w===W&&h===Hh)return;W=w;Hh=h;const t=phone();if(t!==tall){tall=t;way=walk(P,J[+t]);H.classList.toggle('expo-hand',t);R.fresh(t)}if(!step)PR=PR0=Math.min(devicePixelRatio||1,small?2:1.75);/* the browser's zoom changes it too */gl.setPixelRatio(PR);gl.setSize(w,h,false);cam.aspect=w/h;px.h=h*PR;R.size(w,h);dirty=9};
+ let count=0,dirty=9,last=0,first=0,seen=performance.now(),slow=[],shown=false,waited=0,s00=0,was=0,capped=false;let PR0=PR;const ro=new ResizeObserver(size);ro.observe(stage);size();let raf=0;const cleanup=()=>{active=false;cancelAnimationFrame(raf);ro.disconnect();pics.dispose?.();mir?.dispose();const disposed=new Set;scene.traverse(o=>{for(const x of [o.geometry,...(Array.isArray(o.material)?o.material:[o.material])])if(x&&!disposed.has(x)){disposed.add(x);x.dispose?.()}});cau.value?.dispose();gl.dispose();};window.addEventListener('expo-light',cleanup,{once:true});
  R.start(Q.get('a'));U.start(Q.get('a'));s00=R.s;
  function frame(now){if(!active)return;raf=requestAnimationFrame(frame);const raw=(now-last)/1000||.016,dt=Math.min(.05,raw);last=now;const box=stage.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight||d.hidden)return;
   const go=R.frame(dt,now);if(pics.tick())dirty=2;const s=R.s,z=R.eye.z,at=way.rooms.findLastIndex(v=>v<=s+.35),room=R.goal&&!R.flying?R.goal.room:Math.max(0,at);
@@ -32,10 +32,13 @@ async function start(){
   if(dirty<=0&&(!alive||now-first<(small?48:32)))return;first=now;dirty--;
   reflect();ha.res.set(cv.width,cv.height);gl.render(scene,cam);
   // the finished first picture stays until the case in view, its animal and its room are all there; whoever walks on before that is let in as soon as the cases have something to show
-  if(!shown){t00||=now;const v=(way.here(s,.8)||way.next(s,1))?.t||[],full=(R.goal?[R.goal]:v).every(ta.ready)&&ha.ready(room),some=ta.anyFar()&&ha.seen(room);if(full||some&&(Math.abs(s-s00)>.3||now-t00>900))shown=1;else if(now-t00>25000){light('deadline');return}}
+  if(!shown){waited+=Math.min(raw,.5);const v=(way.here(s,.8)||way.next(s,1))?.t||[],full=(R.goal?[R.goal]:v).every(ta.ready)&&ha.ready(room),some=ta.anyFar()&&ha.seen(room);if(full||some&&(Math.abs(s-s00)>.3||waited>.9))shown=1;else if(waited>25){light('deadline');return}}
   if(shown===1){shown=true;shown=true;H.classList.add('expo-on');H.classList.remove('expo-wait','expo-back');window.dispatchEvent(new Event('expo-on'))}
   // the first second decides, and later any long bad stretch: fewer pixels, then a shorter view, then the light version
-  if(shown&&go){slow.push(raw);if(slow.length>=50){const m=slow.slice().sort((a,b)=>a-b)[25];slow=[];if(m>.026&&!Q.has('keep')){step++;if(step<=2){PR=step===1?Math.min(PR,1.25):1;px.h=Hh*PR;gl.setPixelRatio(PR);gl.setSize(W,Hh,false)}else if(step===3){opt.mirror=false;opt.see=16;reach=small?4:5.5;px.top=1100;pics.limit(110*2**20)}else if(m>.045){light('slow');cv.remove();return}}}}
+  if(shown&&go){slow.push(raw);if(slow.length>=50){const l=slow.sort((a,b)=>a-b),m=l[25],even=l[40]-l[10]<.006;slow=[];
+   // a system that allows only 30 pictures a second (low power) is not a slow machine: fewer pixels changed nothing, so they come back
+   if(step===1&&even&&m<.045&&m>was*.92){step=0;capped=true;PR=PR0;px.h=Hh*PR;gl.setPixelRatio(PR);gl.setSize(W,Hh,false);dirty=9}
+   else if(m>(capped?.045:.026)&&!Q.has('keep')){step++;was=m;if(step<=2){PR=step===1?Math.min(PR,1.25):1;px.h=Hh*PR;gl.setPixelRatio(PR);gl.setSize(W,Hh,false)}else if(step===3){opt.mirror=false;opt.see=16;reach=small?4:5.5;px.top=1100;pics.limit(110*2**20)}else if(m>.045){light('slow');cv.remove();return}}}}
   if(++count%10===0)pics.trim()}
  raf=requestAnimationFrame(t=>{last=t;frame(t)});
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();light('lost')});

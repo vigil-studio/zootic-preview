@@ -59,7 +59,9 @@
 @media(hover:hover){.lt a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}}
 .lt-foot{display:flex;justify-content:space-between;align-items:end;gap:12px 48px;margin-top:34px;flex-wrap:wrap}.lt-ways{display:flex;flex-wrap:wrap;gap:0 28px}.expo-live [data-view=walk]{display:none}
 .r4-care-link .btn:hover{background:#fff;color:#20352d}
-@media(max-width:1180px){.expo-bar{grid-template-columns:minmax(0,1fr) minmax(300px,1.3fr);gap:16px}.expo-ways{display:none}}
+@media(max-width:1180px){.expo-bar{grid-template-columns:minmax(0,1fr) minmax(300px,1.3fr);gap:16px}}
+/* narrower still, the menu at the foot carries the two ways (tools/build.mjs) */
+@media(max-width:1000px){.expo-ways{display:none}}@media(min-width:1001px) and (max-width:1180px){.expo-bar{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:12px}.expo-ways{gap:4px 14px}.expo-now b{max-width:15vw}.expo-rooms button,.expo-ways :is(a,button),.expo-now{font-size:.9rem}.expo-now small{display:none}}html:not(.expo-live) .sheet [data-view]{display:none}
 @media(min-width:2000px){.expo-home{--topbar:84px;--foot:76px}}
 /* a phone held upright: the same building, its own hands. Picture above, words and controls under the thumb */
 @media(max-aspect-ratio:4/5){.expo-home{--topbar:58px;--foot:108px;--pan:100%}

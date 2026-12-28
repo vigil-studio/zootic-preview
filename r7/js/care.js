@@ -15,11 +15,12 @@ if(B){const ar=d.documentElement.lang==='ar',T=(a,e)=>ar?a:e,$=s=>B.querySelecto
   for(const k of K){li[k].classList.toggle('has',!!S[k]);li[k].querySelector('.ch').textContent=S[k]?li[k].querySelector(`[data-op="${S[k]}"]`).dataset.short:''}
   const n=K.find(k=>!S[k]);next.hidden=!n;send.hidden=!!n;reset.hidden=!K.slice(1).some(k=>S[k]);if(n){next.textContent=ADD[n];next.dataset.k=n}
   else send.href=`${WA}?text=${encodeURIComponent(T('السلام عليكم، أستفسر عن تجهيز حوض بهذه المنتجات:','Hello, I am asking about setting up an enclosure with these products:')+'\n'+K.map(k=>'- '+name(k)).join('\n'))}`}
- const url=()=>{const u=new URL(location),v=K.map(k=>S[k]).filter(Boolean);v.length>1||v[0]!==first.tank?u.searchParams.set('set',v.join(',')):u.searchParams.delete('set');history.replaceState(null,'',decodeURIComponent(u.search)||location.pathname)};
+ const tongue=s=>d.querySelectorAll('a[hreflang]').forEach(a=>{const l=new URL(a.href);l.search=s;a.href=l.href}); // the other language keeps the set-up
+ const url=()=>{const u=new URL(location),v=K.map(k=>S[k]).filter(Boolean);v.length>1||v[0]!==first.tank?u.searchParams.set('set',v.join(',')):u.searchParams.delete('set');history.replaceState(null,'',decodeURIComponent(u.search)||location.pathname);tongue(u.search)};
  const add=(k,i=S[k]||first[k])=>{S[k]=i;open=k;draw(k);url();say.textContent=name(k)};
  for(const k of K){li[k].querySelector('.st').addEventListener('click',()=>S[k]?(open=open===k&&!small.matches?'':k,draw()):add(k));li[k].querySelectorAll('.sw').forEach(s=>s.addEventListener('click',()=>add(k,s.closest('.op').dataset.op)))}
  next.addEventListener('click',()=>{add(next.dataset.k);if(next.hidden)send.focus({preventScroll:true})});reset.addEventListener('click',()=>{for(const k of K.slice(1))delete S[k];S.tank=first.tank;open='tank';draw();url();next.focus({preventScroll:true})});
- $('.do').hidden=false;draw();
+ $('.do').hidden=false;draw();url();
 }
 
 // a thing on the shelf and its name in the list answer to each other

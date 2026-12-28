@@ -1,7 +1,7 @@
 // The 95 tanks. Each is one path-traced picture with its depth, seen through a real pane: for every point of the glass the shader follows the look into the case
 // by a depth without cliffs (blender/tanks_soft.py), so that branches and leaves move but can never tear, and then lays the animal's own photograph where it stands. So the picture can never leave its glass, and it moves behind it as a room would.
 // The animals are never lit, tinted or toned: their pixels go to the screen as they are in the store's photograph.
-import * as T from './three.js';import {V,clamp,mix,sm} from './plan.js';import {ENV} from './glsl.js';import {TONES} from './hall.js';
+import * as T from './three.js?v=6ecd1f48';import {V,clamp,mix,sm} from './plan.js?v=f0f6d3b4';import {ENV} from './glsl.js?v=f0f6d3b4';import {TONES} from './hall.js?v=f0f6d3b4';
 const VS=/* glsl */`varying vec3 vL,vW; varying vec2 vU; uniform vec3 uBox; uniform float uFlat;
 void main(){ vL=position*uBox; vU=uv; vec4 w=modelMatrix*vec4(vL,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const FS=/* glsl */`

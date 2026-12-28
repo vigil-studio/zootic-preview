@@ -37,7 +37,8 @@ function show(i){if(i<0||i>=li.length)return;const e=li[i],a=e.querySelector('.c
  dlg.querySelector('[data-prev]').hidden=i===0;dlg.querySelector('[data-next]').hidden=i===li.length-1;
  if(open>=0)li[open].classList.remove('on');open=i;e.classList.add('on');
  if(cam){R.classList.add('near-on');nearT=1;scrollTo({top:at(i),behavior:'instant'});kick()}else{const m=dlg.querySelector('img');m.src=a.dataset.full;m.alt=a.querySelector('img').alt;e.scrollIntoView({behavior:'instant',inline:'center',block:'nearest'})}
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ if(!dlg.contains(d.activeElement)||d.activeElement.hidden)dlg.querySelector('[data-prev]:not([hidden]),[data-next]:not([hidden])')?.focus({preventScroll:true})} // the button that was pressed is gone at either end
 dlg.addEventListener('close',()=>{const i=open;nearT=0;if(cam)kick();else{li[i]?.classList.remove('on');open=-1}li[i]?.querySelector('.cv').focus({preventScroll:true})});
 dlg.querySelector('[data-back]').onclick=()=>dlg.close();dlg.querySelector('[data-prev]').onclick=()=>show(open-1);dlg.querySelector('[data-next]').onclick=()=>show(open+1);
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});

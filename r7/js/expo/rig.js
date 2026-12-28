@@ -1,6 +1,6 @@
 // The visitor's body: feet on the line of the walk (moved by the page's own scroll, so wheel, trackpad, thumb, keys and scrollbar all work as they always do),
 // a head that follows the pointer a little and looks round when dragged, and the approach: the eye goes to the very point a case was pictured from.
-import * as T from './three.js';import {V,clamp,mix} from './plan.js';
+import * as T from './three.js?v=6ecd1f48';import {V,clamp,mix} from './plan.js?v=f0f6d3b4';
 const ease=t=>t*t*t*(10+t*(-15+6*t)),FWD=V(0,0,-1),UP=V(0,1,0);
 export function rig({P,list,cam,stage,phone,way,tall}){
  const sec=stage.parentElement,W={p:V(),yaw:0,pitch:0},E=new T.Euler(0,0,0,'YXZ'),M=new T.Matrix4,tmp=V(),r=V(),u=V();let w=1,h=1,s=0,want=0,trip=null,fly=null,px=0,py=0,hx=0,hy=0,ly=0,lp=0,ty=0,tp=0,held=false,quiet=0,vel=0,cap=0,pend=0,offY=NaN,offT=0,looked=0,roomTimer=0,roomEpoch=0;

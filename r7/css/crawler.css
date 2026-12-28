@@ -43,3 +43,5 @@ html.cam :is(.table,.lap){position:absolute;display:block;inset:auto;left:0;top:
 @media(max-width:340px){.lo .says{column-gap:14px}.lo .says>.btn{padding-inline:16px}.lo .code>.tlink{white-space:nowrap}}
 /* without the script the plate is a picture of its own: the prints begin below it */
 html:not(.cam) .open{min-height:calc(100svh - 150px)}@media(max-aspect-ratio:11/10){html:not(.cam) .open{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:var(--bar)}}
+/* the lamp of the room hangs behind the language link on a wide screen */
+@media(min-width:1001px){.cam .top .lang{background:#f1eee5;padding-inline:14px;border-radius:2px}}
