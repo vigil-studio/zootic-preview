@@ -10,7 +10,7 @@
 .case{position:relative;min-height:0;grid-column:2;grid-row:1/3}
 .in{position:absolute;inset:0;overflow:hidden;container-type:size;isolation:isolate;background:#241c12}
 /* the case is the hall's own: black steel round it, running out of the picture on one side; the plate is let down behind the lower bar */
-.frog .case{border:clamp(12px,1.2vw,20px) solid #05090b;border-inline-end:0;outline:1px solid #1d2a2e}.frog .in::before{content:"";position:absolute;inset:0 0 -12%;background:url(../room/morphs-frog.webp) 50% 100%/cover}
+.frog .case{border:clamp(12px,1.2vw,20px) solid #b98f5f;border-inline-end:0;outline:1px solid #7a5a37;outline-offset:-1px}.frog .in::before{content:"";position:absolute;inset:0 0 -12%;background:url(../room/morphs-frog.webp) 50% 100%/cover}
 .pane{position:absolute;inset:0;overflow:hidden}
 .fig{position:absolute;width:var(--W);height:calc(var(--W)*var(--ar));transform-origin:0 0}
 .fig img{position:relative;width:100%;height:100%;max-width:none;user-select:none;-webkit-user-drag:none}
@@ -34,7 +34,7 @@ img[data-w]{mask-image:linear-gradient(90deg,transparent,#000 2.2%,#000 97.8%,tr
 .near .edge{cursor:ew-resize;touch-action:pan-y}.near .edge::before{content:"";position:absolute;inset:0 -22px}.near .edge::after{content:"";position:absolute;left:-9px;right:-9px;bottom:14%;height:64px;background:#e9f3ec;box-shadow:0 2px 8px rgba(20,26,22,.4);background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));background-size:2px 24px;background-position:7px 50%,15px 50%;background-repeat:no-repeat}
 .edge:not([tabindex]){pointer-events:none}
 .near{touch-action:pan-y}.near.two{cursor:ew-resize}
-.dip{position:absolute;inset:0;z-index:2;background:#0a1210;opacity:0;pointer-events:none}
+.dip{position:absolute;inset:0;z-index:2;background:#f1eee5;opacity:0;pointer-events:none}
 .caps{grid-column:2;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:16px var(--edge) 40px 0}[dir=rtl] .caps{padding:16px 0 40px var(--edge)}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:4px 24px;min-width:0;min-height:64px}.cap p{display:flex;gap:0 22px;align-items:center;white-space:nowrap}.cap small:empty{display:none}[dir=ltr] .frog h1{font-size:clamp(2.2rem,3.6vw,4.2rem)}.cap small{font-size:.9375rem;color:var(--mist)}
 .frog .ca:has(+[hidden]){grid-column:1/-1}
@@ -47,8 +47,8 @@ img[data-w]{mask-image:linear-gradient(90deg,transparent,#000 2.2%,#000 97.8%,tr
 .pick{position:relative;flex:1;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:flex-start;gap:20px}.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}.pick option{background:var(--petrol);color:var(--bone)}.pick:focus-within{outline:3px solid var(--lamp);outline-offset:3px}
 .pick .disp{font-size:clamp(1.4rem,1.75vw,1.8rem);line-height:1.25;min-width:0}[dir=rtl] .pick .disp{text-align:right}.chg{display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--mist)}.pick:has(select:disabled) .chg{visibility:hidden}
 /* orange means switched on, nothing else */
-.do .btn{background:var(--bone);color:var(--ink)}.do .btn[aria-pressed=true]{background:var(--lamp)}.do .tlink{background:none;color:var(--bone)}.do .tlink[aria-pressed=true]{color:var(--lamp)}
-@media(hover:hover){.do .btn:hover{background:#fff}.do .tlink:hover{color:var(--bone)}.do .tlink[aria-pressed=true]:hover{color:var(--lamp)}.do .btn[aria-pressed=true]:hover{background:#f5c583}.do .tlink:hover{text-decoration-thickness:3px}.pick:hover .chg{color:var(--bone)}}
+.do .btn[aria-pressed=true]{background:var(--rust)}.do .tlink{background:none;color:var(--bone)}.do .tlink[aria-pressed=true]{color:var(--lamp)}
+@media(hover:hover){.do .btn:hover{background:var(--rust)}.do .tlink:hover{color:var(--bone)}.do .tlink[aria-pressed=true]:hover{color:var(--lamp)}.do .btn[aria-pressed=true]:hover{background:var(--rust)}.do .tlink:hover{text-decoration-thickness:3px}.pick:hover .chg{color:var(--bone)}}
 .strip{grid-column:1/-1;grid-row:4;display:flex;height:var(--strip);margin-inline-start:calc(var(--edge)*-1);position:relative;z-index:2}
 .strip li{flex:1;min-width:0;position:relative}.strip a{position:absolute;inset:0;overflow:hidden;container-type:size;background:#3b2c1c;transition:top .32s var(--ease)}
 .strip a:focus-visible{top:-10px;z-index:3;outline-offset:-5px;outline-color:var(--bone)}@media(hover:hover){.strip a:hover{top:-10px}}.strip a[aria-pressed=true]{top:-26px;z-index:2}

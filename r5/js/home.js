@@ -1,4 +1,5 @@
 const d=document,H=d.documentElement,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)],ar=H.lang==='ar',T=(a,e)=>ar?a:e,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+{const f=()=>setTimeout(()=>H.classList.add('loaded'),1200);d.readyState==='complete'?f():addEventListener('load',f)}
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---- one den, eight frogs: the lamp dips, the occupant changes ---- */
 {const occ=$('.occ'),den=$('.den'),now=$('.frog .now a'),root=d.body.dataset.root;let turn=0;

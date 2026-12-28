@@ -52,6 +52,7 @@ void main(){ vec4 m=vec4(1.);
  vec3 c=alb;
 #else
  vec3 E=pow(texture2D(tLight,vB).rgb,vec3(2.2))*uS*uGain,n=normalize(vN),v=normalize(vP-cameraPosition); if(dot(n,v)>0.)n=-n;
+ E+=vec3(.150,.142,.125)*exp(-dot(E,vec3(.3333))*9.); // the insides of shelves and the feet of plants: shade, never a black hole
  float r=uRough;
 #ifdef ROUGH
  r*=texture2D(tRough,vA).g;
@@ -60,7 +61,7 @@ void main(){ vec4 m=vec4(1.);
 #ifdef FLOOR
  vec2 s=gl_FragCoord.xy/uRes; e=textureLod(tMirror,s,1.+r*5.).rgb*.6+textureLod(tMirror,s+vec2(0.,-.004),2.+r*6.).rgb*.4; e=pow(e,vec3(2.2)); F*=1.35;
 #else
- e=pow(hallAt(vP,reflect(v,n)),vec3(2.2))*mix(1.,clamp(dot(E,vec3(.33))*1.3,mix(.15,.6,uMetal),1.),.7); F*=mix(mix(1.,.45,r),2.1,uMetal);
+ e=hallAt(vP,reflect(v,n)); e=mix(e,vec3(.78,.76,.71),uMetal*.7); e=pow(e,vec3(2.2))*mix(1.,clamp(dot(E,vec3(.33))*1.3,mix(.15,.6,uMetal),1.),.7); F*=mix(mix(1.,.45,r),2.1,uMetal);
 #endif
  vec3 c=alb*E*(1.-uMetal)+mix(vec3(1.),alb,uMetal)*e*F;
 #endif
@@ -74,14 +75,23 @@ export function hall(P,pics,data,opt){const group=new T.Group,have=new Set(data.
    for(const m of j.meshes){const geo=new T.BufferGeometry,M=mats[m.mat]||{};read(geo,m,b);const lit=!M.unlit,mirrorOn=opt.mirror&&/^(floor|sand|terrazzo|terra2)$/.test(m.mat),def={};if(M.map)def.MAP='';if(M.alpha)def.CUT='';if(!lit)def.UNLIT='';if(M.roughMap)def.ROUGH='';if(mirrorOn)def.FLOOR='';
     const U={...clear,tMap:{value:white},tRough:{value:white},tLight:{value:white},tMirror:mirror,uRes:{value:res},uCol:{value:V(...(M.color||[1,1,1]))},uRough:{value:M.rough??.8},uMetal:{value:M.metal||0},uS:{value:j.light.S},uGain:{value:1},uCut:{value:+M.alpha||.5},uTime:opt.time,uRoom:{value:rm}};
     const o=new T.Mesh(geo,new T.ShaderMaterial({vertexShader:HVS,fragmentShader:HFS,uniforms:U,defines:def,side:M.double?T.DoubleSide:T.FrontSide,alphaToCoverage:!!M.alpha}));o.frustumCulled=false;o.userData.floor=mirrorOn;g.add(o);
-    if(M.map)q.maps.push([U.tMap,H+M.map,true]);if(M.roughMap)q.maps.push([U.tRough,H+M.roughMap,true]);if(lit)q.maps.push([U.tLight,`${H}${q.r.id}-light${opt.phone&&have.has(`${H}${q.r.id}-light-m.webp`)||!have.has(`${H}${q.r.id}-light.webp`)?'-m':''}.webp`,false])}
+    if(M.map){q.maps.push([U.tMap,H+M.map,true,U.uCol,M.alpha?o:null]);if(M.avg)U.uCol.value=V(...(M.color||[1,1,1]).map((v,i)=>v*M.avg[i]));if(M.alpha)o.visible=false}if(M.roughMap)q.maps.push([U.tRough,H+M.roughMap,true]);if(lit)q.maps.push([U.tLight,`${H}${q.r.id}-light${opt.phone&&have.has(`${H}${q.r.id}-light-m.webp`)||!have.has(`${H}${q.r.id}-light.webp`)?'-m':''}.webp`,false])}
+   for(const m of q.maps)if(m[3]){const M=mats[j.meshes[g.children.findIndex(o=>o.material.uniforms.uCol===m[3])].mat];m[5]=V(...(M.color||[1,1,1]))}
+   q.tiny=`${H}${q.r.id}-light-t.webp`;
    for(const x of j.signs||[])sign(g,x,P.rooms);
+   {const m=j.meshes.find(m=>m.mat==='plate');if(m)plates(g,new Float32Array(b,m.pos[0],m.pos[1]),P.tanks.filter(t=>t.room===P.rooms.indexOf(q.r)),data.a,opt.phone)}
    q.next=g;q.state='maps'}catch(e){console.warn('expo hall:',e.message);q.state='gone'}}
- return{group,rooms,mirror,res,whole,frame(eye,room,goal,dt){let changed=false;if(goal&&goal!==who&&clear.uClear.value<.02||goal&&!who){who=goal;clear.uTo.value.copy(goal.Mi);clear.uPane.value.set(goal.w,goal.h,goal.d,+goal.flat);clear.uFrom.value.copy(goal.Cl)}const cl=goal&&goal===who?1:0,c0=clear.uClear.value;if(c0!==cl){clear.uClear.value=cl>c0?Math.min(1,c0+dt*1.6):Math.max(0,c0-dt*3);changed=true}
+ return{group,rooms,mirror,res,whole,ready:i=>!!rooms[i].real||!whole(rooms[i]),seen:i=>!!(rooms[i].real||rooms[i].draft)||!whole(rooms[i]),frame(eye,room,goal,dt){let changed=false;if(goal&&goal!==who&&clear.uClear.value<.02||goal&&!who){who=goal;clear.uTo.value.copy(goal.Mi);clear.uPane.value.set(goal.w,goal.h,goal.d,+goal.flat);clear.uFrom.value.copy(goal.Cl)}const cl=goal&&goal===who?1:0,c0=clear.uClear.value;if(c0!==cl){clear.uClear.value=cl>c0?Math.min(1,c0+dt*1.6):Math.max(0,c0-dt*3);changed=true}
   rooms.forEach((q,i)=>{const near=i>=room-1&&i<=room+(opt.phone?1:2);
-   if(!q.state&&near&&whole(q)&&rooms.every(x=>x.state!=='load')&&(i===room||rooms[room].real||!whole(rooms[room])))bring(q);
-   if(q.state==='maps'){let all=true;for(const[u,f,rep]of q.maps){const t=pics.get(f,{rank:Math.abs(i-room)*3,repeat:rep,keep:true,mips:rep||true});if(t)u.value=t;else if(!pics.failed(f))all=false}if(all){q.real=q.next;group.add(q.real);q.state='on';changed=true}}
-   if(q.real)q.real.visible=i>=room-1&&i<=room+3;q.plain.visible=!q.real&&i>=room-1});return changed}}}
+   if(!q.state&&near&&whole(q)&&rooms.every(x=>x.state!=='load')&&(i===room||rooms[room].draft||rooms[room].real||!whole(rooms[room])))bring(q);
+   if(q.state==='maps'){let all=true;const tiny=pics.get(q.tiny,{rank:Math.abs(i-room)*3-1,keep:true,mips:false});
+    // the room stands in its own colours and light from the first moment; the fine pictures follow one by one
+    if(tiny&&!q.draft){q.draft=1;for(const m of q.maps)if(/-light/.test(m[1])&&m[0].value===white)m[0].value=tiny;if(q.next.parent!==group)group.add(q.next);q.next.visible=true;changed=true}
+    for(const m of q.maps){const[u,f,rep]=m;const t=pics.get(f,{rank:Math.abs(i-room)*3+(m[4]?-.5:0),repeat:rep,keep:true,mips:rep||true});if(t){if(u.value!==t){u.value=t;changed=true;if(m[3])m[3].value=m[5];if(m[4])m[4].visible=true}}else if(!pics.failed(f))all=false}if(all){q.real=q.next;if(q.real.parent!==group)group.add(q.real);q.state='on';changed=true}}
+   // a room far behind or far ahead gives its light picture back; its walls stay in memory and are lit again before it is seen
+   if(q.state==='on'&&(i<room-1||i>room+2)&&!(goal&&i===goal.room)){const f=q.maps.at(-1)&&q.maps.find(m=>/-light/.test(m[1]))?.[1];if(f){for(const m of q.maps)if(m[1]===f)m[0].value=white;q.draft=0;pics.drop(f);q.next=q.real;q.real=null;q.next.visible=false;q.state='rest'}}
+   if(q.state==='rest'&&near)q.state='maps';
+   if(q.real)q.real.visible=i>=room-1&&i<=room+2;else if(q.draft)q.next.visible=i>=room-1&&i<=room+2;q.plain.visible=!q.real&&!q.draft&&i>=room-1});return changed}}}
 // plain numbers: {pos:[first byte,count],...} in the room's one file. A plant is written once and stands in many places: 16 numbers each, a 3x4 matrix by rows and its tile in the light picture
 function read(geo,m,b){const f=a=>new Float32Array(b,a[0],a[1]);let P=f(m.pos),N=f(m.nor),U=f(m.uv),L=f(m.uv2),I=m.idxType==='u16'?new Uint16Array(b,m.idx[0],m.idx[1]):new Uint32Array(b,m.idx[0],m.idx[1]);
  if(m.inst){const q=f(m.inst),c=m.inst[2],n=P.length/3,p=new Float32Array(n*3*c),o=new Float32Array(n*3*c),u=new Float32Array(n*2*c),l=new Float32Array(n*2*c),x=new Uint32Array(I.length*c);
@@ -94,3 +104,19 @@ async function sign(g,s,rooms){const ar=document.documentElement.lang==='ar',r=r
  const t=new T.Texture(c);t.colorSpace=T.NoColorSpace;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=8;t.needsUpdate=true;
  const o=new T.Mesh(new T.PlaneGeometry(s.w,s.h),new T.ShaderMaterial({uniforms:{t:{value:t}},transparent:true,depthWrite:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D t;void main(){gl_FragColor=vec4(.10,.17,.14,texture2D(t,u).r*.88);}'}));
  o.position.set(...s.pos);if(s.kind==='floor')o.rotation.x=-Math.PI/2;else o.position.z+=.004;o.renderOrder=2;g.add(o)}
+
+// the small plate at every case carries the name of its animal. A plate is a block of five faces, four corners each; its case is the nearest one behind it
+async function plates(g,P,tanks,names,small){const ar=document.documentElement.lang==='ar',q=(i,k)=>V(P[i*60+k*3],P[i*60+k*3+1],P[i*60+k*3+2]),L=[],W=1024,K=small?.5:1;
+ for(let i=0;i<P.length/60;i++){let f=0,A=0;for(let k=0;k<5;k++){const a=q(i,k*4),n=q(i,k*4+1).sub(a).cross(q(i,k*4+2).sub(a)).length();if(n>A){A=n;f=k}}const c=[0,1,2,3].map(k=>q(i,f*4+k)),m=c[0].clone().add(c[1]).add(c[2]).add(c[3]).multiplyScalar(.25);
+  let t,b=9;for(const x of tanks){const e=m.clone().applyMatrix4(x.Mi);if(x.flat&&e.z<0)continue;const d=Math.hypot(Math.max(0,Math.abs(e.x)-x.w/2),Math.max(0,Math.abs(e.y-x.h/2)-x.h/2),Math.max(0,Math.abs(e.z)-x.d/2));if(d<b){b=d;t=x}}
+  const w=c[0].distanceTo(c[1]),h=c[1].distanceTo(c[2]),n=c[1].clone().sub(c[0]).cross(c[2].clone().sub(c[0])).normalize();if(t)L.push({c,n,t,w,h})}
+ // the middle of a face, its long side and its height, seen upright by the visitor
+ for(const p of L){const up=V(0,1,0),u=up.clone().cross(p.n);if(u.length()<.2)u.set(1,0,0).transformDirection(p.t.M);u.normalize();p.u=u;p.v=p.n.clone().cross(u);const m=p.c[0].clone().add(p.c[1]).add(p.c[2]).add(p.c[3]).multiplyScalar(.25).addScaledVector(p.n,.0012);const e=p.c.map(x=>x.clone().sub(m));p.a=Math.max(...e.map(x=>x.dot(u)));p.b=Math.max(...e.map(x=>x.dot(p.v)));p.m=m}
+ L.sort((a,b)=>b.b/b.a-a.b/a.a);const cell=W/3|0;let x=0,y=0,row=0;for(const p of L){const h=Math.round(cell*p.b/p.a);if(x+cell>W){x=0;y+=row;row=0}p.x=x;p.y=y;p.H=h;row=Math.max(row,h);x+=cell}
+ const c=document.createElement('canvas'),H=y+row;c.width=W*K;c.height=Math.ceil(H*K);const k=c.getContext('2d');k.scale(K,K);k.fillStyle='#fff';k.textAlign='center';k.textBaseline='middle';k.direction=ar?'rtl':'ltr';const font=z=>k.font=`500 ${z}px Plex, sans-serif`;
+ try{await document.fonts.load('500 40px Plex',ar?'ضفدع':'Frog')}catch{}
+ for(const p of L){const T=(names[p.t.id]?.n||'').split(/\s+/),w=cell*.86;let z=Math.min(58,p.H*.46),l;for(;;z-=1){font(z);l=[''];for(const s of T){const n=(l.at(-1)+' '+s).trim();if(k.measureText(n).width<=w)l[l.length-1]=n;else l.push(s)}if(z<17||l.length*z*1.34<p.H*.90&&l.every(s=>k.measureText(s).width<=w))break}l.forEach((s,i)=>k.fillText(s,p.x+cell/2,p.y+p.H/2+(i-(l.length-1)/2)*z*1.30))}
+ const t=new T.Texture(c);t.colorSpace=T.NoColorSpace;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=8;t.needsUpdate=true;
+ const pos=[],uv=[],ix=[];L.forEach((p,i)=>{for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const v=p.m.clone().addScaledVector(p.u,a*p.a).addScaledVector(p.v,b*p.b);pos.push(v.x,v.y,v.z);uv.push((p.x+(a+1)/2*cell)/W,1-(p.y+(1-b)/2*p.H)/H)}const o=i*4;ix.push(o,o+1,o+2,o,o+2,o+3)});
+ const G=new T.BufferGeometry;G.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));G.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));G.setIndex(ix);
+ const o=new T.Mesh(G,new T.ShaderMaterial({uniforms:{t:{value:t}},transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D t;void main(){gl_FragColor=vec4(.10,.17,.14,texture2D(t,u,-.6).r*.92);}'}));o.frustumCulled=false;o.renderOrder=3;g.add(o)}

@@ -1,5 +1,5 @@
 /* R5: the exhibition. A bright building seen between two strips of paper; every word stands on paper, never on an animal. */
-.expo-home{--g-bg:#f1eee5;--g-ink:#20352d;--g-soft:#4d6155;--g-line:#babfb0;--g-green:#304b3a;--rust2:#8d3d16;--topbar:66px;--foot:58px;--pan:clamp(330px,27vw,470px)}
+.expo-home{--g-bg:#f1eee5;--g-ink:#20352d;--g-soft:#4d6155;--g-line:#babfb0;--g-green:#304b3a;--rust2:#8d3d16;--topbar:66px;--foot:58px;--pan:clamp(318px,25vw,440px)}
 .expo-home .top,html.js .expo-home .top{height:var(--topbar);padding-block:0;background:var(--g-bg);color:var(--g-ink)}
 .expo-home .top .btn{background:var(--g-green);color:#fff;min-height:44px;padding-block:6px}.expo-home .top .btn:hover{background:var(--rust2)}.expo-home :is(.wide a,.lang):is(:hover,:active){color:var(--rust2)}
 .expo-home .brand i{width:42px;height:42px;background-size:59px;background-color:#fff}
@@ -7,7 +7,7 @@
 .expo{position:relative;background:#d9d6cc;color:var(--g-ink)}.expo :focus-visible,.lt-all :focus-visible{outline-color:var(--g-ink)}
 .expo-stage{position:relative;height:100svh;min-height:520px;overflow:clip;background:#d9d6cc}
 /* the walk: the page is as long as the building, the window on it stays. 99 metres */
-.expo-live .expo{height:calc(100lvh + 99*150px)}.expo-live .expo-stage{position:sticky;top:0;height:100lvh}
+.expo-live .expo{height:calc(100lvh + var(--sd,160)*118px)}.expo-live .expo-stage{position:sticky;top:0;height:100lvh}
 #expo-gl{display:none}.expo-live #expo-gl{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;touch-action:pan-y;outline:0!important;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.expo-on #expo-gl{opacity:1}
 .expo-near #expo-gl{touch-action:none}
 /* with the keyboard on the hall, the mark stands on the name that Enter opens */
@@ -21,19 +21,20 @@
 /* the strip at the foot: the rooms as a plan of the walk, drawn to a line */
 .expo-bar{position:absolute;inset:auto 0 0;height:var(--foot);padding:0 var(--edge);display:grid;grid-template-columns:1fr minmax(320px,44vw) 1fr;align-items:center;gap:28px;background:var(--g-bg);transition:translate .5s var(--ease)}html:not(.expo-live) .expo-bar{display:none}
 .expo-row{display:flex;align-items:center;gap:2px}.expo-row button{min-height:48px}.expo-row .expo-now{min-height:0;padding-block:10px}.expo-row [data-step]{flex:none;width:44px;display:grid;place-items:center}.expo-row button:not(:disabled):hover{color:var(--rust2)}
-.expo-now{display:flex;gap:12px;align-items:baseline;min-width:0;text-align:start;padding:0 6px}.expo-now b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(24vw,300px)}.expo-now span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;white-space:nowrap}.expo-now:disabled span{visibility:hidden}
+.expo-now{display:flex;gap:12px;align-items:baseline;min-width:0;text-align:start;padding:0 6px}.expo-now b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(22vw,340px)}.expo-now small{font-size:.92rem;font-weight:400;color:var(--g-soft);white-space:nowrap}.expo-now small:empty{display:none}.expo-now span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;white-space:nowrap}.expo-now:disabled span{visibility:hidden}
 .expo-rooms{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:100%}.expo-rooms button{min-height:48px;padding-top:4px;transition:color .2s;color:var(--g-soft)}.expo-rooms button:hover{color:var(--rust2)}.expo-rooms [aria-current]{color:var(--g-ink);font-weight:500}
 .expo-rooms::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--g-line)}.expo-rooms i{position:absolute;top:-1px;inset-inline-start:0;height:3px;width:calc(var(--at,0)*1%);background:var(--g-green)}
 .expo-ways{display:flex;justify-content:flex-end;gap:4px 24px}.expo-ways :is(a,button){min-height:44px;display:flex;align-items:center;white-space:nowrap}.expo-ways :hover{color:var(--rust2)}
-/* the words that arrive with an animal: a sheet of paper at the side of the case */
-.expo-panel{position:absolute;inset-block:var(--topbar) 0;inset-inline-start:0;width:var(--pan);background:var(--g-bg);padding:18px clamp(24px,2.4vw,44px) 14px var(--edge);display:flex;flex-direction:column;visibility:hidden;translate:-101% 0;transition:translate .7s var(--ease),visibility 0s .7s;overflow:auto;overscroll-behavior:contain}
-[dir=rtl] .expo-panel{translate:101% 0;padding:18px var(--edge) 14px clamp(24px,2.4vw,44px)}.expo-near .expo-panel{visibility:visible;translate:0 0!important;transition:translate .8s .25s var(--ease),visibility 0s}
+/* the words that arrive with an animal: a small sheet of paper in the corner, as large as its words. The hall goes on above it and beside it */
+.expo-panel{position:absolute;bottom:0;inset-inline-start:0;width:var(--pan);max-height:calc(100% - var(--topbar));background:var(--g-bg);padding:14px clamp(22px,2vw,38px) 10px var(--edge);display:flex;flex-direction:column;visibility:hidden;translate:0 101%;transition:translate .6s var(--ease),visibility 0s .6s;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+[dir=rtl] .expo-panel{padding:14px var(--edge) 10px clamp(22px,2vw,38px)}.expo-near .expo-panel{visibility:visible;translate:0 0;transition:translate .7s .3s var(--ease),visibility 0s}
 .expo-panel.in :is(.expo-words>*){animation:words .5s .55s ease-out both}@keyframes words{from{opacity:0}}
+.expo-open-b{display:none}
 .expo-leave{align-self:start;min-height:44px;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}.expo-leave:hover{color:var(--rust2)}
-.expo-words{margin-block:auto}.expo-name{outline:0;font-size:inherit;line-height:inherit}.expo-name :is(b,span,small){display:block}.expo-name small{font:400 1.125rem/1.6 Plex,sans-serif;margin-top:4px}.expo-name b{font:400 clamp(1.9rem,2.5vw,3rem)/1.45 Ruqaa,serif}[dir=ltr] .expo-name b{line-height:1.18}.expo-name span{font:400 1.125rem/1.6 Plex,sans-serif;color:var(--g-soft);margin-top:8px}[dir=rtl] .expo-name span{text-align:right}[dir=ltr] .expo-name span{text-align:left}
-.expo-flag{margin-top:10px;color:var(--g-soft)}.expo-panel dl{display:flex;flex-wrap:wrap;gap:10px 32px;margin:22px 0 24px;padding-top:16px;border-top:1px solid var(--g-line)}.expo-panel dt{color:var(--g-soft);font-size:.95rem}.expo-panel dd{font-weight:500}
+.expo-words{margin-block:6px 14px}.expo-name{outline:0;font-size:inherit;line-height:inherit}.expo-name :is(b,span,small){display:block}.expo-name small{font:400 1.125rem/1.6 Plex,sans-serif;margin-top:4px}.expo-name b{font:400 clamp(1.75rem,2.2vw,2.7rem)/1.45 Ruqaa,serif}[dir=ltr] .expo-name b{line-height:1.18}.expo-name span{font:400 1.125rem/1.6 Plex,sans-serif;color:var(--g-soft);margin-top:8px}[dir=rtl] .expo-name span{text-align:right}[dir=ltr] .expo-name span{text-align:left}
+.expo-flag{margin-top:10px;color:var(--g-soft)}.expo-panel dl{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0 18px;padding-top:12px;border-top:1px solid var(--g-line)}.expo-panel dt{color:var(--g-soft);font-size:.95rem}.expo-panel dd{font-weight:500}
 .expo-panel .btn{background:var(--g-green);color:#fff}.expo-panel .btn:is(:hover,:active){background:var(--rust2)}.expo-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}.expo-panel .tlink:is(:hover,:active){color:var(--rust2)}
-.expo-next{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--g-line);padding-top:8px}.expo-next a{min-height:48px;min-width:0}.expo-next [data-to="1"]{grid-column:2;text-align:end}.expo-next span{display:block;color:var(--g-soft);font-size:.95rem}.expo-next b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.expo-next a:hover b{color:var(--rust2)}
+.expo-next{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--g-line);padding-top:8px}.expo-next a{min-height:48px;min-width:0}.expo-next [data-to="1"]{grid-column:2;text-align:end}.expo-next span{display:block;color:var(--g-soft);font-size:.95rem}.expo-next b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.45}.expo-next a:hover b{color:var(--rust2)}
 .expo-near .expo-bar{translate:0 101%}.expo-head{transition:visibility 0s}.expo-near .expo-head{visibility:hidden}
 /* the pointer: a small clear lens; the name stands beside it on paper */
 .expo-lens{position:fixed;z-index:20;top:-15px;left:-15px;width:30px;height:30px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .2s;border:1.5px solid #20352d;box-shadow:inset 0 0 0 1.5px #ffffffd9,inset 3px 4px 5px #ffffff8c;backdrop-filter:brightness(1.09) contrast(1.04)}.expo-lens.on{opacity:1}.expo-lens::after{content:"";position:absolute;inset:0;margin:auto;width:4px;height:4px;border-radius:50%;background:#20352d}
@@ -57,19 +58,43 @@
 .lt-label{display:block;padding-top:9px;line-height:1.5}.lt-label>*{display:block}.lt-label b{overflow-wrap:anywhere}.lt-label :is(span,small){font-size:.95rem;color:var(--g-soft);overflow-wrap:anywhere}[dir=rtl] .lt-label [lang=en]{text-align:right}[dir=ltr] .lt-label [lang=ar]{text-align:left}
 @media(hover:hover){.lt a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}}
 .lt-foot{display:flex;justify-content:space-between;align-items:end;gap:12px 48px;margin-top:34px;flex-wrap:wrap}.lt-ways{display:flex;flex-wrap:wrap;gap:0 28px}.expo-live [data-view=walk]{display:none}
-.expo-home .r4-care-link .btn:hover{color:var(--ink)}
+.r4-care-link .btn:hover{background:#fff;color:#20352d}
 @media(max-width:1180px){.expo-bar{grid-template-columns:minmax(0,1fr) minmax(300px,1.3fr);gap:16px}.expo-ways{display:none}}
 @media(min-width:2000px){.expo-home{--topbar:84px;--foot:76px}}
 /* a phone held upright: the same building, its own hands. Picture above, words and controls under the thumb */
 @media(max-aspect-ratio:4/5){.expo-home{--topbar:58px;--foot:108px;--pan:100%}
-.expo-live .expo{height:calc(100lvh + 99*165px)}
-.expo-bar{grid-template-columns:minmax(0,1fr);grid-template-rows:56px 52px;gap:0;padding:0 14px}.expo-row{justify-content:space-between}.expo-row [data-step]{width:56px;height:56px}.expo-now{flex:1;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.4;min-height:56px!important}.expo-now b{max-width:58vw}
+.expo-live .expo{height:calc(100lvh + var(--sm,170)*150px)}
+.expo-bar{grid-template-columns:minmax(0,1fr);grid-template-rows:56px 52px;gap:0;padding:0 14px}.expo-row{justify-content:space-between}.expo-row [data-step]{width:56px;height:56px}.expo-now{flex:1;flex-flow:row wrap;align-items:center;justify-content:center;gap:0 12px;line-height:1.4;padding:0;min-height:56px!important}.expo-now b{flex:0 0 100%;max-width:100%;text-align:center;letter-spacing:-.005em;font-size:clamp(.92rem,4.1vw,1.1rem)}
 .expo-rooms{border:0;height:52px}.expo-rooms button{font-size:1rem;padding:0}
 .expo-head,[dir=rtl] .expo-head{max-width:none;inset-inline:0;padding:8px 22px 12px;border-bottom:1px solid var(--g-line)}.expo-head h1{font-size:clamp(1.9rem,9.4vw,2.7rem)}[dir=ltr] .expo-head h1{font-size:clamp(1.6rem,7.8vw,2.2rem)}.expo-head p:not(.expo-hint){display:none}
-.expo-panel,[dir=rtl] .expo-panel{inset:auto 0 0;width:auto;max-height:52%;padding:2px 22px 6px;translate:0 101%}.expo-words{margin-block:0 6px}.expo-name b{font-size:1.65rem;line-height:1.5}.expo-name span{margin-top:0;font-size:1rem}.expo-panel dl{margin:8px 0 10px;padding-top:8px;gap:4px 28px}.expo-panel dl div{display:flex;gap:8px}.expo-panel .btn{width:100%}.expo-links{margin-top:0}.expo-next{padding-top:2px}
+/* the phone's sheet: the name, one button, one word to pull the rest up. Never more than a quarter of the picture until it is asked for */
+.expo-panel,[dir=rtl] .expo-panel{inset:auto 0 0;width:auto;max-height:78%;padding:14px 22px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;translate:0 101%}.expo-near .expo-panel,[dir=rtl] .expo-near .expo-panel{translate:0 0}
+.expo-panel::before{content:"";position:absolute;top:6px;left:50%;width:44px;height:3px;margin-left:-22px;background:var(--g-line)}
+.expo-words{display:contents}.expo-panel>*,.expo-words>*{grid-column:1/-1}.expo-name{grid-row:1;grid-column:1!important}.expo-leave{grid-row:1;grid-column:2!important;align-self:start;white-space:nowrap}.expo-name b{font-size:1.5rem;line-height:1.5}.expo-name :is(span,small){margin:0;font-size:1rem;line-height:1.4}
+.expo-panel .btn{grid-row:3;grid-column:1}.expo-open-b{display:block;grid-row:3;grid-column:2!important;min-height:48px;min-width:104px;border:1px solid var(--g-green)}
+.expo-flag,.expo-panel dl,.expo-links,.expo-next{display:none}.expo-panel.open .expo-flag:not([hidden]){display:block;margin:0}.expo-panel.open dl{display:flex;margin:4px 0 6px;padding-top:8px;gap:4px 28px}.expo-panel.open dl div{display:flex;gap:8px}.expo-panel.open .expo-links{display:flex;margin:0;grid-row:5}.expo-panel.open .expo-next{display:grid;grid-row:6;padding-top:2px}.expo-panel.open dl{grid-row:2}
 .expo-near .expo-bar{translate:0 101%}
 .lt-room h3{margin-bottom:20px}.lt-room ol{--k:47vw;justify-content:space-between;gap:30px 5vw}.lt{width:max(38vw,calc(var(--u)*var(--k)));flex-grow:1;max-width:100%}.lt-frameless,.lt-plinth{flex-grow:0}.lt-oak .lt-glass{border-width:8px}.lt-label b{font-size:1rem}}
 @media(max-height:620px) and (min-aspect-ratio:4/5){.expo-stage{min-height:0}.expo-home{--topbar:54px;--foot:50px}.expo-head p:not(.expo-hint){display:none}.expo-panel dl{margin:10px 0}.expo-words{margin-block:4px}}
 /* the light version: the first picture, then the walls */
 .expo-light .expo-stage{height:min(100svh,980px)}.expo-light .expo-ui,html:not(.js) .expo-ui{height:100%}@media(max-aspect-ratio:4/5){.expo-light .expo-stage{height:calc(100svh - var(--bar))}}.expo-light .expo-head{bottom:0}.expo-light .expo-panel,.expo-light .expo-intro,html:not(.js) .expo-panel{display:none}
 @media(prefers-reduced-motion:reduce){.expo-intro,.expo-lens{display:none!important}}
+
+/* a return to a place inside the walk, or a link to one animal: calm paper, with that animal's tank if there is one, and never the first room's picture */
+.expo-back .expo-poster{visibility:hidden}.expo-back .expo-head{visibility:hidden}.expo-back:not(.expo-on) .expo-stage{background:var(--g-bg,#f1eee5) var(--wait,none) 50% 34%/min(78%,560px) auto no-repeat}
+/* the opening starts soft, before its own picture is drawn */
+.expo-poster img{transition:filter .5s}.expo-open:not(.expo-drawn) .expo-poster img{filter:blur(26px) brightness(1.06);transition:none}.expo-open:not(.expo-drawn) .expo-poster::after{content:"";position:absolute;inset:0;background:#f1eee58c}
+/* the keyboard's mark: thin, inside the strip, and only for the keyboard */
+#expo-gl:focus-visible~.expo-ui .expo-row{outline:0}#expo-gl:focus-visible~.expo-ui .expo-now span{outline:2px solid var(--g-green);outline-offset:4px}
+.expo-now small.alt{display:none}
+.expo-open-b,.expo-panel .btn{white-space:nowrap}
+.expo-home input[type=search]::-webkit-search-cancel-button{appearance:none;width:22px;height:22px;margin-inline:6px;cursor:pointer;background:linear-gradient(45deg,#0000 46%,#20352d 46% 54%,#0000 54%) 50%/14px 14px no-repeat,linear-gradient(-45deg,#0000 46%,#20352d 46% 54%,#0000 54%) 50%/14px 14px no-repeat}
+/* under the walk the list shows the first of each room; the rest unfolds. A search or a category opens everything */
+.lt-more{display:none}.expo-live .r4-directory:not(.found) .lt-room:not(.all) li:nth-child(n+7){display:none}.expo-live .r4-directory:not(.found) .lt-room:not(.all) .lt-more{display:inline-block;margin-top:22px;min-height:44px}
+@media(max-aspect-ratio:4/5){.expo-live .r4-directory:not(.found) .lt-room:not(.all) li:nth-child(n+5){display:none}
+.expo-now small.alt:not(:empty){display:block;flex:0 1 auto;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.expo-panel,[dir=rtl] .expo-panel{max-height:64%}.expo-open-b{padding-inline:16px;min-width:0}
+.expo-light .expo-stage{height:calc(74svh - var(--bar))!important;min-height:420px}.expo-light .expo-head p:not(.expo-hint){display:block}}
+@media(max-width:380px){.expo-panel .btn{padding-inline:14px}.expo-open-b{padding-inline:12px;font-size:.95rem}}
+/* the light version: not every wall in the same step */
+.expo-light .expo-stage{height:min(82svh,820px)}.expo-light .lt:nth-child(7n+3){--k:clamp(270px,25vw,540px)}@media(max-aspect-ratio:4/5){.expo-light .lt-room ol{gap:30px 5%}.expo-light .lt{width:42%;flex:1 1 42%;max-width:100%}.expo-light .lt:nth-child(5n+1){flex-basis:100%}}

@@ -12,6 +12,8 @@ export function pictures(gl,root,max){
    const t=new T.Texture(e.bmp);t.flipY=false;t.premultiplyAlpha=false;t.colorSpace=T.NoColorSpace;t.generateMipmaps=e.mips;t.minFilter=e.mips?T.LinearMipmapLinearFilter:T.LinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=e.mips?aniso:1;if(e.repeat)t.wrapS=t.wrapT=T.RepeatWrapping;
    t.userData={w:e.bmp.width,h:e.bmp.height};t.needsUpdate=true;gl.initTexture(t);e.size=e.bmp.width*e.bmp.height*4*(e.mips?1.33:1);e.bmp.close();e.bmp=null;e.tex=t;e.state='on';e.used=clock;return true},
   // what has not been looked at for a while goes when the shelf is full
-  trim(){let sum=0;const l=[...all.values()].filter(e=>e.state==='on');for(const e of l)sum+=e.size;if(sum<max)return;for(const e of l.filter(e=>!e.keep&&clock-e.used>90).sort((a,b)=>a.used-b.used)){e.tex.dispose();e.dead=1;all.delete(e.url);sum-=e.size;if(sum<max*.8)break}
+  limit(v){max=v},
+  trim(){let sum=0;const l=[...all.values()].filter(e=>e.state==='on');for(const e of l)sum+=e.size;for(const e of l.filter(e=>!e.keep&&clock-e.used>(sum>max?4:30)).sort((a,b)=>a.used-b.used)){if(sum<max*.86&&clock-e.used<600)break;e.tex.dispose();e.dead=1;all.delete(e.url);sum-=e.size;}
    for(const e of all.values())if(e.state==='wait'&&clock-e.used>240){e.dead=1;all.delete(e.url)}},
+  drop(url){const e=all.get(url);if(e?.tex){e.tex.dispose();e.dead=1;all.delete(url)}},
   get bytes(){let s=0;for(const e of all.values())s+=e.size||0;return s},get pending(){return busy+wait.length+ready.length}}}

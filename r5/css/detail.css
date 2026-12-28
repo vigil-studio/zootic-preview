@@ -32,7 +32,7 @@
 .one.set-art{--end:9%;--cx:36%;--foot:58%;--h:min(62svh,var(--ph))}.one.set-art.say-l{--cx:64%}.set-art .fig{transform:translate(-50%,-50%)}
 .pool{position:absolute;z-index:-1;left:-140%;top:-62.4%;width:380%;height:308.5%;background:url(../art/lamp.webp) 0 0/100% 100%;pointer-events:none}
 .fix{position:absolute;z-index:1;left:10%;top:-29.1%;width:80%;height:20.92%;background:url(../art/brass.webp) 0 0/100% 100%;pointer-events:none}
-.set-art .stage::after,.set-lit .stage::after{content:"";position:absolute;inset:auto 0 0;height:var(--end,15%);background:linear-gradient(#0a171c00,#0a171c);pointer-events:none}
+.set-art .stage::after,.set-lit .stage::after{content:"";position:absolute;inset:auto 0 0;height:var(--end,15%);background:linear-gradient(#f1eee500,#f1eee5);pointer-events:none}
 .facts figure{width:min(100%,520px)}.facts figure img{width:100%;height:auto}.facts figcaption{color:var(--mist);margin-top:10px}
 /* words */
 .say{position:absolute;z-index:2;top:0;height:var(--sh);width:min(30vw,520px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding-top:70px}
@@ -64,7 +64,7 @@
 .lens{position:absolute;z-index:5;top:0;height:var(--sh);width:min(30vw,520px);display:flex;align-items:center;gap:10px;pointer-events:none}.say-r .lens{right:var(--edge);justify-content:right}.say-l .lens{left:var(--edge);justify-content:left}.lens>*{pointer-events:auto}.lens[hidden]{display:none}.lens button{min-width:52px}.fit-full .lens{height:100svh}
 .one.near .stage{cursor:grab;touch-action:none;z-index:4}.one.near .stage:active{cursor:grabbing}.one.near .stage::after{content:none}@media(min-width:821px){.one.near .stage{--w:left;-webkit-mask:linear-gradient(to var(--w),#0000 calc(var(--edge) + 225px),#000 calc(var(--edge) + 330px));mask:linear-gradient(to var(--w),#0000 calc(var(--edge) + 225px),#000 calc(var(--edge) + 330px))}.one.near.say-l .stage{--w:right!important}}.one.near .say{opacity:0;visibility:hidden}.say{transition:opacity .3s}.top{transition:opacity .3s,visibility .3s,background .35s}html:has(.one.near) .top{opacity:0;visibility:hidden}.stage{touch-action:pan-y pinch-zoom}.fig{will-change:transform}
 /* supplies, game and canvases: the shop counter, paper white */
-.paper{--night:#e9e8e1;--bone:#0d2028;--mist:#46565c;--lamp:#9a430f;--ink:#f4f2ea;background:var(--paper);color:var(--bone)}html:has(.paper){background:var(--paper)}.paper .foot,.paper .thumb,.paper .sheet{--bone:#ece8d8;--mist:#b4bdb8;--lamp:#f0b064;--night:#0a171c;color:var(--bone)}.paper .brand i{background-color:#fff}
+.paper{--night:#e9e8e1;--bone:#20352d;--mist:#46565c;--lamp:#9a430f;--ink:#f4f2ea;background:var(--paper);color:var(--bone)}html:has(.paper){background:var(--paper)}.paper .brand i{background-color:#fff}
 .set-paper{--h:min(66svh,46vw/var(--r),var(--ph));--foot:49%}.set-paper .fig{transform:translate(-50%,-50%)}.set-paper .fig,.set-paper:not(.hung) #animal{mix-blend-mode:multiply}.set-paper .stage{background:radial-gradient(ellipse 60% 75% at var(--cx) 45%,#fff,#f4f3ee 45%,var(--paper) 100%)}
 .set-paper:not(.hung) #animal{filter:brightness(1.035)}
 .set-paper .btn:active{background:var(--lamp)}@media(hover:hover){.set-paper .btn:hover{background:var(--lamp)}}

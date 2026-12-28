@@ -9,31 +9,36 @@ async function start(){
  const small=phone()||matchMedia('(pointer:coarse)').matches;let gl;
  try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false})}catch{return light('no-webgl')}
  gl.outputColorSpace=T.LinearSRGBColorSpace;gl.toneMapping=T.NoToneMapping;gl.setClearColor(0xd9d6cc);gl.autoClear=true;
- const P=plan(await fetch(ROOT+'x/layout.json').then(r=>r.json())),list=order(P),pics=pictures(gl,ROOT,(small?220:620)*2**20),time={value:0},cau={value:null},opt={root:ROOT,phone:small,mirror:!small,time,caustic:cau,see:small?26:40};
+ const get=f=>fetch(ROOT+'x/'+f).then(r=>r.ok?r.json():Promise.reject(Error(f))),[lay,...J]=await Promise.all([get('layout.json'),get('walk-d.json'),get('walk-m.json')]),P=plan(lay),list=order(P,J[0]),pics=pictures(gl,ROOT,(small?130:260)*2**20),time={value:0},cau={value:null},opt={root:ROOT,phone:small,mirror:!small,time,caustic:cau,see:small?26:40};
  {const x=new T.DataTexture(new Uint8Array([115,115,115,255]),1,1);x.needsUpdate=true;cau.value=x}
  const scene=new T.Scene,world=new T.Group,cam=new T.PerspectiveCamera(50,1,.05,120),ta=tanks(P,pics,D,opt),ha=hall(P,pics,D,opt);world.add(ha.group,ta.group);scene.add(world);
  // the floor is polished: the building is drawn once more, upside down and small, and the floor mirrors that picture
  let mir=null;const reflect=()=>{if(!opt.mirror)return;const w=Math.max(2,W*PR/2|0),h=Math.max(2,Hh*PR/2|0);if(!mir){mir=new T.WebGLRenderTarget(w,h,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});ha.mirror.value=mir.texture}if(mir.width!==w||mir.height!==h)mir.setSize(w,h);const f=[];ha.group.traverse(o=>{if(o.userData.floor&&o.visible){o.visible=false;f.push(o)}});if(!f.length)return;world.scale.y=-1;gl.setRenderTarget(mir);gl.render(scene,cam);gl.setRenderTarget(null);world.scale.y=1;f.forEach(o=>o.visible=true)};
- let W=0,Hh=0,tall=null,way,PR=Math.min(devicePixelRatio||1,small?2:1.75),px={big:small?2.1:3.4,top:small?1100:1800},reach=small?7.5:10.5,step=0;
+ let W=0,Hh=0,tall=null,way,PR=Math.min(devicePixelRatio||1,small?2:1.75),px={top:small?1100:1800,res:1},reach=small?5:9.5,step=0;
  const R=rig({P,list,cam,stage,phone,way:()=>way,tall:()=>tall}),U=desk({P,list,D,R,ta,cam,cv,light,phone});
- U.way=()=>way;const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||w===W&&h===Hh)return;W=w;Hh=h;const t=phone();if(t!==tall){tall=t;way=walk(P,t);R.fresh(t)}gl.setPixelRatio(PR);gl.setSize(w,h,false);cam.aspect=w/h;R.size(w,h);dirty=9};
- let count=0,dirty=9,last=0,first=0,slow=[],shown=false;new ResizeObserver(size).observe(stage);size();
- R.start(Q.get('a'));U.start(Q.get('a'));
+ U.way=()=>way;const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||w===W&&h===Hh)return;W=w;Hh=h;const t=phone();if(t!==tall){tall=t;way=walk(P,J[+t]);H.classList.toggle('expo-hand',t);R.fresh(t)}gl.setPixelRatio(PR);gl.setSize(w,h,false);cam.aspect=w/h;px.h=h*PR;R.size(w,h);dirty=9};
+ let count=0,dirty=9,last=0,first=0,slow=[],shown=false,t00=0,s00=0;new ResizeObserver(size).observe(stage);size();
+ R.start(Q.get('a'));U.start(Q.get('a'));s00=R.s;
  function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;const box=stage.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight||d.hidden)return;
-  const go=R.frame(dt,now);if(pics.tick())dirty=2;const s=R.s,z=R.eye.z,room=Math.max(0,P.rooms.findIndex(r=>z-1.2>r.z[1]));
+  const go=R.frame(dt,now);if(pics.tick())dirty=2;const s=R.s,z=R.eye.z,at=way.rooms.findLastIndex(v=>v<=s+.35),room=R.goal&&!R.flying?R.goal.room:Math.max(0,at);
   if(!cau.on){const x=pics.get('set/caustic.webp',{rank:30,repeat:true,keep:true});if(x){cau.value=x;cau.on=1}}
-  if(ha.frame(R.eye,room,R.goal,dt))dirty=9;const mv=ta.frame(R.eye,s,R.goal,R.near,dt,U.hover,px,reach);U.frame(dt,room);
+  if(ha.frame(R.eye,room,R.goal,dt))dirty=9;const mv=ta.frame(cam,way.here(R.to,.8)||way.next(s,1),R.goal,R.near,dt,U.hover,px,reach);if(U.frame(dt,room))dirty=2;
   if(go||mv)dirty=2;time.value=now/1000%4000;
   // a still picture is not drawn again and again: only the light in the water keeps moving, slowly
   if(dirty<=0&&(now-first)<45)return;first=now;dirty--;
   reflect();ha.res.set(cv.width,cv.height);gl.render(scene,cam);
-  if(!shown&&(ta.anyFar()||!D.far)){shown=true;H.classList.add('expo-on');H.classList.remove('expo-wait');window.dispatchEvent(new Event('expo-on'))}
+  // the finished first picture stays until the case in view, its animal and its room are all there; whoever walks on before that is let in as soon as the cases have something to show
+  if(!shown){t00||=now;const v=(way.here(s,.8)||way.next(s,1))?.t||[],full=(R.goal?[R.goal]:v).every(ta.ready)&&ha.ready(room),some=ta.anyFar()&&ha.seen(room);if(full||some&&(Math.abs(s-s00)>.6||now-t00>14000)||now-t00>45000)shown=1}
+  if(shown===1){shown=true;shown=true;H.classList.add('expo-on');H.classList.remove('expo-wait','expo-back');window.dispatchEvent(new Event('expo-on'))}
   // the first second decides, and later any long bad stretch: fewer pixels, then a shorter view, then the light version
-  if(shown&&go){slow.push(dt);if(slow.length>=50){const m=slow.slice().sort((a,b)=>a-b)[25];slow=[];if(m>.026&&!Q.has('keep')){step++;if(step<=2){PR=step===1?Math.min(PR,1.25):1;gl.setPixelRatio(PR);gl.setSize(W,Hh,false)}else if(step===3){opt.mirror=false;opt.see=16;reach=5.5;px.top=1100}else if(m>.045){light('slow');cv.remove();return}}}}
-  if(++count%60===0)pics.trim()}
+  if(shown&&go){slow.push(dt);if(slow.length>=50){const m=slow.slice().sort((a,b)=>a-b)[25];slow=[];if(m>.026&&!Q.has('keep')){step++;if(step<=2){PR=step===1?Math.min(PR,1.25):1;px.h=Hh*PR;gl.setPixelRatio(PR);gl.setSize(W,Hh,false)}else if(step===3){opt.mirror=false;opt.see=16;reach=small?4:5.5;px.top=1100;pics.limit(110*2**20)}else if(m>.045){light('slow');cv.remove();return}}}}
+  if(++count%10===0)pics.trim()}
  requestAnimationFrame(t=>{last=t;frame(t)});
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();light('lost')});
- window.__expo={P,R,W:()=>way,pics,ta,gl,list,cam,step:()=>step,PR:()=>PR,scene}}
+ window.__expo={P,R,W:()=>way,pics,ta,gl,list,cam,step:()=>step,PR:()=>PR,scene,ha,open:id=>U.fromList(id)}}
 if(H.classList.contains('expo-live'))start().catch(e=>{console.error(e);light('error')});
+// the list below the walk: an animal opens in its tank; without the walk, and with Ctrl or a middle click, its page
+d.querySelector('#animals')?.addEventListener('click',e=>{const a=e.target.closest('[data-specimen] a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!H.classList.contains('expo-on')||H.classList.contains('expo-light'))return;const id=/(\d+)\/?$/.exec(a.pathname)?.[1];if(id&&window.__expo?.open(id))e.preventDefault()});
+addEventListener('pagehide',()=>{try{const x=window.__expo;sessionStorage.setItem('zootic-r5-far',x&&(x.R.s>1||scrollY>9)?'1':'')}catch{}});
 // the choice between the walk and the light version is the visitor's, and is remembered
 d.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;try{localStorage.setItem('zootic-view',v)}catch{}const u=new URL(location.href);u.searchParams.delete('view');u.searchParams.delete('a');u.hash='';if(v==='walk'){u.searchParams.set('view','walk')}scrollTo({top:0,behavior:'instant'});location.replace(u.href)}));
