@@ -7,9 +7,9 @@
 .expo{position:relative;background:#d9d6cc;color:var(--g-ink)}.expo :focus-visible,.lt-all :focus-visible{outline-color:var(--g-ink)}
 .expo-stage{position:relative;height:100svh;min-height:520px;overflow:clip;background:#d9d6cc}
 /* the walk: the page is as long as the building, the window on it stays. 99 metres */
-.expo-live .expo{height:calc(100lvh + var(--sd,160)*52px)}.expo-live .expo-stage{position:sticky;top:0;height:100lvh}
+.expo-live .expo{height:calc(100lvh + var(--sd,160)*110px)}.expo-live .expo-stage{position:sticky;top:0;height:100lvh}
 #expo-gl{display:none}.expo-live #expo-gl{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;touch-action:pan-y;outline:0!important;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.expo-on #expo-gl{opacity:1}
-.expo-near #expo-gl{touch-action:none}
+.expo-near #expo-gl{touch-action:none}@media(pointer:coarse){.expo-live .expo-stage,.expo-near #expo-gl{touch-action:pan-y}}
 /* with the keyboard on the hall, the mark stands on the name that Enter opens */
 #expo-gl:focus-visible~.expo-ui .expo-row{outline:3px solid var(--g-ink);outline-offset:-2px}
 /* the first view as a picture, a little larger than the window: the opening starts from its full width */
@@ -63,7 +63,7 @@
 @media(min-width:2000px){.expo-home{--topbar:84px;--foot:76px}}
 /* a phone held upright: the same building, its own hands. Picture above, words and controls under the thumb */
 @media(max-aspect-ratio:4/5){.expo-home{--topbar:58px;--foot:108px;--pan:100%}
-.expo-live .expo{height:calc(100lvh + var(--sm,170)*46px)}
+.expo-live .expo{height:calc(100lvh + var(--sm,170)*110px)}
 .expo-bar{grid-template-columns:minmax(0,1fr);grid-template-rows:56px 52px;gap:0;padding:0 14px}.expo-row{justify-content:space-between}.expo-row [data-step]{width:56px;height:56px}.expo-now{flex:1;flex-flow:row wrap;align-items:center;justify-content:center;gap:0 12px;line-height:1.4;padding:0;min-height:56px!important}.expo-now b{flex:0 0 100%;max-width:100%;text-align:center;letter-spacing:-.005em;font-size:clamp(.92rem,4.1vw,1.1rem)}
 .expo-rooms{border:0;height:52px}.expo-rooms button{font-size:1rem;padding:0}
 .expo-head,[dir=rtl] .expo-head{max-width:none;inset-inline:0;padding:8px 22px 12px;border-bottom:1px solid var(--g-line)}.expo-head h1{font-size:clamp(1.9rem,9.4vw,2.7rem)}[dir=ltr] .expo-head h1{font-size:clamp(1.6rem,7.8vw,2.2rem)}.expo-head p:not(.expo-hint){display:none}

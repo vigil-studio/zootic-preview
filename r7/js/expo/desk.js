@@ -1,5 +1,5 @@
 // Everything the visitor touches: pointer, thumb and keys, the name beside the pointer, the rooms, the words that arrive with an animal, and the address.
-import {V,clamp} from './plan.js';
+import {V,clamp} from './plan.js';import {swipe} from './swipe.js';
 const d=document,H=d.documentElement,ar=H.lang==='ar',T=(a,e)=>ar?a:e,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)];
 export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  const stage=$('.expo-stage'),sec=$('.expo'),tag=$('.expo-tag'),panel=$('.expo-panel'),rooms=$$('.expo-rooms button'),mark=$('.expo-rooms i'),now=$('.expo-now'),head=$('.expo-head'),steps=$$('[data-step]'),topbar=$('.expo-top'),whereR=$('[data-room]',topbar),whereC=$('[data-case]',topbar),auto=$('[data-auto]'),again=$('[data-again]'),fine=matchMedia('(pointer:fine)').matches;
@@ -11,7 +11,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
   const a=panel.offsetWidth||380,m=clamp(w*.035,24,90);return{x:ar?m:a+m,y:top+m*.55,w:w-a-2*m,h:h-bar()-top-m*1.1}};
  let shut=0; // the height of the short sheet. When it is pulled up the case slides up with it, so that the words never lie on the animal
  const strip=()=>phone()?topbar.offsetHeight:0;
- R.view=()=>{const h=stage.clientHeight,top=($('.top')?.offsetHeight||66)+strip(),low=(phone()?108:58)+bar()+(phone()&&!H.classList.contains('expo-light')?head.offsetHeight*clamp(1-(R.s-.4)/1.6):0);return (top+(h-low))/2/h};
+ R.view=()=>{const h=stage.clientHeight,top=($('.top')?.offsetHeight||66)+strip(),low=(phone()?108:58)+bar()+(phone()&&!H.classList.contains('expo-light')?head.offsetHeight*clamp(1-(R.s-.3)/1.2):0);return (top+(h-low))/2/h};
  const bar=()=>$('.thumb')?.offsetHeight||0; // the site's own row at the foot of small screens
  const fill=t=>{const x=info(t),i=list.indexOf(t),name=$('.expo-name',panel);name.innerHTML=x.h;$('.expo-kind',panel).textContent=x.g;
   $('[data-ask]',panel).href=x.w;$('[data-page]',panel).href=x.p;$('[data-store]',panel).href=x.u;{const f=$('[data-facts]',panel);f.hidden=!x.f;f.replaceChildren(...(x.f||[]).flatMap(([k,v])=>{const a=d.createElement('dt'),b=d.createElement('dd');a.textContent=k;b.textContent=v;return[a,b]}))}for(const b of $$('[data-to]',panel)){const n=list[i+ +b.dataset.to];b.hidden=!n;if(n){b.href='?a='+n.id;$('b',b).textContent=info(n).n}}};
@@ -24,7 +24,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
   if(how==='push'){history.scrollRestoration='manual';history.pushState({a:t.id},'',url(t));history.scrollRestoration='manual';pushed=true}else if(how==='replace')history.replaceState({a:t.id},'',url(t));
   pull(false);lift=shut=phone()?panel.offsetHeight:0;R.approach(t);closer(false);R.rest=0;panel.classList.remove('in');void panel.offsetWidth;panel.classList.add('in');hide();
   langs();if(how)setTimeout(()=>$('.expo-name',panel).focus({preventScroll:true}),60)}
- function leave(how){if(!R.goal)return;if(how&&pushed){pushed=false;history.back();return}H.classList.remove('expo-near');panel.inert=true;panel.classList.remove('in');R.leave();inside=false;hide();if(listY!=null){const y=listY;listY=null;scrollTo({top:y,behavior:'instant'})}if(how)history.replaceState(null,'',url(null));langs();setTimeout(()=>{history.scrollRestoration='auto'},500);cv.focus({preventScroll:true})}
+ function leave(how){if(!R.goal)return;if(how&&pushed){pushed=false;history.back();return}H.classList.remove('expo-near');panel.inert=true;panel.classList.remove('in');R.leave();inside=false;hide();if(listY!=null){const y=listY;listY=null;sw.release(y);scrollTo({top:y,behavior:'instant'})}if(how)history.replaceState(null,'',url(null));langs();setTimeout(()=>{history.scrollRestoration='auto'},500);cv.focus({preventScroll:true})}
  const closer=(v=!R.close)=>{R.close=v;more.textContent=v?T('شاهد الحوض كاملاً','See the whole tank'):T('انظر عن قرب','Look closer')},more=$('[data-more]',panel);more.addEventListener('click',()=>{const v=!R.close;closer(v);if(!v)R.rest=0;if(phone())pull(false)});
  const page=k=>{const t=list[list.indexOf(R.goal)+k];if(t)show(t,'replace')};
  addEventListener('popstate',()=>{const t=P.byId[new URLSearchParams(location.search).get('a')];pushed=false;if(t)show(t);else leave()});
@@ -32,10 +32,10 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  // where one stands: the room of five, the case of ninety-five
  let w1='',w2='';const where=t=>{const r=T(`القاعة ${(t&&R.goal?t.room:Math.max(0,room))+1} من ${P.rooms.length}`,`Room ${(t&&R.goal?t.room:Math.max(0,room))+1} of ${P.rooms.length}`),c=t?T(`الحوض ${info(t).i} من ${list.length}`,`Tank ${info(t).i} of ${list.length}`):'';if(r!==w1)whereR.textContent=w1=r;if(c!==w2)whereC.textContent=w2=c};
  // the walk by itself: begun, stopped and taken up again by the visitor alone
- let begun=false,was=null;const say=()=>{const k=R.auto?2:begun&&R.to<A.way().S-1.5?1:0;if(k===was)return;was=k;auto.setAttribute('aria-pressed',R.auto);auto.textContent=k>1?T('أوقف الجولة','Stop the tour'):k?T('العودة إلى الجولة','Resume the tour'):T('ابدأ الجولة','Start the tour')};
- auto.addEventListener('click',()=>{const v=!R.auto;if(v){begun=true;if(R.goal)leave(1);if(R.to>=A.way().S-1.5)R.roomTo(0)}R.auto=v;say()});
+ let begun=false,was=null;const say=()=>{const k=R.auto?2:begun&&R.to<R.last-.3?1:0;if(k===was)return;was=k;auto.setAttribute('aria-pressed',R.auto);auto.textContent=k>1?T('أوقف الجولة','Stop the tour'):k?T('العودة إلى الجولة','Resume the tour'):T('ابدأ الجولة','Start the tour')};
+ auto.addEventListener('click',()=>{const v=!R.auto;if(v){begun=true;if(R.goal)leave(1);if(R.to>=R.last-.3)R.roomTo(0)}R.auto=v;say()});
  for(const e of['wheel','touchstart','keydown'])addEventListener(e,v=>{if(R.auto&&v.target!==auto&&!(v.type==='keydown'&&/^(Tab|Shift)$/.test(v.key)))R.auto=false},{passive:true});
- addEventListener('click',e=>{if(e.target.closest?.('a[href*="#"]'))R.auto=false},true);
+ addEventListener('click',e=>{if(e.target.closest?.('a[href*="#"]')){R.auto=false;sw.release()}},true);
  // the light version takes over: nothing of an opened tank stays behind
  addEventListener('expo-light',()=>{R.auto=false;R.goal=null;down=null;H.classList.remove('expo-near');panel.classList.remove('in','open');panel.inert=true;if(new URLSearchParams(location.search).has('a'))history.replaceState(null,'',url(null))},{once:true});
  // from the list back to the place in the walk that was left
@@ -55,10 +55,10 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{inside=false;hide();R.point(0,0)});
  // walking on is also a way to leave an animal: a clear pull of the wheel or of the thumb
  addEventListener('wheel',e=>{if(!R.goal||e.ctrlKey||e.target.closest('.expo-panel')&&panel.scrollHeight>panel.clientHeight+2)return;e.preventDefault();if(e.timeStamp-wt>260)wheel=0;wt=e.timeStamp;wheel+=e.deltaY;if(Math.abs(wheel)>30&&!R.flying){wheel=0;leave(1)}},{passive:false});
- let ty0=0;stage.addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});stage.addEventListener('touchmove',e=>{if(!R.goal||e.target.closest('.expo-panel'))return;if(e.cancelable)e.preventDefault();if(Math.abs(e.touches[0].clientY-ty0)>46&&!R.flying){ty0=e.touches[0].clientY;down=null;leave(1)}},{passive:false});
+ const sw=swipe({sec,panel,R,live,leave:()=>{down=null;leave(1)}});R.busy=()=>sw.busy;
  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!live()||e.target.closest('input,textarea,dialog,select')||d.querySelector('dialog[open]'))return;const k=e.key,side=k==='ArrowRight'?1:k==='ArrowLeft'?-1:0;
   if(R.goal){if(k==='Escape'){e.preventDefault();R.close?closer(false):leave(1)}else if(side){e.preventDefault();page(ar?-side:side)}else if(/^(Arrow(Up|Down)|Page(Up|Down)|Home|End)$/.test(k)||k===' '&&!e.target.closest('a,button')){e.preventDefault();leave(1)}return}
-  if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();scrollBy({top:k==='ArrowDown'?170:-170,behavior:'instant'})}else if(side){e.preventDefault();R.look(-side*.16,0)}else if(k==='Enter'&&cur&&(e.target===cv||e.target===d.body)){e.preventDefault();show(cur,'push')}});
+  const by=k==='ArrowDown'||k==='PageDown'||k===' '&&!e.shiftKey?1:k==='ArrowUp'||k==='PageUp'||k===' '?-1:0;if(by&&!(k===' '&&e.target.closest('a,button,summary'))){if(scrollY<=R.edge()+2&&R.ask(by))e.preventDefault()}else if(side){e.preventDefault();R.look(-side*.16,0)}else if(k==='Enter'&&cur&&(e.target===cv||e.target===d.body)){e.preventDefault();show(cur,'push')}});
  // a tap while the page is still gliding: the browser stops the glide and keeps the click for itself, so the button is pressed here, once
  {let b=null,x=0,y=0,t0=0,due=0,done=null,at0=0;const btn=e=>e.target.closest?.('button');
   stage.addEventListener('touchstart',e=>{b=e.touches.length<2?btn(e):null;x=e.touches[0].clientX;y=e.touches[0].clientY;t0=e.timeStamp},{passive:true});
@@ -68,7 +68,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
  /* the rooms and the thumb row */
  rooms.forEach((b,i)=>b.addEventListener('click',()=>{if(R.goal){leave(0);pushed=false;history.replaceState(null,'',url(null))}R.roomTo(A.way().rooms[i]||0)}));
  // from stop to stop: at each one what is named stands whole in front of the visitor
- const to=(q,v=0)=>{R.go(q.s,v);A.pin=q;A.pinT=performance.now()+4200;name(q.t[0],q)},step=k=>{const n=A.way().next(R.to,k);if(n)to(n);else R.go(k>0?A.way().S:0)};
+ R.stepped=q=>{A.pin=q;A.pinT=performance.now()+4200;name(q.t[0],q)};const step=k=>R.ask(k);
  steps.forEach(b=>b.addEventListener('click',()=>step(+b.dataset.step)));now.addEventListener('click',()=>{if(cur)show(cur,'push')});
  $$('[data-to]',panel).forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();page(+b.dataset.to)}));$('[data-leave]',panel).addEventListener('click',()=>leave(1));
  let grp=null;const more1=n=>n<1?'':ar?n===1?'وحوض آخر':n===2?'وحوضان آخران':`و${n} أحواض أخرى`:`and ${n} more`;
@@ -83,7 +83,7 @@ export function desk({P,list,D,R,ta,cam,cv,light,phone}){
    if(r!==room){room=r;rooms.forEach((b,i)=>i===r?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
    where(R.goal||cur);
    const z=R.eye.z,q=P.rooms[r],f=clamp((q.z[0]-z)/(q.z[0]-q.z[1]));mark.style.setProperty('--at',((r+f)/P.rooms.length*100).toFixed(2));
-   if(!R.goal){head.style.setProperty('--o',clamp(1-(R.s-.4)/1.6).toFixed(3));head.inert=R.s>1.8}
+   if(!R.goal){head.style.setProperty('--o',clamp(1-(R.s-.3)/1.2).toFixed(3));head.inert=R.s>1.5}
    if(fine&&inside&&!down&&!R.goal&&!R.flying){const t=at(mx,my);if(t!==fh){fh=t;if(t){$('b',tag).textContent=info(t).n;$('span',tag).textContent=info(t).m;tag.classList.add('on')}else hide()}}else if(fh){fh=null;hide()}
    A.hover=fh;cv.style.cursor=fine?'none':'';
    if(ring){const k=1-Math.exp(-dt*24);cx+=(mx-cx)*k;cy+=(my-cy)*k;rs+=((down?.8:fh?1.75:1)-rs)*(1-Math.exp(-dt*12));ring.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${rs})`;const left=cx>innerWidth-280;tag.style.transform=`translate3d(${cx+(left?-30:30)}px,${cy}px,0) translate(${left?'-100%':'0'},-50%)`}
