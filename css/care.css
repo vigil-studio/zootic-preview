@@ -96,4 +96,4 @@ html:not(.js) .build{height:auto;min-height:100svh}
 /* Keep the entire verified product in its shelf cell rather than clipping the cord and plug. */
 .pi img.r6-full-photo{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 
-.r4-watch-image.tank{padding:0}.r4-watch .r4-watch-image.tank img{inset:0;object-position:50% 90%;width:100%!important;height:100%!important;max-width:none;object-fit:cover}
+.r4-watch-image.tank{padding:0}.r4-watch .r4-watch-image.tank img{inset:0;object-position:50% 50%;width:100%!important;height:100%!important;max-width:none;object-fit:contain}
