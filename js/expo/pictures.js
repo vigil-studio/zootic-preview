@@ -3,7 +3,7 @@ import * as T from './three.js';
 export function pictures(gl,root,max){
  const all=new Map,wait=[],ready=[];let busy=0,clock=0;const aniso=Math.min(8,gl.capabilities.getMaxAnisotropy());
  const next=()=>{while(busy<4&&wait.length){wait.sort((a,b)=>a.rank-b.rank);const e=wait.shift();if(e.dead)continue;busy++;e.state='load';
-  e.abort=new AbortController();const timer=setTimeout(()=>e.abort.abort(),6500);fetch(root+e.url,{signal:e.abort.signal}).then(r=>r.ok?r.blob():Promise.reject(Error(r.status+' '+e.url))).then(b=>createImageBitmap(b,{imageOrientation:'flipY',premultiplyAlpha:e.alpha?'premultiply':'none',colorSpaceConversion:'none'})).then(b=>{if(e.dead)return b.close();e.bmp=b;ready.push(e)}).catch(x=>{e.state='gone';console.warn('expo:',x.message);e.fail?.()}).finally(()=>{clearTimeout(timer);busy--;next()})}};
+  e.abort=new AbortController();const timer=setTimeout(()=>e.abort.abort(),20000);fetch(root+e.url,{signal:e.abort.signal}).then(r=>r.ok?r.blob():Promise.reject(Error(r.status+' '+e.url))).then(b=>createImageBitmap(b,{imageOrientation:'flipY',premultiplyAlpha:e.alpha?'premultiply':'none',colorSpaceConversion:'none'})).then(b=>{if(e.dead)return b.close();e.bmp=b;ready.push(e)}).catch(x=>{e.state='gone';console.warn('expo:',x.message);e.fail?.()}).finally(()=>{clearTimeout(timer);busy--;next()})}};
  return{
   // rank: distance; the smallest number is fetched first
   get(url,{rank=0,mips=true,alpha=false,repeat=false,keep=false,data=false}={}){let e=all.get(url);if(!e){e={url,rank,alpha,keep,mips,repeat,data,state:'wait'};all.set(url,e);wait.push(e);next()}e.rank=rank;e.used=clock;return e.state==='on'?e.tex:null},

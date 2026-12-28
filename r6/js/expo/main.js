@@ -10,7 +10,7 @@ async function start(){
  const small=phone()||matchMedia('(pointer:coarse)').matches;let gl;
  try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false})}catch{return light('no-webgl')}
  gl.outputColorSpace=T.LinearSRGBColorSpace;gl.toneMapping=T.NoToneMapping;gl.setClearColor(0xd9d6cc);gl.autoClear=true;
- const get=f=>fetch(ROOT+'x/'+f,{signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():Promise.reject(Error(f))),[lay,...J]=await Promise.all([get('layout.json'),get('walk-d.json'),get('walk-m.json')]),P=plan(lay),list=order(P,J[0]),pics=pictures(gl,ROOT,(small?130:260)*2**20),time={value:0},cau={value:null},opt={root:ROOT,phone:small,mirror:!small,time,caustic:cau,see:small?26:40};
+ const get=f=>fetch(ROOT+'x/'+f,{signal:AbortSignal.timeout(20000)}).then(r=>r.ok?r.json():Promise.reject(Error(f))),[lay,...J]=await Promise.all([get('layout.json'),get('walk-d.json'),get('walk-m.json')]),P=plan(lay),list=order(P,J[0]),pics=pictures(gl,ROOT,(small?130:260)*2**20),time={value:0},cau={value:null},opt={root:ROOT,phone:small,mirror:!small,time,caustic:cau,see:small?26:40};
  if(!active){gl.dispose();return;}
  {const x=new T.DataTexture(new Uint8Array([115,115,115,255]),1,1);x.needsUpdate=true;cau.value=x}
  const scene=new T.Scene,world=new T.Group,cam=new T.PerspectiveCamera(50,1,.05,120),ta=tanks(P,pics,D,opt),ha=hall(P,pics,D,opt);world.add(ha.group,ta.group);scene.add(world);
@@ -30,7 +30,7 @@ async function start(){
   if(dirty<=0&&(room!==1||(now-first)<90))return;first=now;dirty--;
   reflect();ha.res.set(cv.width,cv.height);gl.render(scene,cam);
   // the finished first picture stays until the case in view, its animal and its room are all there; whoever walks on before that is let in as soon as the cases have something to show
-  if(!shown){t00||=now;const v=(way.here(s,.8)||way.next(s,1))?.t||[],full=(R.goal?[R.goal]:v).every(ta.ready)&&ha.ready(room),some=ta.anyFar()&&ha.seen(room);if(full)shown=1;else if(now-t00>4500){light('deadline');return}}
+  if(!shown){t00||=now;const v=(way.here(s,.8)||way.next(s,1))?.t||[],full=(R.goal?[R.goal]:v).every(ta.ready)&&ha.ready(room),some=ta.anyFar()&&ha.seen(room);if(full||some&&(Math.abs(s-s00)>.3||now-t00>900))shown=1;else if(now-t00>25000){light('deadline');return}}
   if(shown===1){shown=true;shown=true;H.classList.add('expo-on');H.classList.remove('expo-wait','expo-back');window.dispatchEvent(new Event('expo-on'))}
   // the first second decides, and later any long bad stretch: fewer pixels, then a shorter view, then the light version
   if(shown&&go){slow.push(raw);if(slow.length>=50){const m=slow.slice().sort((a,b)=>a-b)[25];slow=[];if(m>.026&&!Q.has('keep')){step++;if(step<=2){PR=step===1?Math.min(PR,1.25):1;px.h=Hh*PR;gl.setPixelRatio(PR);gl.setSize(W,Hh,false)}else if(step===3){opt.mirror=false;opt.see=16;reach=small?4:5.5;px.top=1100;pics.limit(110*2**20)}else if(m>.045){light('slow');cv.remove();return}}}}

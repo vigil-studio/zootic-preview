@@ -9,3 +9,7 @@ export const rise=(h,wait=0)=>{if(h._w||matchMedia('(prefers-reduced-motion:redu
 const H=d.documentElement,list=[...d.querySelectorAll('main :is(h1,h2)')].filter(h=>!h.closest('.expo-panel,.cinema-caption,dialog,[aria-live]')&&!h.hidden);
 if('IntersectionObserver'in window&&list.length){const seen=new Set(),io=new IntersectionObserver(es=>{for(const e of es){const first=!seen.has(e.target);seen.add(e.target);if(first&&e.isIntersecting){io.unobserve(e.target);continue}if(e.isIntersecting){io.unobserve(e.target);rise(e.target)}}},{rootMargin:'0px 0px -4% 0px'});list.filter(h=>!h.closest('.expo-stage')).forEach(h=>io.observe(h))}
 const top=d.querySelector('.expo-head h1');if(top&&H.classList.contains('expo-open'))addEventListener('expo-open-done',()=>rise(top),{once:true});
+
+// The tanks of the picture gallery step forward as the page reaches them; again nothing is hidden beforehand.
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const was=new WeakSet,io=new IntersectionObserver(es=>{let i=0;for(const e of es){const t=e.target,first=!was.has(t);was.add(t);if(!e.isIntersecting)continue;io.unobserve(t);if(first)continue;
+ t.animate?.([{opacity:.15,transform:'translate3d(0,64px,0) scale(.9)'},{opacity:1,transform:'none'}],{duration:760,delay:Math.min(i++,3)*80,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'})}});d.querySelectorAll('.lt-room .lt').forEach(t=>io.observe(t))}
