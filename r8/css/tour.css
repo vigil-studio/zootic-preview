@@ -1,0 +1,32 @@
+/* R8. The phone's tour: the exhibition over the whole screen, the name of the animal, and nothing else. Computers never see this file's work: everything hangs on html.mob */
+html:not(.mob) :is(.mt,.mob-only){display:none!important}
+.mob .expo,.mob .expo-again,.mob .lt-foot{display:none}
+.mt{position:relative;background:#5b5f54;color:#fff;height:calc(100vh + (var(--n) - 1)*70vh);height:calc(100lvh + (var(--n) - 1)*70svh)}
+.mt-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;contain:strict;background:#5b5f54}
+.mt-svh{position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden}
+.mt-view{position:absolute;inset:0;overflow:hidden;outline:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mt-pic{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden}.mt-pic :is(img,canvas){display:block;width:100%;height:100%;max-width:none;pointer-events:none}.mt-glide .mt-pic{transition:transform .54s cubic-bezier(.3,0,.2,1)}
+.mt-first{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+/* a photograph's own darkness at head and foot carries the words */
+.mt-stage::before,.mt-stage::after{content:"";position:absolute;z-index:1;inset-inline:0;pointer-events:none}.mt-stage::before{top:0;height:110px;background:linear-gradient(#101c1780,#101c1700)}
+.mt-stage::after{bottom:0;height:calc(100lvh - 100svh + 200px);background:linear-gradient(#101c1700,#101c1780 40%,#101c17cc)}
+.mt-head{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 16px 0;pointer-events:none}.mt-head>*{pointer-events:auto}
+.mt-logo{display:block;width:44px;height:44px;border-radius:50%;background:#fff url(../img/logo.webp) 50% 3%/62px}
+.mt-menu{width:48px;height:48px;display:grid;place-items:center;margin-inline-end:-8px;color:#fff}
+.mt-foot{position:absolute;z-index:2;inset-inline:0;bottom:calc(100lvh - 100svh);bottom:calc(100lvh - 100dvh);padding:0 20px calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:end;pointer-events:none}.mt-foot a{pointer-events:auto}
+.mt-words{min-height:62px;display:flex;flex-direction:column;justify-content:flex-end}.mt-title,.mt-name{font:400 clamp(1.5rem,6.6vw,2.1rem)/1.35 Messiri,serif;text-wrap:balance;overflow-wrap:anywhere;animation:none!important}.mt-title,.mt-hall .mt-name{font-size:clamp(2rem,9.6vw,3.1rem);line-height:1.25}.mt-line,.mt-hint{font-size:1rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}[dir=rtl] .mt-line{text-align:right}[dir=ltr] .mt-line{text-align:left}
+.mt-more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #ffffffb3;border-radius:2px;white-space:nowrap}.mt-more:active{background:#fff;color:#20352d}
+.mt-bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:14px}.mt-bar i{height:2px;background:#ffffff4d;position:relative;overflow:hidden}.mt-bar i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--v,0));transform-origin:left}[dir=rtl] .mt-bar i::after{transform-origin:right}
+.mt :focus-visible{outline-color:#fff}
+/* the site's own bars come back where the tour ends */
+.mob:not(.mt-past) .home>:is(.top,.thumb){opacity:0;visibility:hidden}.mob .home>:is(.top,.thumb){transition:opacity .25s}
+/* the emblem on paper */
+.mt-open{display:none}.mob-open .mt-open{position:fixed;z-index:40;inset:0;display:grid;place-items:center;background:#f1eee5;animation:mt-off .42s ease-in-out 1s both}.mt-open img{width:120px;height:120px;animation:mt-in .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mt-in{from{opacity:0;transform:scale(.92)}}@keyframes mt-off{to{opacity:0;visibility:hidden}}
+/* held sideways: the words beside the animal */
+@media(min-aspect-ratio:1){.mt{height:calc(100lvh + (var(--n) - 1)*100svh)}.mt-stage::before{display:none}.mt-stage::after{inset:0;width:auto;height:auto;background:linear-gradient(to left,#101c17d9,#101c1799 22%,#101c1700 46%)}[dir=ltr] .mt-stage::after{background:linear-gradient(to right,#101c17d9,#101c1799 22%,#101c1700 46%)}
+.mt-head{inset-inline:0 auto;width:34%;padding-inline:max(20px,env(safe-area-inset-right)) 0}.mt-foot{inset-inline:0 auto;width:35%;grid-template-columns:1fr;gap:10px;padding-inline:max(20px,env(safe-area-inset-right)) 0}.mt-title,.mt-name,.mt-hall .mt-name{font-size:clamp(1.4rem,3.4vw,2.6rem)}.mt-more{justify-self:start}.mt-bar{margin-top:4px}.mt-line{-webkit-line-clamp:2}}
+/* the menu: five rooms, and the walk in three dimensions for whoever asks for it */
+.mob .sheet{overflow-y:auto}.mob .sheet[open]{justify-content:flex-start}.mob .sheet nav{margin-top:auto}.mob .sheet nav a{font-size:clamp(1.7rem,8vw,2.5rem)}.mob .sheet .mob-only [data-view]{display:flex}.mob .sheet .ways{display:none}.mob .sheet .mob-only{flex-wrap:wrap;justify-content:flex-start;gap:0 22px;margin-top:14px;border-top:1px solid #babfb0;padding-top:8px}
+/* below the tour: search and categories, no second list of the same ninety-five; shorter gaps */
+.mob #animals .lt-rooms{display:none}.mob #animals.found .lt-rooms{display:block}
